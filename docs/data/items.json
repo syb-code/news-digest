@@ -1,6 +1,20 @@
 {
-  "generated_at": "2026-11-29T13:46:03+00:00",
+  "generated_at": "2026-11-29T20:00:17+00:00",
   "items": [
+    {
+      "id": "089e09b6273341b4ac1f6065d91f4833",
+      "title": "Felix Zulauf: Before a Brutal Crash in Spring 2027, I Expect a Vicious Bounce In Stocks",
+      "url": "https://www.youtube.com/watch?v=TpGpUOXvxkE",
+      "source": "@Monetary-Matters",
+      "source_type": "youtube",
+      "published": "2026-11-29T17:22:20+00:00",
+      "first_seen": "2026-11-29T20:00:17+00:00",
+      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ RECORDED NOVEMBER 20, 2026. Legendary Swiss macro investor Felix Zulauf, who says he has made money in...",
+      "read_minutes": 4,
+      "duration_sec": null,
+      "themes": [],
+      "bucket": "deeper"
+    },
     {
       "id": "943a9a7c7a458968e0507cf35e840a65",
       "title": "Coding is solved—now what do we do? | Simon Willison",
@@ -840,22 +854,6 @@
       "read_minutes": 8,
       "duration_sec": null,
       "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "a3cf2c2714a94f0a2a76bc08851af24f",
-      "title": "Warsh’s Fed, Hyperscaler CapEx Chaos & Trading Compute Like Oil (LIVE w/ Steve Hou)",
-      "url": "https://www.youtube.com/watch?v=_Y2d-HNCjTA",
-      "source": "@Monetary-Matters",
-      "source_type": "youtube",
-      "published": "2026-10-29T10:06:16+00:00",
-      "first_seen": "2026-10-29T10:06:16+00:00",
-      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Steve Hou of Silicon Data joins Monetary Matters on the day the Fed held rates with two hawkish...",
-      "read_minutes": 3,
-      "duration_sec": null,
-      "themes": [
-        "Macro/Fed"
-      ],
       "bucket": "deeper"
     },
     {
