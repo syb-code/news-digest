@@ -1,0 +1,135 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T13:46:33+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 5709,
+    "output_tokens": 5606,
+    "cost_usd": 0.134956
+  },
+  "email_summary": "Today: a busy run of llama.cpp builds (b12832 to b12845) with WebGPU, Metal, tokenizer and eval fixes, plus a new AMD RDNA3.5 kernel for small-batch quantized math. Then Latent Space on how frontier labs buy coding training data, and Simon Willison on Lenny's podcast asking what engineers do once coding feels solved.",
+  "topics": [
+    {
+      "id": "llama-cpp-releases-b12832",
+      "title": "llama.cpp ships a run of backend, tokenizer and eval fixes",
+      "lanes": [
+        "Local inference",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "Between November 28 and 29, 2026, the ggml-org team tagged a series of llama.cpp builds from b12832 to b12845. Each tag is a small change. Together they touch training primitives, several GPU backends, tokenization and evaluation tooling.\n\nThe most practical change is in b12845. Since an earlier change (#28898), the WebGPU backend rejected any matrix multiply (MUL_MAT or MUL_MAT_ID) that carries a weight scale. As a result, scaled weights such as NVFP4 experts and the Q8_0 experts of Gemma 4 were placed in host memory and run on the CPU. The fix applies the scale after the product with a small epilogue kernel, the same approach the Metal backend uses. It covers scales per tensor, per output channel and per expert.\n\nOn Apple hardware, b12840 makes Metal's ADD chain fusion independent of batch size. Before, the fusion and the node reorder after it could change with the ubatch size, and the scheduler, which reserves one graph, aborted on an unexpected reallocation. The notes name nemotron_h as an example.\n\nOther tags: b12842 speeds up tokenization in the unicode code. b12843 makes llama-perplexity honor --chunks when run with --kl-divergence. b12839 adds a faster DPP path for sum reduction on AMD HIP. b12835 lets tensor parallel assign data to a single device. b12844 fixes the size label of the Gemma 4 12B model. b12832 adds a backward pass for CONCAT in ggml, with gradient checks weighted by random values so a wrong offset cannot pass by accident.\n\nThe items are release notes only. None include benchmark numbers, so the size of any speedup is not stated.",
+      "why_it_matters": "If you run models locally, these small tags decide whether a model runs well on your machine or quietly falls back to the CPU. The WebGPU fix is the one to check first. If you served Gemma 4 or NVFP4 mixture-of-experts weights through WebGPU, for example in a browser or a cross-platform app, the expert layers may have been running on the CPU without an error. After updating to b12845 or later, compare tokens per second and watch where the weights land in the load log.\n\nThe Metal fix matters if you saw crashes or aborts with certain models when changing batch sizes. Try your earlier failing setup again before working around it.\n\nThe perplexity change is a quiet win for the evaluation habit. KL divergence against a full-precision reference is a good way to judge whether a quantized file is close enough to the original. Honoring --chunks means you can run a short, cheap check instead of the full dataset, which makes it easier to compare several quants of the same model in one sitting.\n\nThe tokenizer speedup helps workloads with long prompts or heavy batch processing, where tokenization can show up in latency. The CONCAT backward pass and tensor parallel change point at ggml growing beyond inference into training and multi-device use, which is worth watching if you fine-tune small models on your own hardware. A simple habit follows from all of this: pin a build, read the tags before upgrading, and keep a tiny benchmark and eval script to rerun after each upgrade.",
+      "read_first": [
+        {
+          "title": "llama.cpp releases: b12845",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12845",
+          "source": "llama.cpp releases",
+          "why": "It explains why scaled expert weights fell back to the CPU on WebGPU and how the new epilogue kernel fixes it."
+        },
+        {
+          "title": "llama.cpp releases: b12843",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12843",
+          "source": "llama.cpp releases",
+          "why": "It is a small change that makes quick KL divergence checks of quantized models practical."
+        },
+        {
+          "title": "llama.cpp releases: b12840",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12840",
+          "source": "llama.cpp releases",
+          "why": "It shows how batch size can break graph fusion on Metal, useful if you hit aborts on Apple Silicon."
+        }
+      ],
+      "open_question": "How many other backends still silently move scaled or newer quantized weights to the CPU, and how would you notice without a per-layer placement report?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 6,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "b12836-hip-few-row-mmq-with-wmma-for-rdna3-5-32224",
+      "title": "llama.cpp adds a small-batch WMMA kernel for AMD RDNA3.5",
+      "lanes": [
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On November 28, 2026, llama.cpp tagged build b12836, which adds a few-row MMQ kernel with WMMA for AMD RDNA3.5 GPUs on the HIP backend (pull request #32224).\n\nMMQ is llama.cpp's path for matrix multiplication directly on quantized weights. The few-row variant targets cases with few input columns, here up to 16 src1 columns. In practice that is the shape of token generation and small batches, where one or a handful of sequences are processed at a time, rather than large prompt processing.\n\nThe change ports the existing few-row kernel to RDNA3 hardware using 16x16x16 int8 WMMA, which are AMD's matrix instructions. The notes describe a layout detail: src1 is used as the A operand and src0 as the B operand, so the row scales stay local to each lane. src1 also gets its own quantizer layout.\n\nIt covers four quantization types: Q4_K, Q5_K, Q6_K and IQ4_NL. It is enabled on RDNA3.5, where it was tuned. The commit history also mentions switching to the shared mma.h code and supporting RDNA4, and a guard that selects the kernel only when ne0 is a multiple of the superblock size. From the notes alone it is not fully clear whether RDNA4 is enabled by default or only supported in code, so check before assuming.\n\nThe release note does not give benchmark numbers, so the speedup is not stated in the item. It was co-authored, with the notes listing at least one co-author.",
+      "why_it_matters": "Small-batch decoding is where most local users spend their time. When you chat with a model or run an agent loop on one machine, you generate one token at a time for one or a few sequences. A kernel aimed at exactly that shape can change how responsive a local setup feels.\n\nRDNA3.5 is the graphics generation found in some recent AMD integrated chips, so this is relevant if you run models on an AMD laptop or mini PC rather than a discrete NVIDIA card. If that is you, three things are worth doing. First, update to b12836 or later and rerun llama-bench on the same model and settings to measure token generation before and after. Second, check your quant type. The kernel only covers Q4_K, Q5_K, Q6_K and IQ4_NL, so if you use another format, such as Q8_0 or a newer type, you may not see any change, and switching to a covered quant could be worth a test. Third, if you are on RDNA3 or RDNA4 rather than 3.5, do not assume the gain applies, since the notes say it was tuned and enabled for RDNA3.5.\n\nMore broadly, this is part of a steady trend: AMD support in llama.cpp keeps getting dedicated kernels instead of generic fallbacks, which makes non-NVIDIA local hardware a more serious option for agent and coding workloads.",
+      "read_first": [
+        {
+          "title": "b12836: HIP: few-row MMQ with WMMA for RDNA3.5 (#32224)",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12836",
+          "source": "llama.cpp releases",
+          "why": "It is the only source and lists exactly which hardware and quant types the new kernel covers."
+        }
+      ],
+      "open_question": "How large is the real token generation gain on RDNA3.5 laptops, and will it be tuned and enabled for RDNA3 and RDNA4 cards next?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 1,
+        "score": 2.9
+      }
+    },
+    {
+      "id": "ainews-inside-the-exploding-coding-data-market",
+      "title": "Latent Space looks at how labs buy coding training data",
+      "lanes": [
+        "Best skills",
+        "Best processes",
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "On November 28, 2026, Latent Space published an AINews issue titled Inside the exploding Coding Data Market, dated November 27 in the post. The only summary in the feed is one line: how frontier labs buy training data.\n\nThat is all the item says, so the facts here are thin. The title claims the market for coding data is growing fast, described as exploding, and the summary says the piece is about how frontier labs purchase training data. The feed does not name the buyers or sellers, the prices, the volumes, the kinds of data involved, or any sources the issue relies on. It is a newsletter, not a primary source, so its claims should be read as reporting and analysis rather than confirmed figures.\n\nWhat can reasonably be said is the framing. Coding data is often discussed in the industry as more than raw source code. It can include task environments, worked solutions, reviewed pull requests, tests and traces of agents working through problems. Whether this issue covers those types, or something else, cannot be confirmed from the feed text, so treat that as background, not as what the article says.\n\nThe timing fits a wider pattern visible in this week's other topics. One is a podcast titled Coding is solved, now what do we do, which suggests coding ability in models is seen as very strong. If that ability is increasingly bought rather than scraped, the supply side of training data becomes a story of its own. Read the full issue for the specifics before drawing conclusions.",
+      "why_it_matters": "For someone who builds with coding agents, the training data behind them shapes what they are good at. If labs are paying for particular kinds of coding work, models will tend to get strong at the languages, frameworks and task shapes that were bought in volume, and weaker elsewhere. That is a useful lens when you pick a model for your stack. Do not rely on general coding benchmarks alone. Build a small private eval from your own repos, with real tasks, tests and review criteria, and rerun it when a new model ships.\n\nIt also matters for process. Your own engineering history, meaning issues, diffs, review comments, test failures and agent run logs, is the same kind of material labs appear to be buying. Even if you never sell it, it is valuable to you. Keeping agent traces and the human corrections to them gives you eval cases, examples for prompts and skills, and data for fine-tuning a smaller model later.\n\nThere is a governance angle too. If a vendor offers to buy or use your code or traces, decide in advance what is allowed, with legal and security involved, rather than reacting to an offer. Finally, as a skill, learning to write good tasks with clear tests and acceptance criteria is valuable both for steering agents today and for understanding why the data market prizes exactly that kind of work.",
+      "read_first": [
+        {
+          "title": "[AINews] Inside the exploding Coding Data Market",
+          "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+          "source": "Latent Space",
+          "why": "It is the only source, and the feed summary is too short to judge the details without reading the full issue."
+        }
+      ],
+      "open_question": "If labs buy coding data shaped around popular stacks and benchmark-like tasks, how far will model quality drift on the less common code and workflows your team actually uses?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 2.2
+      }
+    },
+    {
+      "id": "coding-is-solved-now-what-do-we-do-simon-willison",
+      "title": "Simon Willison on engineering work after coding feels solved",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "On November 29, 2026, Lenny's Newsletter published a 74 minute podcast episode with Simon Willison titled Coding is solved, now what do we do? The feed summary says it covers what it feels like to be a working engineer at the end of 2026.\n\nThat is the extent of the item. The feed gives the guest, the length, the title and one sentence of framing. It does not quote what Willison says, list the topics covered, or say whether he agrees with the title or pushes back on it. A title phrased as a question on a podcast can be a provocation as much as a claim, so it would be guessing to say what position he takes.\n\nSome context is fair to note without guessing at content. Willison is a working engineer, so the episode is framed as a practitioner's view rather than a lab announcement or research result. The source is a newsletter and podcast aimed largely at product people and builders, which suggests the conversation is about how the job changes rather than about a particular model or tool.\n\nThis topic is off the reader's usual lanes. The program included it to widen the view. It sits next to today's Latent Space issue on the coding data market: one looks at how labs acquire coding ability, the other at what people do once that ability is cheap. To learn what Willison actually argues, listen to the episode or read any notes that accompany it.",
+      "why_it_matters": "Even off lane, the question in the title touches everything a builder does. If writing code is no longer the bottleneck, the bottleneck moves somewhere else: deciding what to build, specifying it well, checking that the output is correct, and owning the result when it breaks. Those are the areas worth investing in.\n\nIn practice that suggests a few concrete moves. Spend more of your effort on review and verification. Ask for tests with every change an agent makes, and read the tests as carefully as the code. Write clearer task descriptions with explicit acceptance criteria, because a capable agent will build exactly what you asked for, including the wrong thing. Keep a log of where agents fail in your codebase, since that list tells you where human judgment still earns its place.\n\nIt is also worth listening to the episode with your own team's process in mind. If your workflow still assumes that implementation is the slow step, with long estimates and handoffs built around it, those assumptions may be out of date. Consider which meetings, reviews and approvals exist to manage the cost of writing code, and whether they still pay off.\n\nFinally, a skeptical note helps. Coding being solved is a strong claim, and it is worth testing against your own experience rather than adopting as a slogan. Where do agents still struggle in your work, and is that changing month to month?",
+      "read_first": [
+        {
+          "title": "Coding is solved, now what do we do? | Simon Willison",
+          "url": "https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do",
+          "source": "Lenny’s Newsletter (Substack)",
+          "why": "It is the only source and the feed gives just the title and framing, so the episode itself is needed to know the argument."
+        }
+      ],
+      "open_question": "If coding is close to solved, which parts of an engineer's judgment, such as scoping, verification or ownership, will stay hard longest, and how should a team measure them?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}

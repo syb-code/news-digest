@@ -1,6 +1,15 @@
 {
-  "latest": "2026-11-28",
+  "latest": "2026-11-29",
   "days": [
+    {
+      "date": "2026-11-29",
+      "topics": [
+        "llama.cpp ships a run of backend, tokenizer and eval fixes",
+        "llama.cpp adds a small-batch WMMA kernel for AMD RDNA3.5",
+        "Latent Space looks at how labs buy coding training data",
+        "Simon Willison on engineering work after coding feels solved"
+      ]
+    },
     {
       "date": "2026-11-28",
       "topics": [

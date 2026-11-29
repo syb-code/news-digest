@@ -2371,6 +2371,119 @@
         "OpenAI Codex releases"
       ],
       "primary": true
+    },
+    {
+      "id": "ainews-inside-the-exploding-coding-data-market",
+      "title": "Latent Space looks at how labs buy coding training data",
+      "date": "2026-11-29",
+      "logged_at": "2026-11-29T13:47:58+00:00",
+      "terms": [
+        "ainews",
+        "exploding",
+        "coding",
+        "data",
+        "market",
+        "buy",
+        "november27",
+        "training",
+        "labs",
+        "november",
+        "frontier"
+      ],
+      "urls": [
+        "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/"
+      ],
+      "sources": [
+        "Latent Space"
+      ],
+      "primary": false
+    },
+    {
+      "id": "b12836-hip-few-row-mmq-with-wmma-for-rdna3-5-32224",
+      "title": "llama.cpp adds a small-batch WMMA kernel for AMD RDNA3.5",
+      "date": "2026-11-29",
+      "logged_at": "2026-11-29T13:47:58+00:00",
+      "terms": [
+        "32224",
+        "b12836",
+        "mmq",
+        "rdna3.5",
+        "row",
+        "wmma",
+        "hip",
+        "16x16x16",
+        "authored",
+        "carl",
+        "columns",
+        "ensure"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12836"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "coding-is-solved-now-what-do-we-do-simon-willison",
+      "title": "Simon Willison on engineering work after coding feels solved",
+      "date": "2026-11-29",
+      "logged_at": "2026-11-29T13:47:58+00:00",
+      "terms": [
+        "simon",
+        "willison",
+        "coding",
+        "feels",
+        "engineer",
+        "working",
+        "end",
+        "like",
+        "listen",
+        "mins"
+      ],
+      "urls": [
+        "https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do"
+      ],
+      "sources": [
+        "Lenny’s Newsletter (Substack)"
+      ],
+      "primary": false
+    },
+    {
+      "id": "llama-cpp-releases-b12832",
+      "title": "llama.cpp ships a run of backend, tokenizer and eval fixes",
+      "date": "2026-11-29",
+      "logged_at": "2026-11-29T13:47:58+00:00",
+      "terms": [
+        "llama.cpp",
+        "24.04",
+        "26.04",
+        "s390x",
+        "ubuntu24.04",
+        "ubuntu26.04",
+        "zdnn",
+        "fix",
+        "add",
+        "b12832",
+        "b12833",
+        "b12835"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12832",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12833",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12835",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12839",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12840",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12842",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12843",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12844",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12845"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
     }
   ]
 }
