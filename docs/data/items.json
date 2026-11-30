@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-11-30T13:46:05+00:00",
+  "generated_at": "2026-11-30T20:00:18+00:00",
   "items": [
+    {
+      "id": "47e8d006f979e31256a861c488c779ac",
+      "title": "Deep Learning Weekly: Issue 483",
+      "url": "https://www.deeplearningweekly.com/p/deep-learning-weekly-issue-483",
+      "source": "Deep Learning Weekly",
+      "source_type": "rss",
+      "published": "2026-11-30T17:31:09+00:00",
+      "first_seen": "2026-11-30T20:00:18+00:00",
+      "summary": "Introducing Gemini 4 Neon, Lessons from 12 Evals: Where They Break and What to Measure Instead, a paper on NarrowSpec: Draft Hidden Width Need Not Match the Target in Speculative Decoding, and more!",
+      "read_minutes": 7,
+      "duration_sec": null,
+      "themes": [],
+      "bucket": "deeper"
+    },
+    {
+      "id": "596000edd871adcc78d3742d475ce240",
+      "title": "🎙️ How I AI: My late-2026 model bench + 5 AI video workflows I actually use",
+      "url": "https://www.lennysnewsletter.com/p/how-i-ai-my-late-2026-model-bench",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-11-30T16:02:00+00:00",
+      "first_seen": "2026-11-30T20:00:18+00:00",
+      "summary": "Your weekly listens from How I AI, part of the Lenny's Podcast Network",
+      "read_minutes": 7,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "e602586114807fd57846867efc420c39",
       "title": "My AI video stack: 5 workflows with Gemini 4 Neon and Claude Opus 5.5",
@@ -799,20 +829,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "55ee47b1179a919de653b72a0eb690ac",
-      "title": "Lenny’s Newsletter holiday gift guide 2026",
-      "url": "https://www.lennysnewsletter.com/p/lennys-newsletter-holiday-gift-guide-057",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-03T14:45:33+00:00",
-      "first_seen": "2026-11-03T14:45:33+00:00",
-      "summary": "100+ gift ideas—all things I actually use, love, and recommend",
-      "read_minutes": 12,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "deeper"
-    },
-    {
       "id": "26a5689567ca60e4f83169d6d5ef1934",
       "title": "Michael Howell: Pain Now, Money Printing Later",
       "url": "https://www.youtube.com/watch?v=dYRYNvzuV-Q",
@@ -1361,20 +1377,6 @@
       "published": "2026-07-16T15:01:04+00:00",
       "first_seen": "2026-07-16T15:01:04+00:00",
       "summary": "Thinking Machines' Inkling, How We Optimized Opik’s MCP Server for Cost & Performance, Metacognition in LLMs: Foundations, Progress, and Opportunities, and many more!",
-      "read_minutes": 5,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "highlight"
-    },
-    {
-      "id": "fb8d325bfa1fa3eccbb08d6d89d4e774",
-      "title": "Deep Learning Weekly: Issue 463",
-      "url": "https://www.deeplearningweekly.com/p/deep-learning-weekly-issue-463",
-      "source": "Deep Learning Weekly",
-      "source_type": "rss",
-      "published": "2026-07-09T15:00:58+00:00",
-      "first_seen": "2026-07-09T15:00:58+00:00",
-      "summary": "Introducing Grok 4.5, How Internal Optimizations Led to Comet Cost Intelligence, a paper on AlayaWorld: Long-Horizon and Playable Video World Generation, and many more!",
       "read_minutes": 5,
       "duration_sec": null,
       "themes": [],
