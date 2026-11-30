@@ -2484,6 +2484,133 @@
         "llama.cpp releases"
       ],
       "primary": true
+    },
+    {
+      "id": "b12863-bert-support-sentence-transformers-dense-output",
+      "title": "llama.cpp adds dense output projections for BERT embedding models",
+      "date": "2026-11-30",
+      "logged_at": "2026-11-30T13:48:13+00:00",
+      "terms": [
+        "33280",
+        "b12863",
+        "bert",
+        "dense",
+        "output",
+        "projections",
+        "sentence",
+        "transformers",
+        "support",
+        "cast",
+        "feat",
+        "projection"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12863"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "b12864-common-fix-qwen3-asr-transcription-context-placement",
+      "title": "llama.cpp fixes where Qwen3-ASR transcription prompts are placed",
+      "date": "2026-11-30",
+      "logged_at": "2026-11-30T13:48:13+00:00",
+      "terms": [
+        "33075",
+        "33135",
+        "asr",
+        "b12864",
+        "placement",
+        "qwen3",
+        "transcription",
+        "common",
+        "fix",
+        "context",
+        "coverage",
+        "hy4"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12864"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "coding-is-solved-now-what-do-we-do-simon-willison",
+      "title": "Simon Willison on engineering after a year of coding agents",
+      "date": "2026-11-30",
+      "logged_at": "2026-11-30T13:48:13+00:00",
+      "terms": [
+        "solved",
+        "simon",
+        "willison",
+        "coding",
+        "lenny",
+        "16th",
+        "adoption",
+        "appearance",
+        "april",
+        "continue",
+        "experienced",
+        "feels"
+      ],
+      "urls": [
+        "https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do",
+        "https://simonwillison.net/2026/Nov/29/lennys-podcast/"
+      ],
+      "sources": [
+        "Lenny’s Newsletter (Substack)",
+        "Simon Willison"
+      ],
+      "primary": false
+    },
+    {
+      "id": "edge-ai-in-wonderland",
+      "title": "Arm posts edge AI article on the Hugging Face blog",
+      "date": "2026-11-30",
+      "logged_at": "2026-11-30T13:48:13+00:00",
+      "terms": [
+        "wonderland",
+        "edge"
+      ],
+      "urls": [
+        "https://huggingface.co/blog/Arm/edge-ai-in-wonderland"
+      ],
+      "sources": [
+        "Hugging Face blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "felix-zulauf-before-a-brutal-crash-in-spring-2027-i-expect",
+      "title": "Felix Zulauf predicts a stock bounce, then a crash in 2027",
+      "date": "2026-11-30",
+      "logged_at": "2026-11-30T13:48:13+00:00",
+      "terms": [
+        "bounce",
+        "brutal",
+        "crash",
+        "felix",
+        "spring",
+        "vicious",
+        "zulauf",
+        "expect",
+        "stocks",
+        "november20",
+        "swiss",
+        "legendary"
+      ],
+      "urls": [
+        "https://www.youtube.com/watch?v=TpGpUOXvxkE"
+      ],
+      "sources": [
+        "@Monetary-Matters"
+      ],
+      "primary": false
     }
   ]
 }

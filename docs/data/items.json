@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-11-29T20:00:17+00:00",
+  "generated_at": "2026-11-30T13:46:05+00:00",
   "items": [
+    {
+      "id": "e602586114807fd57846867efc420c39",
+      "title": "My AI video stack: 5 workflows with Gemini 4 Neon and Claude Opus 5.5",
+      "url": "https://www.lennysnewsletter.com/p/my-ai-video-stack-5-workflows-with",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-11-30T13:04:13+00:00",
+      "first_seen": "2026-11-30T13:46:05+00:00",
+      "summary": "Listen now | 🎙️ Turning recordings into shorts, changelogs into pop-punk product videos, and blog posts into animated podcasts with Claude, Gemini 4 Neon, Suno, and HyperFrames",
+      "read_minutes": 2,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "highlight"
+    },
     {
       "id": "089e09b6273341b4ac1f6065d91f4833",
       "title": "Felix Zulauf: Before a Brutal Crash in Spring 2027, I Expect a Vicious Bounce In Stocks",
@@ -808,22 +824,6 @@
       "read_minutes": 4,
       "duration_sec": null,
       "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "9967835d94416545f00b4ffd67792068",
-      "title": "🎙️ How I AI: Grok vs. Dot vs. Muse vs. Duet + How Figma’s PMs actually use AI every day",
-      "url": "https://www.lennysnewsletter.com/p/how-i-ai-grok-vs-dot-vs-muse-vs-duet",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-02T16:02:08+00:00",
-      "first_seen": "2026-11-02T16:02:08+00:00",
-      "summary": "Your weekly listens from How I AI, part of the Lenny's Podcast Network",
-      "read_minutes": 7,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
       "bucket": "deeper"
     },
     {

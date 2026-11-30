@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T13:46:41+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 3680,
+    "output_tokens": 5820,
+    "cost_usd": 0.13112
+  },
+  "email_summary": "Today: Simon Willison on Lenny's Podcast about engineering after a year of coding agents, an Arm post on the Hugging Face blog about edge AI, and two llama.cpp builds adding dense output projections for BERT embedding models and fixing Qwen3-ASR prompt placement. For a wider view, Felix Zulauf predicts a stock bounce before a crash in spring 2027.",
+  "topics": [
+    {
+      "id": "coding-is-solved-now-what-do-we-do-simon-willison",
+      "title": "Simon Willison on engineering after a year of coding agents",
+      "lanes": [
+        "Best skills",
+        "Best practices",
+        "Best processes"
+      ],
+      "off_lane": false,
+      "what_happened": "On November 29, 2026, Lenny's Newsletter published a 74 minute podcast episode with Simon Willison titled \"Coding is solved, now what do we do?\" The same day, Willison posted a note about it on his own blog. He says this was his second appearance on Lenny Rachitsky's podcast. It was recorded on November 16 and follows up on a conversation the two had in April.\n\nAccording to Willison's post, the episode covers what has changed in software engineering over the past twelve months because of widespread adoption of coding agents. The newsletter frames it as what it feels like to be a working engineer at the end of 2026.\n\nOne exchange is quoted in the summary. Lenny asked whether we will keep needing experienced engineers. Willison's answer begins, \"There are so many skills here around...\" and the summary cuts off there. So the items show that he argued experience still matters and pointed to a set of skills, but they do not say which skills he named or how he ranked them. To get that, you need to listen to the episode or read the full blog post.\n\nThe items are thin on specifics. Both are summaries of the same conversation, so the two sources are not independent reporting. There are no numbers, tools or workflows named in the feed text. The title states that coding is solved, but the items do not show how literally Willison means that, or what limits he places on it. Treat the headline as a framing for the discussion, not as a finding.",
+      "why_it_matters": "This sits on the Best skills, Best practices and Best processes lanes. Willison writes often about using coding agents in daily work, and a full year of reflection from a careful practitioner is useful for checking your own habits against someone else's.\n\nThe key question in the episode is the one Lenny asked: what do experienced engineers still contribute when agents write much of the code. If you lead a team or plan your own learning, that is the question that decides where to spend time. Listen for the specific skills Willison names and sort them into two groups: ones you already practice, and ones you rely on the agent for without checking.\n\nA concrete thing to try after listening. Pick one recent change an agent made in your codebase and write down how you verified it. Was there a test, a review, a manual run? If the honest answer is \"it looked right,\" that is the gap the experience argument is about. Teams that turn those checks into written practice, such as required tests per agent change or a review checklist, get more reliable results than teams that depend on one senior person noticing problems.\n\nAlso watch the framing. A claim like \"coding is solved\" can push hiring and staffing decisions. Before using it in a planning discussion, check what Willison actually says in the episode, since the summaries do not show the qualifications.",
+      "read_first": [
+        {
+          "title": "Lenny's Podcast: Coding is solved, now what do we do? - Simon Willison",
+          "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+          "source": "Simon Willison",
+          "why": "Willison's own post gives the context of the recording and his answer about experienced engineers in his own words."
+        },
+        {
+          "title": "Coding is solved, now what do we do? | Simon Willison",
+          "url": "https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do",
+          "source": "Lenny’s Newsletter (Substack)",
+          "why": "This is the full 74 minute episode, where the specific skills he lists are discussed."
+        }
+      ],
+      "open_question": "If coding agents handle most implementation, which engineering skills can still be learned on the job by juniors, and which only come from years of fixing things that broke?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 2,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 5,
+        "score": 4.2
+      }
+    },
+    {
+      "id": "edge-ai-in-wonderland",
+      "title": "Arm posts edge AI article on the Hugging Face blog",
+      "lanes": [
+        "Best skills",
+        "Frontier models",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On November 30, 2026, a post titled \"Edge AI in wonderland\" appeared on the Hugging Face blog. The link path places it under Arm's organization account on Hugging Face, so it appears to be written or published by Arm, the chip design company whose processors run most phones and many laptops and embedded devices.\n\nThat is close to everything the item tells us. The feed provided no summary at all, only the title, source, date and link. There is no second source covering it. So this briefing cannot tell you which models the post discusses, which hardware it targets, whether it includes benchmarks, code or a tutorial, or whether it announces anything new.\n\nWhat can be said is limited. The topic was ranked partly because the source is primary: a vendor writing about its own platform on the main open model hub. The lanes attached to it are Best skills, Frontier models and Local inference, which suggests the program matched it to on-device model content. But the title alone does not confirm whether the post is a hands-on guide, a product overview or a general essay. The playful title, a reference to Alice in Wonderland, hints at a narrative or explainer style rather than a release note, but that is a guess, not a fact from the item.\n\nIf you read it, look for three things the item cannot answer: which specific models it runs, on what devices, and with which runtime or toolchain. Those details decide whether it is useful to you or mostly marketing.",
+      "why_it_matters": "Edge inference is central to the Local inference lane. Arm cores are in most of the devices you might want to ship a model to: phones, Apple Silicon and Windows on Arm laptops, single board computers and embedded hardware. When Arm publishes on Hugging Face, it is usually trying to show developers a path from a model on the hub to that hardware, so the post may point to tooling, optimized kernels or model formats worth knowing.\n\nFor a builder, the practical value depends on whether it includes something you can run. If it has a walkthrough, try it on the smallest device you own and measure tokens per second and memory use against what you get today with your current runtime. If it names a toolchain or library, check whether it plugs into tools you already use, such as llama.cpp or other local runtimes, or whether it requires a separate stack.\n\nAlso read it with the vendor's interest in mind. Arm benefits when developers believe edge AI is ready. Look for numbers you could reproduce and for honest notes on limits, such as model size ceilings, accuracy loss from quantization, or battery and thermal costs. If those are missing, treat the claims as direction, not as evidence.",
+      "read_first": [
+        {
+          "title": "Edge AI in wonderland",
+          "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+          "source": "Hugging Face blog",
+          "why": "It is the only source, and the feed gave no summary, so the post itself is the only way to learn what Arm is actually showing."
+        }
+      ],
+      "open_question": "For the edge use cases you care about, is the limit today the hardware, the model size, or the tooling to get a model onto the device cleanly?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "b12863-bert-support-sentence-transformers-dense-output",
+      "title": "llama.cpp adds dense output projections for BERT embedding models",
+      "lanes": [
+        "Agents and loops",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On November 30, 2026, llama.cpp published build b12863, from pull request 33280. The release title says it adds support in the BERT architecture for Sentence Transformers dense output projections.\n\nThe release notes list three changes. First, a feature that adds dense projection support to the BERT model code. Second, a change to the conversion script so it can export BERT dense projections when turning a model into llama.cpp's format. Third, a fix that removes an unnecessary token-type cast in the BERT code. Each change is marked \"Assisted-by: Codex,\" meaning the contributor used OpenAI's coding agent while writing it.\n\nSome background helps here, though it is not in the item. Sentence Transformers is a widely used library for embedding models. Some of those models add one or more dense layers after the transformer, which project the output into a different vector size. If a runtime skips those layers, the embeddings it produces will not match what the original model produces, even if the rest of the model loads fine.\n\nThe item does not say which specific models benefit, whether existing converted files must be converted again, or whether any embedding outputs changed for models that were already supported. It also does not include test results comparing llama.cpp output to the Python reference. Those are the details to check in the pull request before relying on the change.",
+      "why_it_matters": "This sits on the Local inference and Agents and loops lanes. Many agent setups depend on retrieval, and retrieval depends on embeddings. If you run an embedding model locally with llama.cpp, for privacy, cost or offline use, you want the vectors to match the reference implementation. A missing projection layer is the kind of bug that does not crash anything. It just makes search results quietly worse.\n\nWhat to try. If you use a Sentence Transformers model with dense layers, or are unsure whether yours has them, check the model repository for a dense module folder. Then update to b12863 or later, reconvert the model, and compare a handful of embeddings against the Python Sentence Transformers output. Cosine similarity close to 1 means you are good. If you had already converted such a model before this build, your stored vectors may need to be rebuilt, since mixing old and new embeddings in one index will hurt recall.\n\nThere is also a smaller process note. Contributions to a core open source runtime are now routinely labeled as assisted by coding agents. That is a useful practice to copy: it records how code was made, which helps reviewers decide where to look harder.",
+      "read_first": [
+        {
+          "title": "b12863: bert : support Sentence Transformers dense output projections (#33280)",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12863",
+          "source": "llama.cpp releases",
+          "why": "The release links to the pull request, which is where you can confirm which models are affected and whether reconversion is needed."
+        }
+      ],
+      "open_question": "How many local retrieval setups have been running embedding models with missing layers, and would anyone have noticed without comparing against the reference output?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 2,
+        "score": 3.3
+      }
+    },
+    {
+      "id": "b12864-common-fix-qwen3-asr-transcription-context-placement",
+      "title": "llama.cpp fixes where Qwen3-ASR transcription prompts are placed",
+      "lanes": [
+        "Best practices",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On November 30, 2026, llama.cpp published build b12864. Its title says it fixes Qwen3-ASR transcription context placement, with references to items 33075 and 33135 in the project.\n\nThe release note describes the change in two sentences. The transcription prompt is now routed into the system turn, so the user turn contains only audio. The fix also adds regression coverage for the message layout and for language handling. The change is marked \"Assisted-by: OpenCode Hy4 flash Free,\" which indicates the contributor used the OpenCode agent with a free tier model.\n\nQwen3-ASR, from the name, is a speech recognition model in the Qwen3 family. The fix implies that before this build, llama.cpp placed the text instructions for transcription in the same user turn as the audio. The new layout separates them, with instructions in the system message and audio alone in the user message. The note does not explain why this matters for the model, but the likely reason is that it matches the layout the model was trained on. That last point is an inference, not something the item states.\n\nThe item does not say what went wrong with the old layout. It does not report error rates, examples of bad transcripts, or which languages were affected. The mention of language handling in the tests suggests language selection was part of the issue, but there are no details. Check the linked issues for the actual symptoms before assuming your results will change.",
+      "why_it_matters": "This sits on the Local inference and Best practices lanes, and it is a clear example of a general lesson. Where you put text in a chat template matters. A model trained to see instructions in the system turn and audio in the user turn can behave worse, sometimes in subtle ways, when a runtime arranges the same content differently. Nothing fails loudly. Quality just drops.\n\nIf you run Qwen3-ASR locally, update to b12864 or later and rerun a small set of recordings you have reference transcripts for, ideally in more than one language. Compare word error before and after. If you built your own wrapper that inserts prompts, check that it now follows the same layout.\n\nThe broader practice is worth copying for any model, not only speech. When you move a model from its reference code to a different runtime or your own prompt builder, compare the exact message structure, special tokens included, against the model's official template. Then lock it down with a test, which is what this fix did by adding regression coverage for the layout. A short test that checks message order is cheap and catches the kind of drift that otherwise shows up weeks later as vague complaints about quality.",
+      "read_first": [
+        {
+          "title": "b12864: common : fix Qwen3-ASR transcription context placement (#33075) (#33135)",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12864",
+          "source": "llama.cpp releases",
+          "why": "It links to the issues behind the fix, which should show what symptoms users saw with the old prompt layout."
+        }
+      ],
+      "open_question": "How should local runtimes keep chat templates for multimodal models in sync with the original reference code, when each model family arranges audio, images and instructions differently?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 2,
+        "score": 3.3
+      }
+    },
+    {
+      "id": "felix-zulauf-before-a-brutal-crash-in-spring-2027-i-expect",
+      "title": "Felix Zulauf predicts a stock bounce, then a crash in 2027",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "On November 29, 2026, the YouTube channel Monetary Matters published an interview with Felix Zulauf, described as a legendary Swiss macro investor. The episode was recorded on November 20, 2026.\n\nThe title states his forecast: he expects a vicious bounce in stocks first, followed by a brutal crash in spring 2027. The feed summary does not include his reasoning. It does not say which markets or indexes he means, what would drive the bounce or the crash, how large either move might be, or what would prove him wrong. The summary also says he has made money in, and then cuts off, so his track record claim is incomplete in the item.\n\nThe episode is sponsored by Sarmaya Partners, which promotes an ETF in the opening of the description. That is a normal arrangement for an independent finance channel, but it is worth knowing when you weigh the content.\n\nThis is one source, not primary, and it is a forecast by one person, not a report of something that happened. Market predictions with specific dates are common in this genre and often miss. The item gives nothing that would let you judge whether this forecast is better grounded than others. If you watch it, listen for the specific mechanism he describes and the signals he says he is watching, since those are more useful than the date.",
+      "why_it_matters": "This topic is off lane and is here to widen the view. It has nothing to do with models or tooling directly, but builders who work with AI are exposed to market conditions in several ways.\n\nAI work runs on spending. Compute prices, venture funding, enterprise budgets for AI pilots and the pricing of hosted APIs all respond to financial conditions. A sharp market fall tends to cut experimental budgets first, and many AI projects still sit in the experimental column. If you are building a product or an internal tool, it is worth asking how it would look under a tighter budget.\n\nA practical exercise, regardless of whether Zulauf is right. List your dependencies on paid APIs and hosted models, and note what you would do if prices rose or a vendor cut a free tier. This connects to the local inference topics above: smaller models that run on your own hardware are one hedge against outside price changes. Also note which of your projects show measurable time or cost savings. Those survive budget reviews. Projects justified mostly by enthusiasm do not.\n\nFinally, treat this like any untested claim from a confident expert. The same habits you use to check AI benchmark claims apply here: ask for the mechanism, the evidence and what would falsify it.",
+      "read_first": [
+        {
+          "title": "Felix Zulauf: Before a Brutal Crash in Spring 2027, I Expect a Vicious Bounce In Stocks",
+          "url": "https://www.youtube.com/watch?v=TpGpUOXvxkE",
+          "source": "@Monetary-Matters",
+          "why": "It is the only source, and the reasoning behind the forecast is only in the interview itself."
+        }
+      ],
+      "open_question": "If AI budgets tightened sharply next year, which of your AI projects could show enough measured value to keep their funding?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}
