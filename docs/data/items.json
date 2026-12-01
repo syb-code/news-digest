@@ -1,6 +1,20 @@
 {
-  "generated_at": "2026-12-01T13:46:11+00:00",
+  "generated_at": "2026-12-01T20:00:19+00:00",
   "items": [
+    {
+      "id": "75d9f00565f925bca2a59fe37f19b848",
+      "title": "Be brief. Be brilliant. Be gone.",
+      "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-01T14:03:50+00:00",
+      "first_seen": "2026-12-01T20:00:19+00:00",
+      "summary": "How to communicate effectively to executives in high-stakes situations",
+      "read_minutes": 17,
+      "duration_sec": null,
+      "themes": [],
+      "bucket": "deeper"
+    },
     {
       "id": "4d679812e944db07e56639e9b5c574ff",
       "title": "Last Week in AI #349 - Jensen’s Back, AI solves Maths, Market Swings",
@@ -786,20 +800,6 @@
       "duration_sec": null,
       "themes": [],
       "bucket": "deeper"
-    },
-    {
-      "id": "711cf4766ed5a604b02698ee78bc4b1c",
-      "title": "Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini)",
-      "url": "https://www.lennysnewsletter.com/p/what-it-actually-takes-to-build-frontier",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-08T13:31:32+00:00",
-      "first_seen": "2026-11-08T13:31:32+00:00",
-      "summary": "Listen now (59 mins) | Tulsee Doshi on building Google’s frontier models, why evals and vibes both matter, and her 60-20-20 framework for shipping ahead of the curve",
-      "read_minutes": 3,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "highlight"
     },
     {
       "id": "a2ea674d5f48cb218c1adfb86c0417bb",
