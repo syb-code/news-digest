@@ -2611,6 +2611,135 @@
         "@Monetary-Matters"
       ],
       "primary": false
+    },
+    {
+      "id": "autofa-towards-targeted-ai-improvement",
+      "title": "NVIDIA posts AutoFA, an approach to targeted AI model improvement",
+      "date": "2026-12-01",
+      "logged_at": "2026-12-01T13:48:43+00:00",
+      "terms": [
+        "autofa",
+        "targeted",
+        "towards",
+        "improvement"
+      ],
+      "urls": [
+        "https://huggingface.co/blog/nvidia/autofa"
+      ],
+      "sources": [
+        "Hugging Face blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "claude-code-releases-v2-1-333",
+      "title": "Claude Code v2.1.333 adds REVIEW.md support and per-agent stopping",
+      "date": "2026-12-01",
+      "logged_at": "2026-12-01T13:48:43+00:00",
+      "terms": [
+        "v2.1.333",
+        "code",
+        "429",
+        "ability",
+        "added",
+        "branch",
+        "continue",
+        "disable",
+        "error.details.error",
+        "follow",
+        "gateway",
+        "limit"
+      ],
+      "urls": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+      ],
+      "sources": [
+        "Claude Code releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "granite-docling-v2-compact-vision-language-models-for-end",
+      "title": "IBM releases Granite Docling V2 compact models for document conversion",
+      "date": "2026-12-01",
+      "logged_at": "2026-12-01T13:48:43+00:00",
+      "terms": [
+        "compact",
+        "conversion",
+        "docling",
+        "document",
+        "granite",
+        "v2",
+        "language",
+        "vision",
+        "end",
+        "models"
+      ],
+      "urls": [
+        "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+      ],
+      "sources": [
+        "Hugging Face blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "introducing-olmicro-small-efficient-hybrid-models-built-in",
+      "title": "Ai2 introduces Olmicro, small hybrid models built in the open",
+      "date": "2026-12-01",
+      "logged_at": "2026-12-01T13:48:43+00:00",
+      "terms": [
+        "models",
+        "open",
+        "hybrid",
+        "olmicro",
+        "recent",
+        "small",
+        "talks",
+        "training",
+        "state",
+        "efficient",
+        "post",
+        "introducing"
+      ],
+      "urls": [
+        "https://huggingface.co/blog/allenai/olmicro",
+        "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post"
+      ],
+      "sources": [
+        "Hugging Face blog",
+        "Interconnects"
+      ],
+      "primary": true
+    },
+    {
+      "id": "private-vulnerability-reporting-is-reshaping-open-source",
+      "title": "GitHub data shows private vulnerability reporting growing fast",
+      "date": "2026-12-01",
+      "logged_at": "2026-12-01T13:48:43+00:00",
+      "terms": [
+        "source",
+        "open",
+        "reporting",
+        "reshaping",
+        "vulnerability",
+        "face",
+        "fall",
+        "github",
+        "hugging",
+        "private",
+        "security",
+        "state"
+      ],
+      "urls": [
+        "https://github.blog/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
+        "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"
+      ],
+      "sources": [
+        "GitHub blog",
+        "Hugging Face blog"
+      ],
+      "primary": true
     }
   ]
 }

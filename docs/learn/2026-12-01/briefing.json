@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T13:46:53+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 3624,
+    "output_tokens": 7779,
+    "cost_usd": 0.170076
+  },
+  "email_summary": "Today: Ai2's Olmicro small hybrid open models, GitHub data on private vulnerability reporting alongside Hugging Face's fall open source report, and NVIDIA's AutoFA on targeted model improvement. Also, Claude Code v2.1.333 adds REVIEW.md support and per-agent stopping, and IBM releases Granite Docling V2 for compact document conversion. Several items arrived with headlines only, so each topic notes what still needs checking.",
+  "topics": [
+    {
+      "id": "introducing-olmicro-small-efficient-hybrid-models-built-in",
+      "title": "Ai2 introduces Olmicro, small hybrid models built in the open",
+      "lanes": [
+        "Frontier models",
+        "Best skills",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On November 30, 2026, the allenai account on the Hugging Face blog published a post titled \"Introducing Olmicro: Small, efficient hybrid models built in the open.\" The feed gave no summary for it, so beyond the headline the details have to come from the post itself.\n\nThe title makes three claims. The models are small. They are efficient. They are hybrid. The headline does not say what hybrid means here. In recent releases across the field, the word usually describes an architecture that mixes standard attention layers with cheaper layers, such as linear attention or state space blocks. The feed does not confirm that this is what Olmicro does, so treat it as a likely reading, not a fact.\n\nThe phrase \"built in the open\" suggests more than a weights drop. It may also cover training data, code or intermediate checkpoints. The feed does not list what was released, under what license, in what sizes, or with what benchmark results.\n\nThe second item is a post from the Interconnects newsletter, published the same day, titled \"My recent talks on the state of post-training & open models.\" Its summary says only: \"Some things I've spent a lot of time on in the last few months.\" Nothing in that summary mentions Olmicro. The ranking program grouped it here because it covers the same subject, open models and how they are trained. Read it as background on the state of open models and post-training, not as a second report on this release.\n\nIn short, the news is real and comes from a primary source, but the feed is thin. Model sizes, context length, license and evaluation numbers all need to be checked in the original post.",
+      "why_it_matters": "Small open models are where local inference gets practical. If Olmicro is a hybrid of attention and cheaper layers, the main payoff is usually lower memory use on long inputs, because fewer layers hold a growing key value cache. That can mean longer context on a laptop or a single GPU without a bigger card.\n\nThe catch is runtime support. New hybrid architectures often reach Hugging Face transformers first and llama.cpp, Ollama, MLX or vLLM later. Before you plan around Olmicro, check which runtimes load it today and whether quantized weights exist. If they do not, it is a model to watch, not to deploy.\n\nTo try it, pick the small model you already use for a narrow job, such as classification, extraction or routing, and run both on your own eval set. Compare quality, tokens per second and memory at the context lengths you actually use. A headline about efficiency only matters if it holds on your workload.\n\nFor the skills lane, open releases that include data and training details are some of the best learning material available. If the post links a training recipe, reading it is a direct way to understand how small models are built and post-trained. The Interconnects talks are a good companion for that.",
+      "read_first": [
+        {
+          "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+          "url": "https://huggingface.co/blog/allenai/olmicro",
+          "source": "Hugging Face blog",
+          "why": "It is the primary source and the only place to confirm sizes, the meaning of hybrid, the license and what was actually released."
+        },
+        {
+          "title": "My recent talks on the state of post-training & open models",
+          "url": "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post",
+          "source": "Interconnects",
+          "why": "It gives broader context on post-training and open models, which helps you judge where a small open release like this fits."
+        }
+      ],
+      "open_question": "Will local runtimes such as llama.cpp and MLX support hybrid architectures quickly enough that small hybrid models become a default choice for on-device work, or will support lag behind the releases?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 2,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 5.7
+      }
+    },
+    {
+      "id": "private-vulnerability-reporting-is-reshaping-open-source",
+      "title": "GitHub data shows private vulnerability reporting growing fast",
+      "lanes": [
+        "Best processes",
+        "Local inference",
+        "Best skills"
+      ],
+      "off_lane": false,
+      "what_happened": "On November 30, 2026, the GitHub blog published \"Private vulnerability reporting is reshaping open source security on GitHub.\" Private vulnerability reporting is a repository feature that gives security researchers a private channel to report a flaw to maintainers instead of opening a public issue.\n\nAccording to the feed summary, more repositories are turning this channel on, and researchers are using it \"at record scale.\" The post says it uses data to look at four things: adoption, response times, advisory metadata, and \"the work ahead.\" The summary does not include any of the actual numbers, so the size of the growth, typical response times and the specific gaps GitHub found are all in the post itself, not in the feed.\n\nThe second item is \"State of Open Source on Hugging Face: Fall 2026,\" published on the Hugging Face blog the same day. The feed carried no summary for it. From the title, it is a periodic report on open source activity on Hugging Face, the main hub for open model weights and datasets. The feed does not say whether it covers security at all. The ranking program grouped it with the GitHub post because both are same-day snapshots of open source health from the two platforms most builders depend on.\n\nSo the firm facts are limited. GitHub reports rising adoption and record use of private reporting, and it has published analysis of response times and advisory metadata. Hugging Face has published a fall report on its own open source ecosystem. The specific findings in both need to be read at the source.",
+      "why_it_matters": "If you publish anything open, whether an MCP server, an agent tool, a model wrapper or a small library, you are part of this picture. Researchers are using private reporting more, so the chance that a report lands in your repo is going up.\n\nThree concrete steps follow. Turn on private vulnerability reporting in your repository settings so reports do not show up as public issues. Add a SECURITY.md that states how you handle reports and a realistic response time. When you publish an advisory, fill in the metadata carefully, especially affected versions and severity, because downstream tools use those fields to alert users. GitHub highlighting advisory metadata suggests this is where many projects fall short.\n\nFor teams, this belongs in your process playbook. Decide who triages a report, how fast, and who approves the fix and the advisory. A small team can handle this in an hour a month if the roles are clear before the first report arrives.\n\nFor local inference, your stack is open source supply chain: runtimes, converters, tokenizers and model files pulled from hubs. Watch advisories for the tools you run locally, and pin versions so you know what you are exposed to. The Hugging Face report is worth skimming for how that ecosystem is growing, since growth widens the surface you depend on.",
+      "read_first": [
+        {
+          "title": "Private vulnerability reporting is reshaping open source security on GitHub",
+          "url": "https://github.blog/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
+          "source": "GitHub blog",
+          "why": "It holds the actual data on adoption, response times and advisory metadata that the feed only mentions."
+        },
+        {
+          "title": "State of Open Source on Hugging Face: Fall 2026",
+          "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+          "source": "Hugging Face blog",
+          "why": "It shows the state of the model and dataset ecosystem that much of your local and open stack is pulled from."
+        }
+      ],
+      "open_question": "As report volume rises, will small open source AI projects be able to keep response times reasonable, or will maintainers need shared triage help or tooling to keep up?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 2,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 6,
+        "score": 5.7
+      }
+    },
+    {
+      "id": "autofa-towards-targeted-ai-improvement",
+      "title": "NVIDIA posts AutoFA, an approach to targeted AI model improvement",
+      "lanes": [
+        "Best skills",
+        "Frontier models",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On November 30, 2026, the nvidia account on the Hugging Face blog published a post titled \"AutoFA: Towards Targeted AI Improvement.\" This is the only item in the topic, and the feed carried no summary. Everything here beyond the title is unconfirmed.\n\nThe title tells us a few things. The work is named AutoFA. The \"Auto\" suggests an automated process. The feed does not expand \"FA,\" so its meaning has to come from the post. The subtitle, \"Towards Targeted AI Improvement,\" points to a goal of improving a model in specific, chosen areas rather than through broad retraining. The word \"Towards\" usually signals research in progress or a first step rather than a finished product.\n\nThe feed does not say whether AutoFA is a paper, a tool, a dataset, a released model or a method description. It does not say whether code is available, what models it was tested on, or what results were reported. It also does not say whether it applies to large frontier models, small models, or both. The ranking program placed it in the skills, frontier models and local inference lanes, but that is a match on topic, not a description of the content.\n\nIt is a single source, from a primary publisher, and it is new this week. That is all the feed supports. Read the post before forming a view on how it works or how well.",
+      "why_it_matters": "Even with thin details, the idea in the title is one of the most useful habits a builder can have. Targeted improvement means you find where a model fails, group those failures, and fix them directly, rather than swapping models or rewriting prompts at random.\n\nYou can practice this today without AutoFA. Take your eval set, collect the failing cases, and sort them by type: wrong format, missing fact, bad tool call, refusal, and so on. Then fix the largest group first, with a prompt change, added context, a few examples, or fine-tuning data aimed at that slice. Rerun the whole eval to check you did not break something else. This is error analysis, and it is a core skill in the best practices lane.\n\nIf AutoFA automates part of that loop, such as finding failure clusters or generating targeted training data, it could matter for teams that fine-tune small models to run locally. Small models have narrow strengths, so targeted data can close a specific gap cheaply.\n\nWhen you read the post, look for three things. Is there code you can run? Does it need access to model weights, which rules out closed APIs? And does the improvement hold on held-out data, or only on the targeted slice?",
+      "read_first": [
+        {
+          "title": "AutoFA: Towards Targeted AI Improvement",
+          "url": "https://huggingface.co/blog/nvidia/autofa",
+          "source": "Hugging Face blog",
+          "why": "It is the only source, and you need it to learn what FA stands for, how the method works and whether code is released."
+        }
+      ],
+      "open_question": "Can targeted improvement be automated reliably without overfitting to the failures you chose to measure, and how would you detect that it had happened?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "claude-code-releases-v2-1-333",
+      "title": "Claude Code v2.1.333 adds REVIEW.md support and per-agent stopping",
+      "lanes": [
+        "Agents and loops",
+        "Best skills",
+        "Best processes"
+      ],
+      "off_lane": false,
+      "what_happened": "Anthropic released Claude Code v2.1.333 on November 30, 2026, according to the project's GitHub release notes. The feed summary lists several changes and then cuts off, so the full list is longer than what is reported here.\n\nFirst, the /code-review command now supports a REVIEW.md file. Local reviews will follow the REVIEW.md at the root of your repository, read from the default branch. That gives teams a file where they can write down what a review should check.\n\nSecond, Claude can now stop one running agent in a workflow while the other agents keep going. Before this, the notes imply, stopping was less granular, though the summary does not describe the old behavior.\n\nThird, for the Gateway, a 429 response caused by a user reaching their spend limit now includes error.details.error_code set to spend_limit_reached. That separates a spend limit from other reasons for a 429.\n\nFourth, a new environment variable, CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1, stops a slow PowerShell parser before its retry starts, so the two do not run at the same time. This is mainly relevant to Windows users.\n\nThe summary then begins \"Added a notice...\" and is truncated. Whatever that notice covers, and any further changes, are only in the release notes. This is a single primary source, so there is no outside commentary on how these changes behave in practice.",
+      "why_it_matters": "REVIEW.md is the change most worth acting on. It turns your team's review standards into a versioned file that lives with the code. Write down what reviewers actually care about: security checks, test expectations, naming rules, files that need extra care. Because it is read from the default branch, edits on a feature branch will not take effect until merged, so treat changes to REVIEW.md like any other reviewed change. This fits both the best practices and processes lanes: the rules become explicit, shared and auditable.\n\nPer-agent stopping matters for anyone running multi-agent workflows. If one subagent goes off track or loops, it can now be halted without throwing away the work of the others. Watch whether this cuts wasted runs in your longer workflows.\n\nThe spend_limit_reached code is small but practical. If you call Claude Code through a gateway, update your retry logic. A rate limit is worth retrying with backoff. A spend limit is not, and retrying just burns time. Check the error code and surface a clear message instead.\n\nWindows users who saw slow PowerShell handling can try the new environment variable.\n\nA simple trial: add a short REVIEW.md to one repo, run /code-review on a recent pull request, and compare the output with and without it.",
+      "read_first": [
+        {
+          "title": "Claude Code releases: v2.1.333",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "source": "Claude Code releases",
+          "why": "The feed summary is truncated, and the release notes hold the full list of changes, including the notice that was cut off."
+        }
+      ],
+      "open_question": "How detailed should a REVIEW.md be before an AI reviewer starts following it too literally and missing problems the file never mentioned?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 6,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "granite-docling-v2-compact-vision-language-models-for-end",
+      "title": "IBM releases Granite Docling V2 compact models for document conversion",
+      "lanes": [
+        "Best skills",
+        "Frontier models",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On November 30, 2026, the ibm-granite account on the Hugging Face blog published \"Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion.\" This is the only item in the topic, and the feed included no summary, so the facts here are limited to what the title states.\n\nThe title says four things. This is version 2 of Granite Docling, which means there was an earlier version. The models are vision-language models, so they take images, such as scanned or rendered pages, as input along with text. They are described as compact, which points to small sizes, though no parameter counts are given. And their job is end-to-end document conversion.\n\nEnd-to-end usually means one model goes from a page image straight to structured output, rather than chaining separate steps for text recognition, layout detection and table extraction. The feed does not say what output format the models produce, which document types they handle best, or how they score against the first version or other tools.\n\nThe title uses \"models\" in the plural, so there may be more than one size or variant. The feed does not confirm the license, the supported runtimes, or whether quantized versions are available.\n\nThis is a single primary source, new this week. What changed from V1, how accurate the models are, and how fast they run all need to be read in the post itself.",
+      "why_it_matters": "Document conversion sits at the front of most retrieval and agent pipelines. If PDFs, scans and slides turn into messy text, everything downstream gets worse: chunking, search, extraction and the answers built on them. Tables and multi-column layouts are where many pipelines quietly fail.\n\nA compact model that does the whole conversion in one pass is attractive for local inference. It could let you process sensitive documents on your own hardware, without sending them to an API, and with fewer moving parts than a multi-tool pipeline.\n\nTo test it, build a small set of your own hard documents: a long table, a two-column paper, a scanned form, a slide deck. Run them through your current converter and through Granite Docling V2. Check table structure, reading order and headings by hand, since those are the failures that hurt retrieval most. Also measure pages per second and memory on the machine you would actually use, because a compact model is only useful if throughput fits your volume.\n\nFor the skills lane, this is a good moment to learn how document parsing affects RAG quality. Swapping only the converter while keeping the rest of the pipeline fixed, then rerunning your retrieval eval, shows how much the first step really matters.",
+      "read_first": [
+        {
+          "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "source": "Hugging Face blog",
+          "why": "It is the only source, and you need it for model sizes, output format, license and what improved from the first version."
+        }
+      ],
+      "open_question": "For real document pipelines, will one compact end-to-end model beat a chain of specialized tools on hard cases like complex tables, or will teams still need fallbacks?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    }
+  ]
+}
