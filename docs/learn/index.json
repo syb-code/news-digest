@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-01",
+  "latest": "2026-12-02",
   "days": [
+    {
+      "date": "2026-12-02",
+      "topics": [
+        "Claude Code v2.1.334 adds model search and auto-compact control",
+        "IBM Research shares harness lessons from VAKRA for its CUGA agent",
+        "Ai2 introduces DR Tulu 2, an open deep research agent",
+        "llama.cpp ships seven builds with speculative decoding and kernel fixes",
+        "How to brief executives when the stakes are high"
+      ]
+    },
     {
       "date": "2026-12-01",
       "topics": [

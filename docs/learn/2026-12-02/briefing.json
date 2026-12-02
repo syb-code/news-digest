@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02T13:46:44+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 5730,
+    "output_tokens": 6103,
+    "cost_usd": 0.14498
+  },
+  "email_summary": "Today: Claude Code v2.1.334 adds model search and an auto-compact control, IBM Research shares harness lessons from VAKRA for its CUGA agent, and Ai2 introduces DR Tulu 2, an open deep research agent. Also a busy day of llama.cpp builds touching speculative decoding and Qualcomm kernels, plus an off-lane piece on briefing executives.",
+  "topics": [
+    {
+      "id": "claude-code-releases-v2-1-334",
+      "title": "Claude Code v2.1.334 adds model search and auto-compact control",
+      "lanes": [
+        "Agents and loops",
+        "Best skills",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "Anthropic published Claude Code v2.1.334 on its GitHub releases page on December 1, 2026. The notes are a list of small, practical changes rather than one headline feature.\n\nThe /model picker now gets a search box when the list holds more than 25 models. The search matches both display names and model IDs, and the notes mention keyboard navigation with the down arrow and number keys. The feed summary cuts off part of that line, so the exact keystroke behavior is not fully clear from what we have.\n\nOn Windows, the /desktop command and the claude --desktop flag now work on Arm computers, which extends the desktop handoff to Arm-based Windows laptops.\n\nThe /config screen gains an Auto-compact window row. It shows the size that /autocompact sets and lets you change it there. Auto-compaction is the step where Claude Code summarizes older conversation to keep the session inside the context window, so this exposes a setting that was previously less visible.\n\nFor teams running Claude Code on their own infrastructure, the self-hosted runner orchestrator gets a --health-host option, with 127.0.0.1 given as the example, to control where its health and metrics pages listen.\n\nFinally, the notes mention a placement value of \"full\" and a Client autoFocus option so that a mod's pane can fill the view. The summary is truncated at that point, so the full scope of the extension or mod changes is not visible in the item. Read the release page for the rest of the list.",
+      "why_it_matters": "Two of these changes touch how a coding agent behaves over a long session, which is where most reliability problems show up.\n\nThe auto-compact window is the most interesting for agent loops. When compaction triggers too early, the agent loses detail it still needed. When it triggers too late, you hit the context ceiling mid-task. Now that the size is visible and editable in /config, it is worth running the same long task, such as a multi-file refactor, at two settings and comparing how often the agent forgets earlier decisions or repeats work. Write down what you find, because the right setting probably depends on your repo size and task length.\n\nThe model search box says something too: users now have more than 25 models in the picker, likely from gateways or custom endpoints. If your team switches models per task, settle on IDs in a shared config so everyone is testing the same thing.\n\nThe --health-host flag matters for anyone running self-hosted runners. Binding health and metrics pages to localhost by default is a sensible guardrail. Check that your deployment does not expose those pages more widely than intended, and wire the metrics into whatever monitoring you already use.\n\nThe Windows Arm support widens where the desktop flow runs, which helps teams standardizing on newer laptops.",
+      "read_first": [
+        {
+          "title": "Claude Code releases: v2.1.334",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+          "source": "Claude Code releases",
+          "why": "It is the only source and the feed summary is truncated, so the full release notes are needed to see the mod pane changes and any remaining items."
+        }
+      ],
+      "open_question": "Is there a compaction window size that works well across most coding tasks, or should teams tune it per repository and task type the way they tune other agent settings?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 5,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "harness-engineering-through-configuration-what-vakra-taught",
+      "title": "IBM Research shares harness lessons from VAKRA for its CUGA agent",
+      "lanes": [
+        "Best skills",
+        "Frontier models",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 1, 2026, IBM Research published a post on the Hugging Face blog titled \"Harness Engineering Through Configuration: What VAKRA Taught CUGA.\" That title and the date are almost all the feed gives us. The item has no summary text, so the specific findings, numbers and recommendations in the post are not available here, and this briefing will not guess at them.\n\nWhat the title does tell us is the framing. CUGA is the agent being discussed, and VAKRA is something that taught it lessons, most plausibly a benchmark or evaluation setting, though the item does not say so directly. The phrase \"harness engineering through configuration\" suggests the authors improved the agent by changing the harness around the model, meaning the prompts, tool definitions, loop settings and other configuration, rather than by changing or retraining the model itself. That reading comes from the title alone and should be checked against the post.\n\nThe source is a primary one: IBM Research writing about its own agent on its own organization page. It is a single source with no outside coverage in today's feeds, so there is no independent view of the results yet.\n\nThe pipeline tagged this topic for the Best skills, Frontier models and Local inference lanes. The Local inference tag may reflect discussion of open or smaller models in the post, but again, the item does not confirm this. If you read one long post today on agent reliability, this is a candidate, but go in knowing that this summary is built from a headline.",
+      "why_it_matters": "The idea in the title is one that many builders are learning the hard way: a large share of an agent's performance comes from the harness, not the model. The system prompt, how tools are described, how errors are fed back, how many steps the loop allows and when it stops can move results as much as swapping models.\n\nIf the post delivers concrete configuration lessons from a structured evaluation, that is useful in a way anecdote is not. It gives you a list of knobs to test on your own agent. A good way to use it is to pick two or three of the configuration changes they describe and apply them to an agent you already run, with a small fixed set of tasks so you can measure the difference. Keep the model constant while you do this, so you know the change came from the harness.\n\nThis also bears on process. If configuration matters this much, it deserves the same care as code: version it, review changes, and rerun your evals when it changes. Teams that treat prompts and tool schemas as loose text tend to see quiet regressions.\n\nWatch for whether the lessons transfer across models, especially to smaller or local ones, since that determines how reusable they are.",
+      "read_first": [
+        {
+          "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+          "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+          "source": "Hugging Face blog",
+          "why": "The feed carried no summary, so the post itself is the only way to learn what VAKRA is and which configuration changes actually helped CUGA."
+        }
+      ],
+      "open_question": "How much of a harness tuned against one evaluation suite carries over to real workloads, and how would you know before you ship it?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "introducing-dr-tulu-2-an-open-deep-research-agent-trained",
+      "title": "Ai2 introduces DR Tulu 2, an open deep research agent",
+      "lanes": [
+        "Best skills",
+        "Frontier models",
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 1, 2026, a post appeared on the Hugging Face blog under the allenai organization titled \"Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments.\" As with some other items today, the feed carried the title and link but no summary, so the details of the model, its benchmarks, its license and its release artifacts are not in the material we have.\n\nThe title still gives a few firm facts. This is the second version of DR Tulu, a deep research agent, meaning an agent that searches, reads and synthesizes sources to answer longer research questions. It is described as open, which from the Allen Institute for AI usually means weights and often training details are published, though the item itself does not spell out what is released. And it was trained in diverse simulated environments, which points to a training approach where the agent practices research tasks inside constructed environments rather than only learning from static examples.\n\nWhat changed from the first DR Tulu is not stated in the item. Any comparison with closed deep research products, or with the earlier version, would need to come from the post itself.\n\nThis is a primary source, the developer announcing its own work, and it is the only source in today's feeds. There is no independent testing or coverage yet. The pipeline placed it in the Best skills, Frontier models and Agents and loops lanes. Treat this as a pointer to read the post rather than a summary of its findings.",
+      "why_it_matters": "Deep research is one of the clearest agent use cases, and until recently the strongest versions were closed products. An open agent in this category matters for a few reasons if you build with AI.\n\nFirst, you can run and inspect it. With an open model and recipe you can see how it plans searches, which tools it calls and where it goes wrong, which is hard to do with a hosted product. That makes it a good study object for anyone designing their own research or retrieval loops.\n\nSecond, the training approach in the title is worth attention. Training an agent across many simulated environments is one answer to a common problem: agents that work on the benchmark but break on slightly different tasks. If the post explains how the environments were built, that is a reusable idea for your own evals, since the same environments can test agents, not just train them.\n\nA practical step: take five research questions from your own work, run them through DR Tulu 2 and whatever tool you use now, and compare citation quality and failure modes rather than just answer style. Also check the license and hardware needs before planning anything serious.",
+      "read_first": [
+        {
+          "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "source": "Hugging Face blog",
+          "why": "It is the primary announcement and the only source, and the feed gave no summary, so it is where the model details, results and release links will be."
+        }
+      ],
+      "open_question": "Do agents trained in simulated research environments hold up on messy real web searches, and what would a fair test of that look like for your own domain?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "llama-cpp-releases-b12918",
+      "title": "llama.cpp ships seven builds with speculative decoding and kernel fixes",
+      "lanes": [
+        "Frontier models",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "The llama.cpp project published a run of builds on December 2, 2026, from b12918 through b12926. Seven appear in today's feed. Each is a small, single-change release, which is how the project ships, so the picture comes from adding them up.\n\nb12918 optimizes the CUDA mmvq kernel's warp count for older Pascal GPUs that use DP4A instructions. b12919 optimizes IQ2_XSS grid gathers on Hexagon, Qualcomm's DSP, with a Qualcomm engineer listed as co-author. b12925 is another Hexagon change, fixing how infinite values in F8_E4M3 scales are handled in matrix multiply by moving the scaling step to the F32 epilogue.\n\nb12924 extends type validation for flash attention on SYCL, the Intel GPU path, so V-cache types are checked as well as K-cache types. The notes say it mirrors an earlier CUDA fix. b12921 refactors what the notes call the decision model API. The item gives few details beyond that.\n\nb12923 is a Windows build fix: in shared builds, the library and the new llama-app executable wrote to the same debug symbol file, which broke debugging. It now gives the app its own file name.\n\nb12926 is the most user-facing. The server no longer re-verifies tokens when replaying a checkpoint at temperature 0, and it re-accepts replayed draft tokens, a change tied to speculative decoding.\n\nTwo side notes from the release text: several commits are marked \"Assisted-by: Claude Opus 5.5,\" and the macOS Apple Silicon build with KleidiAI enabled is listed as disabled.",
+      "why_it_matters": "No single build here is a headline, but together they show where local inference is getting attention: older GPUs, phone and laptop NPUs, Intel GPUs and the server.\n\nIf you run llama-server, b12926 is the one to test. Avoiding re-verification on checkpoint replay at temperature 0 should cut wasted work in deterministic workloads, which is common for agents and tool calling where you want repeatable output. Benchmark tokens per second on a multi-turn agent session before and after upgrading, with speculative decoding on, and check that outputs stay identical.\n\nIf you have an old Pascal card, such as a GTX 10 series or a P40, b12918 may give a small speedup on quantized models for free. If you target Qualcomm devices, the Hexagon work, including a real correctness fix for FP8 scales, signals growing vendor involvement, which is a good sign for on-device deployment.\n\nThe SYCL change is a correctness guardrail: mismatched KV cache types could cause trouble, so Intel GPU users who quantize the KV cache should update.\n\nThe Assisted-by tags are worth noticing as a process detail. A major open source project is crediting an AI model on kernel and server commits, alongside human review.",
+      "read_first": [
+        {
+          "title": "llama.cpp releases: b12926",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12926",
+          "source": "llama.cpp releases",
+          "why": "The server speculative decoding change is the one most likely to affect throughput for agent and tool-calling workloads."
+        },
+        {
+          "title": "llama.cpp releases: b12925",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12925",
+          "source": "llama.cpp releases",
+          "why": "It is a correctness fix for FP8 scales on Qualcomm Hexagon, relevant if you deploy on phones or Snapdragon laptops."
+        },
+        {
+          "title": "llama.cpp releases: b12918",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12918",
+          "source": "llama.cpp releases",
+          "why": "A free CUDA speedup for older Pascal GPUs that many people still use for local models."
+        }
+      ],
+      "open_question": "As more llama.cpp commits carry AI assistance credits, how will the project and its users keep confidence in low-level kernel correctness across so many backends?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 6,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "be-brief-be-brilliant-be-gone",
+      "title": "How to brief executives when the stakes are high",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "Lenny's Newsletter published a piece on December 1, 2026, titled \"Be brief. Be brilliant. Be gone.\" The feed summary is a single line: it is about how to communicate effectively to executives in high-stakes situations. That is all the item provides, so the specific frameworks, examples or advice in the article are not known from this briefing.\n\nThe title borrows a well-known piece of speaking advice, often credited to Franklin D. Roosevelt, about keeping a message short, strong and then stepping aside. Paired with the summary, it suggests the article argues for compressing what you have to say to leaders, leading with the point, and not overstaying your time. The exact recommendations should be read in the original rather than assumed.\n\nThis is not a primary source and it does not fit any of the reader's lanes directly. It is included as an off-lane topic to widen the view. Lenny's Newsletter mostly covers product management, growth and careers, and this piece sits in that tradition of practical workplace advice.\n\nThere is only one source, and no other coverage in today's feeds, so there is nothing to compare or reconcile. Consider it a short read about a skill that sits next to technical work rather than inside it. The reason it earns a slot today is not the AI news value, which is zero, but how often builders now find themselves explaining AI work to people who decide budgets and priorities.",
+      "why_it_matters": "Builders who work with AI spend a growing share of their time explaining it: why an agent pilot should get more budget, why a model swap is risky, why an eval result means a launch should wait. Those conversations often happen with executives who have ten minutes and many other priorities. Good technical work can stall because the explanation was too long, too hedged or buried the decision.\n\nThe idea in the title maps neatly onto habits that already make AI work reliable. A good prompt states the goal up front, gives only the context needed and says what output is wanted. A good executive brief does the same: the decision you need, the one or two facts that support it, the main risk, and what happens next. Try writing your next update in that shape, in under 150 words, and see what you had to cut.\n\nIt also connects to process. When teams roll out AI tools, governance decisions get made in short meetings. Bringing a crisp summary of eval results, costs and failure modes, rather than a demo, tends to move things faster.\n\nOne caution: brevity should not hide uncertainty. With AI systems, the risk you leave out is often the one that matters.",
+      "read_first": [
+        {
+          "title": "Be brief. Be brilliant. Be gone.",
+          "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
+          "source": "Lenny’s Newsletter (Substack)",
+          "why": "It is the only source, and the feed gives just a one-line summary, so the article itself holds whatever concrete advice it offers."
+        }
+      ],
+      "open_question": "How do you keep an executive brief short while still conveying the real uncertainty in AI results, such as eval variance or rare but serious failures?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}
