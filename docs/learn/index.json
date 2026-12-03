@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-02",
+  "latest": "2026-12-03",
   "days": [
+    {
+      "date": "2026-12-03",
+      "topics": [
+        "Big tech and AI labs urge faster post-quantum cryptography adoption",
+        "Amazon enters the open model race with Ergo",
+        "LLM agents search for primordial black hole inflation models",
+        "AgenticRei proposes policy checks for agent actions at runtime",
+        "An investor argues low-quality US stocks are still worth shorting"
+      ]
+    },
     {
       "date": "2026-12-02",
       "topics": [

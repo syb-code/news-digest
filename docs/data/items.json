@@ -1,6 +1,52 @@
 {
-  "generated_at": "2026-12-02T13:46:06+00:00",
+  "generated_at": "2026-12-03T13:46:04+00:00",
   "items": [
+    {
+      "id": "294109a938ee21c25c88797f8a7ec8c9",
+      "title": "How People Are Using AI to Build Personal Software",
+      "url": "https://www.youtube.com/watch?v=Ibq4998Mujs",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-03T13:30:11+00:00",
+      "first_seen": "2026-12-03T13:46:04+00:00",
+      "summary": "People are using AI to build software that fits the way they work, from a CRM that updates itself from emails and meetings to a studio built around a single podcast. Drawing on 14 real-world examples, NLW explains how to spot a recurring task worth building a tool around and...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
+    {
+      "id": "20582dfa6a488dc716701550de79d0f6",
+      "title": "The Generational Opportunity to Short Low-Quality US Stocks Isn’t Over | Claire Brown",
+      "url": "https://www.youtube.com/watch?v=uY6kvL-lU0Y",
+      "source": "@Monetary-Matters",
+      "source_type": "youtube",
+      "published": "2026-12-02T21:00:34+00:00",
+      "first_seen": "2026-12-03T13:46:04+00:00",
+      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Claire Brown, CIO and founder of Aristides Capital, joins Max Wiethe on Other People’s Money to break...",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [],
+      "bucket": "deeper"
+    },
+    {
+      "id": "47ec2dac6f26916f5e50ad5dc1c9e155",
+      "title": "Bezos is Back with America's Best Open AI Model",
+      "url": "https://www.youtube.com/watch?v=GtCCv2s5TD4",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-02T20:52:47+00:00",
+      "first_seen": "2026-12-03T13:46:04+00:00",
+      "summary": "Amazon has entered the open model race with Ergo, announced by Jeff Bezos and billed as the strongest US open weight model yet. NLW breaks down the benchmarks, the early reviews, and why enterprises wanting control over costs and data could make this release matter far beyond...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "566a449e496321f00955afaab7c63bca",
       "title": "People Must Remain in Control of the Future",
@@ -618,22 +664,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "0d1039c736e08c17b3752bcfff293cc6",
-      "title": "Washington Fired Jensen Huang",
-      "url": "https://www.youtube.com/watch?v=1kf1QWG_YKQ",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-14T14:35:53+00:00",
-      "first_seen": "2026-11-14T20:00:16+00:00",
-      "summary": "Jensen Huang’s exit from Nvidia marks the start of a harder line on China, chip export controls, and corporate power in Washington. NLW breaks down the fight over chip policy, the congressional hearings ahead, the doubts about the spy claims, and what Nvidia’s leadership...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "31a350be1dfd663e46cfb32cf5d4ff1f",
       "title": "Deep Learning Weekly: Issue 481",
       "url": "https://www.deeplearningweekly.com/p/deep-learning-weekly-issue-481",
@@ -645,22 +675,6 @@
       "read_minutes": 8,
       "duration_sec": null,
       "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "fbb6dfaa46682d55b588cd4e0b4727d6",
-      "title": "Jensen Huang Is Out. Everything in AI Is Now Up for Grabs.",
-      "url": "https://www.youtube.com/watch?v=Dt7Q_VQxGHc",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-12T18:44:15+00:00",
-      "first_seen": "2026-11-12T19:56:27+00:00",
-      "summary": "Jensen Huang is out at Nvidia, leaving a power vacuum that stretches across the AI industry. NLW examines the allegations behind his departure, who stands to benefit, and what happens when the industry loses one of its most influential figures. From China policy and open...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
       "bucket": "deeper"
     },
     {
@@ -857,22 +871,6 @@
       "read_minutes": 4,
       "duration_sec": null,
       "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "a093e23551d58ac0079edce66868c159",
-      "title": "AI Just Fell Through The “Liquidity Trap Door,” Argues Macro Investor Dan Krausz",
-      "url": "https://www.youtube.com/watch?v=cfzHuNidgKU",
-      "source": "@Monetary-Matters",
-      "source_type": "youtube",
-      "published": "2026-11-01T18:11:46+00:00",
-      "first_seen": "2026-11-01T18:11:46+00:00",
-      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Dan Kraus of Blue Door Asset Management argues that the AI sell-off isn’t about AI fundamentals but...",
-      "read_minutes": 4,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
       "bucket": "deeper"
     },
     {

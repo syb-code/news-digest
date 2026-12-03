@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T13:46:34+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 4125,
+    "output_tokens": 5787,
+    "cost_usd": 0.13224
+  },
+  "email_summary": "Today: eight major tech companies back a faster US move to post-quantum cryptography, and Amazon releases Ergo, billed as the strongest US open weight model. Two arXiv papers follow: one uses LLM agents to search for physics models, the other proposes policy-based runtime security for tool-using agents. The off-lane pick is an investor's case for shorting low-quality US stocks.",
+  "topics": [
+    {
+      "id": "joint-statement-on-transition-to-post-quantum-cryptography",
+      "title": "Big tech and AI labs urge faster post-quantum cryptography adoption",
+      "lanes": [
+        "Frontier models",
+        "Best practices",
+        "Best processes"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 2, 2026, OpenAI published a joint statement on the transition to post-quantum cryptography. According to OpenAI's summary, the signers are Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle. They back a U.S. government call for faster adoption of the post-quantum cryptography standards from NIST, the National Institute of Standards and Technology. Post-quantum cryptography means encryption and signature schemes designed to resist attacks from future quantum computers.\n\nA day later, the Latent Space AINews roundup covered the same statement under a stronger headline. It said the NSA, frontier labs and hyperscalers had raised their highest alert to move to post-quantum cryptography now. Its summary lists Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle, and does not name Amazon, so the two sources differ slightly on who signed. The primary source, OpenAI's page, includes Amazon.\n\nLatent Space also says the statement was based on \"Private AI disclosures\" that prompted an urgent encryption advisory. The items give no detail on what those disclosures are, who made them, or what they revealed. It is not clear from the feed whether this points to AI speeding up cryptanalysis, to progress in quantum hardware, or to something else. The items also do not give the NSA's exact role or any deadlines. Treat \"highest alert\" as Latent Space's framing until you read the primary statement.\n\nWhat is clearly new: the frontier AI labs, the major clouds, Apple and Cloudflare are speaking together and publicly in support of moving faster on NIST's standards. That is a coordinated push from the companies that run most of the infrastructure AI builders depend on.",
+      "why_it_matters": "If you build with AI, most of your data moves through the companies that signed this statement: model APIs, cloud storage, CDNs and identity providers. When they push together for faster migration, expect defaults to change in TLS libraries, SDKs, key management services and browser settings. Some of those changes can break older clients, pinned certificates or custom crypto code.\n\nFor best practices, this is a good time to take inventory. List where your systems use public-key cryptography: TLS to model endpoints, signed webhooks, JWTs, SSH keys, encrypted backups and any vector stores or logs holding sensitive prompts. Long-lived secrets matter most, because data captured today could be decrypted later.\n\nFor processes, give someone ownership of crypto agility. That means being able to swap algorithms without rewriting the app. Check whether your cloud provider already offers hybrid post-quantum key exchange, and test it in staging before it becomes the default.\n\nThe unexplained \"Private AI disclosures\" in the Latent Space coverage are worth watching. If AI systems are contributing to security findings serious enough to move eight companies at once, the gap between AI capability and security practice may be shrinking faster than planned. Read the primary statement before acting on the stronger framing, and watch for follow-up guidance from NIST or the NSA with concrete timelines.",
+      "read_first": [
+        {
+          "title": "Joint statement on transition to post-quantum cryptography",
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+          "source": "OpenAI news",
+          "why": "It is the primary source and settles who signed and what was actually asked for."
+        },
+        {
+          "title": "[AINews] NSA, Frontier Labs, and Hyperscalers Raise Highest Alert to Move to Post-Quantum Cryptography Now",
+          "url": "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/",
+          "source": "Latent Space",
+          "why": "It adds the NSA angle and the claim about private AI disclosures, which you should weigh against the primary text."
+        }
+      ],
+      "open_question": "What were the private AI disclosures behind this push, and do they mean AI is shortening the timeline for breaking today's encryption?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 2,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 9,
+        "score": 5.7
+      }
+    },
+    {
+      "id": "podcast-21-amazon-s-ergo-open-model-us-china-gap-check-in",
+      "title": "Amazon enters the open model race with Ergo",
+      "lanes": [
+        "Frontier models",
+        "AI in marketing"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 2, 2026, Amazon announced Ergo, an open weight model. According to the AI Daily Brief, Jeff Bezos announced it himself and it is billed as the strongest US open weight model so far. Open weight means the trained parameters are released so others can download, run and fine-tune the model.\n\nThe AI Daily Brief episode, \"Bezos is Back with America's Best Open AI Model,\" walks through Ergo's benchmarks and early reviews. It argues that enterprises wanting control over costs and data could make the release matter well beyond the benchmarks. The feed summary is cut off, so the items do not give the actual benchmark numbers, model sizes, license terms or hardware requirements.\n\nThe same day, Interconnects published Podcast #21. Florian Brand and Nathan Lambert, who now podcast once a month for Interconnects, discuss Amazon's Ergo, a check-in on the gap between US and Chinese models, escalating geopolitics, and predictions about recursive self-improvement (RSI) in 2027. The feed summary only describes the podcast format, so the items do not say what the hosts concluded about Ergo or how large they think the US-China gap is.\n\nWhat is new is a big US cloud company releasing a model it presents as the leading American open weight option. Both items are commentary rather than Amazon's own release, so claims like \"strongest\" and \"best\" come from secondary sources. Check the model card before relying on them.",
+      "why_it_matters": "For a builder, a strong open weight model from a major US company changes some practical choices. If Ergo holds up, it is a candidate when you need to keep data in house, control costs, or fine-tune for a narrow task without depending on a closed API. US-made weights may also be easier to approve in companies whose compliance teams have been wary of Chinese open models.\n\nWhat to do: when the weights and model card are available, run Ergo on your own evals, not just public benchmarks. Compare it with your current open model and with the closed model you use now on the same tasks, and track cost per task. Check the license for commercial use limits. Look for quantized versions and see whether a useful size runs on one GPU or a laptop.\n\nFor the marketing lane, cheaper self-hosted models make high-volume content work cheaper: drafting variants, tagging, summarizing campaign data. Whether quality is good enough is something to test on your own content before switching.\n\nWatch the Interconnects discussion of the US-China gap. If American open models are catching up, the open model landscape your stack depends on could shift over the next year.",
+      "read_first": [
+        {
+          "title": "Bezos is Back with America's Best Open AI Model",
+          "url": "https://www.youtube.com/watch?v=GtCCv2s5TD4",
+          "source": "@AIDailyBrief",
+          "why": "It focuses on Ergo itself, its benchmarks and early reviews, and the enterprise cost and data angle."
+        },
+        {
+          "title": "Podcast #21: Amazon's Ergo Open Model, US-China Gap Check-In, Escalating Geopolitics, and 2027 RSI Predictions",
+          "url": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+          "source": "Interconnects",
+          "why": "It places Ergo in the wider picture of US-China competition from hosts who follow open models closely."
+        }
+      ],
+      "open_question": "Does Ergo's lead hold up on independent evals and real workloads, and will Amazon keep releasing open weights or treat this as a one-off?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 2,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 4.2
+      }
+    },
+    {
+      "id": "agentic-program-search-for-primordial-black-hole-models-in",
+      "title": "LLM agents search for primordial black hole inflation models",
+      "lanes": [
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 2, 2026, a paper on arXiv described using LLM agents to construct models in cosmology. The physics problem is to build a single-field model of inflation that can produce primordial black holes as dark matter while staying consistent with the cosmic microwave background. The authors say such models are difficult to construct by hand.\n\nThey automate the construction with AgenticEvolve, an evolutionary program search framework driven by large language model agents, which the same group described in an earlier paper (arXiv:2610.31326). In evolutionary program search, candidate programs, here candidate physics models written as code, are generated, scored and improved over many rounds.\n\nEach run consists of several parallel searches, which the authors call islands. On each island an agent carries out the search in a persistent setting. The summary is cut off at that point, so the items do not say what \"persistent\" covers, whether that is a long-lived workspace, memory or context, or how islands share results.\n\nThe items also do not report the results: how many valid models the system found, whether any were new to the field, how they were checked against CMB constraints, which LLM was used, or what a run costs. This is a single source, a primary research paper, and nobody else has covered it yet. What can be said is that a research group is applying an agent-based evolutionary loop to a real open problem in theoretical physics, rather than to a benchmark.",
+      "why_it_matters": "This paper is a good example of a pattern you can reuse: pair LLM agents with an automatic scorer and let them evolve candidate solutions in parallel. The domain is cosmology, but the structure fits many build problems. Anywhere you can write a program that checks whether an answer is good, such as passing tests, meeting a performance target or satisfying constraints, you can run a search loop over candidates.\n\nA few design choices are worth noting for your own agent loops. Parallel islands keep diversity, so the search does not collapse onto one idea early. Persistent agents can build on their own earlier attempts instead of starting fresh each round. The physics constraints act as an eval that the agent cannot argue its way past, which is the main guardrail in a setup like this.\n\nTo try it: pick a narrow task with a hard numeric scorer, such as tuning a prompt against an eval set or optimizing a slow function against a benchmark. Run a few independent agent searches, keep the best candidates, and feed them back as seeds. Log everything so you can see where progress came from.\n\nWatch the companion AgenticEvolve paper and any released code. The questions that matter are cost per useful result and whether agents found anything a human expert had not.",
+      "read_first": [
+        {
+          "title": "Agentic program search for primordial black hole models in single-field inflation",
+          "url": "https://arxiv.org/abs/2612.03968v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the method section shows how islands, persistence and scoring fit together."
+        }
+      ],
+      "open_question": "Are agent-driven evolutionary searches finding genuinely new solutions, or mostly rediscovering known ones faster, and how would you tell the difference?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "agenticrei-a-holistic-security-framework-for-agentic-ai",
+      "title": "AgenticRei proposes policy checks for agent actions at runtime",
+      "lanes": [
+        "Agents and loops",
+        "Best practices",
+        "Best processes"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 2, 2026, a paper titled \"AgenticRei: A Holistic Security Framework for Agentic AI Systems\" appeared on arXiv. It addresses a known weakness of agents that call tools: they can be induced, for example by injected content, to take actions outside their intended authority. This is the prompt injection problem applied to agents that can act.\n\nThe authors identify two common defenses and their limits. Prompt-level safeguards, such as security instructions in the system prompt, depend on the agent choosing to follow them, and injected content can override them. Basic tool allowlists only say which tools an agent may call. They cannot express the conditions under which a particular action is authorized, such as which records, amounts or recipients are allowed.\n\nThe paper argues that in real enterprise deployments, runtime security governance has to evaluate each proposed action against explicit policies before it runs. The summary is cut off at that point, mid-sentence on what appears to be a point about verified elements, so the items do not describe AgenticRei's architecture, its policy language, how policies are written or enforced, how it was evaluated, or how much overhead it adds.\n\nThis is a single primary source with no outside coverage yet. What it clearly adds is a framing: agent security should sit outside the model as a policy layer that checks actions, rather than inside the prompt where it depends on the model behaving well.",
+      "why_it_matters": "If you ship agents with real tool access, this is the security model worth moving toward. Instructions in the system prompt are not enforcement. Anything the agent reads, such as a web page, an email, a ticket or a file, can carry instructions that override them. The paper names the gap many teams have: an allowlist says \"may call send_email\" but not \"may only email addresses in this domain.\"\n\nA concrete change you can make now: put a check between the agent and its tools. Before any action with side effects runs, a deterministic piece of code, not the model, evaluates the tool name and arguments against rules. Start with rules for the riskiest actions: payments, deletes, outbound messages, permission changes and code execution. Deny by default, log every decision, and route borderline cases to a human.\n\nFor evals, add prompt injection tests to your suite. Plant hostile instructions in documents and tool outputs and confirm the policy layer blocks the resulting actions even when the model goes along with them.\n\nFor process, treat agent policies like access control: written down, reviewed and versioned. Watch for whether AgenticRei publishes code or a policy format, and whether MCP and agent frameworks begin to support action-level policy hooks natively.",
+      "read_first": [
+        {
+          "title": "AgenticRei:A Holistic Security Framework for Agentic AI Systems",
+          "url": "https://arxiv.org/abs/2612.04095v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and its design section will show whether the policy approach is practical to adopt."
+        }
+      ],
+      "open_question": "Can explicit action policies be written precisely enough for open-ended agents without either blocking useful work or leaving gaps an injected prompt can slip through?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 5,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "the-generational-opportunity-to-short-low-quality-us-stocks",
+      "title": "An investor argues low-quality US stocks are still worth shorting",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "On December 2, 2026, the Monetary Matters channel posted an episode of its show Other People's Money. Host Max Wiethe interviews Claire Brown, chief investment officer and founder of Aristides Capital. The title states her argument: that the generational opportunity to short low-quality US stocks is not over.\n\nShorting means betting that a stock's price will fall. \"Low-quality\" in investing usually refers to companies with weak profits, heavy debt or shaky business models, though the feed does not say how Brown defines it.\n\nThe item is thin. Most of the feed summary is a sponsor message for an ETF, and the description is cut off just as it starts to explain what Brown and Wiethe break down. The items do not include her specific reasoning, the sectors or companies she has in mind, the time frame, or any data behind the claim. Nothing in the items mentions AI, and it is the only source on this topic.\n\nSo what can be said is limited: a professional short seller is publicly arguing that a large share of the US stock market remains overvalued relative to its quality, and that the trade still has room to run. Anything beyond that would be guessing. If you want her actual case, you will need to watch the episode, and keep in mind that the show is sponsored and that short sellers have a position in the outcome they describe.",
+      "why_it_matters": "This is off lane, but it connects to anyone building with AI in a simple way: markets decide which companies survive a downturn, and much of the AI tool stack is made of young companies. If a respected investor thinks weak-quality firms are still overpriced, that is a reminder that funding for unprofitable companies can tighten fast.\n\nFor your own work, that translates into supplier risk. Look at the AI tools your team depends on: vector databases, agent platforms, eval services, niche model APIs, marketing automation. Ask which are run by companies that may not have a lasting business. For each critical one, know how you would export your data and what you would switch to. Prefer tools with open formats or self-hosted options where the risk is high.\n\nIt also sharpens how you pitch your own AI projects. In a market skeptical of weak businesses, the projects that survive budget reviews are the ones that show real savings or revenue, measured, not promised. Tie your AI work to numbers like time saved per task or cost per outcome.\n\nFinally, it is a useful exercise in reading a source critically. The episode is sponsored, and the speaker profits if her view is right. The same habit applies to AI coverage: check who benefits from a claim before acting on it.",
+      "read_first": [
+        {
+          "title": "The Generational Opportunity to Short Low-Quality US Stocks Isn’t Over | Claire Brown",
+          "url": "https://www.youtube.com/watch?v=uY6kvL-lU0Y",
+          "source": "@Monetary-Matters",
+          "why": "It is the only source, and her actual argument is only available in the episode itself."
+        }
+      ],
+      "open_question": "If funding tightens for weaker companies, which parts of the AI tool ecosystem are most exposed, and how much of your stack depends on them?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}

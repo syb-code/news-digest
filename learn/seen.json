@@ -2870,6 +2870,145 @@
         "llama.cpp releases"
       ],
       "primary": true
+    },
+    {
+      "id": "agentic-program-search-for-primordial-black-hole-models-in",
+      "title": "LLM agents search for primordial black hole inflation models",
+      "date": "2026-12-03",
+      "logged_at": "2026-12-03T13:47:52+00:00",
+      "terms": [
+        "black",
+        "field",
+        "hole",
+        "inflation",
+        "primordial",
+        "program",
+        "search",
+        "single",
+        "agentic",
+        "models",
+        "2610.31326",
+        "agenticevolve"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.03968v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "agenticrei-a-holistic-security-framework-for-agentic-ai",
+      "title": "AgenticRei proposes policy checks for agent actions at runtime",
+      "date": "2026-12-03",
+      "logged_at": "2026-12-03T13:47:52+00:00",
+      "terms": [
+        "agenticrei",
+        "holistic",
+        "systems",
+        "security",
+        "framework",
+        "agentic",
+        "addition",
+        "allowlists",
+        "authority",
+        "authorized",
+        "basic",
+        "conditions"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.04095v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "joint-statement-on-transition-to-post-quantum-cryptography",
+      "title": "Big tech and AI labs urge faster post-quantum cryptography adoption",
+      "date": "2026-12-03",
+      "logged_at": "2026-12-03T13:47:52+00:00",
+      "terms": [
+        "cryptography",
+        "quantum",
+        "post",
+        "transition",
+        "ainews",
+        "alert",
+        "highest",
+        "hyperscalers",
+        "nsa",
+        "joint",
+        "statement",
+        "cloudflare"
+      ],
+      "urls": [
+        "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/",
+        "https://openai.com/index/joint-statement-post-quantum-cryptography"
+      ],
+      "sources": [
+        "Latent Space",
+        "OpenAI news"
+      ],
+      "primary": true
+    },
+    {
+      "id": "podcast-21-amazon-s-ergo-open-model-us-china-gap-check-in",
+      "title": "Amazon enters the open model race with Ergo",
+      "date": "2026-12-03",
+      "logged_at": "2026-12-03T13:47:52+00:00",
+      "terms": [
+        "open",
+        "model",
+        "ergo",
+        "amazon",
+        "america",
+        "bezos",
+        "escalating",
+        "geopolitics",
+        "rsi",
+        "china",
+        "gap",
+        "predictions"
+      ],
+      "urls": [
+        "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+        "https://www.youtube.com/watch?v=GtCCv2s5TD4"
+      ],
+      "sources": [
+        "@AIDailyBrief",
+        "Interconnects"
+      ],
+      "primary": false
+    },
+    {
+      "id": "the-generational-opportunity-to-short-low-quality-us-stocks",
+      "title": "An investor argues low-quality US stocks are still worth shorting",
+      "date": "2026-12-03",
+      "logged_at": "2026-12-03T13:47:52+00:00",
+      "terms": [
+        "claire",
+        "generational",
+        "opportunity",
+        "brown",
+        "low",
+        "quality",
+        "isnt",
+        "short",
+        "stocks",
+        "aristides",
+        "cio",
+        "wiethe"
+      ],
+      "urls": [
+        "https://www.youtube.com/watch?v=uY6kvL-lU0Y"
+      ],
+      "sources": [
+        "@Monetary-Matters"
+      ],
+      "primary": false
     }
   ]
 }
