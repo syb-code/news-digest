@@ -1,6 +1,20 @@
 {
-  "generated_at": "2026-12-04T13:46:03+00:00",
+  "generated_at": "2026-12-04T20:00:15+00:00",
   "items": [
+    {
+      "id": "39ad0f26d7f03f91eedd00465c305445",
+      "title": "Deep Learning Weekly: Issue 484",
+      "url": "https://www.deeplearningweekly.com/p/deep-learning-weekly-issue-484",
+      "source": "Deep Learning Weekly",
+      "source_type": "rss",
+      "published": "2026-12-04T18:02:10+00:00",
+      "first_seen": "2026-12-04T20:00:15+00:00",
+      "summary": "Amazon's Ergo, Verifiable Social Reasoning for LLM Assistants, a paper on Letting Models Manage Their Own Context: Where We Stand, and many more!",
+      "read_minutes": 8,
+      "duration_sec": null,
+      "themes": [],
+      "bucket": "deeper"
+    },
     {
       "id": "f1105f6dbf7cb4f9b56391c57e1e7e45",
       "title": "Why OpenAI and Anthropic Must Release Their Secret Models",
@@ -1379,20 +1393,6 @@
       "first_seen": "2026-07-21T09:38:11+00:00",
       "summary": "New Models, IPO Announcements, and the Rise of Open Source Competitors",
       "read_minutes": 4,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "highlight"
-    },
-    {
-      "id": "5acc3c9930f65e603d76e00ad4de6bf8",
-      "title": "Deep Learning Weekly: Issue 464",
-      "url": "https://www.deeplearningweekly.com/p/deep-learning-weekly-issue-464",
-      "source": "Deep Learning Weekly",
-      "source_type": "rss",
-      "published": "2026-07-16T15:01:04+00:00",
-      "first_seen": "2026-07-16T15:01:04+00:00",
-      "summary": "Thinking Machines' Inkling, How We Optimized Opik’s MCP Server for Cost & Performance, Metacognition in LLMs: Foundations, Progress, and Opportunities, and many more!",
-      "read_minutes": 5,
       "duration_sec": null,
       "themes": [],
       "bucket": "highlight"
