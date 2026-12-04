@@ -3009,6 +3009,143 @@
         "@Monetary-Matters"
       ],
       "primary": false
+    },
+    {
+      "id": "agentic-geometric-perception",
+      "title": "Agentic Geometric Perception",
+      "date": "2026-12-04",
+      "logged_at": "2026-12-04T13:48:09+00:00",
+      "terms": [
+        "geometric",
+        "perception",
+        "agentic",
+        "adapt",
+        "capability",
+        "captured",
+        "compose",
+        "dynamically",
+        "explore",
+        "feed",
+        "fixed",
+        "following"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.06322v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "b12978-opencl-split-backend-implementation-by-operation",
+      "title": "b12978: opencl: split backend implementation by operation (#29354)",
+      "date": "2026-12-04",
+      "logged_at": "2026-12-04T13:48:09+00:00",
+      "terms": [
+        "29354",
+        "b12978",
+        "backend",
+        "implementation",
+        "operation",
+        "opencl",
+        "split",
+        "assisted",
+        "opus5.5",
+        "5.5",
+        "opus",
+        "codex"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12978"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "b12980-metal-support-bf16-k-v-and-fix-the-fa-kv-rows",
+      "title": "b12980: metal : support bf16 K/V and fix the FA kv_rows partial chunks (#33608)",
+      "date": "2026-12-04",
+      "logged_at": "2026-12-04T13:48:09+00:00",
+      "terms": [
+        "33608",
+        "b12980",
+        "bf16",
+        "metal",
+        "partial",
+        "rows",
+        "chunks",
+        "fix",
+        "support",
+        "1017",
+        "256gb",
+        "accumulator"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12980"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "cadagentbench-benchmarking-llm-agents-on-end-to-end",
+      "title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
+      "date": "2026-12-04",
+      "logged_at": "2026-12-04T13:48:09+00:00",
+      "terms": [
+        "benchmarking",
+        "cadagentbench",
+        "mechanical",
+        "engineering",
+        "llm",
+        "workflows",
+        "end",
+        "agents",
+        "aided",
+        "automating",
+        "closed",
+        "computer"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.06015v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "enable-reasoning-based-robotic-navigation-with-nvidia",
+      "title": "Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo",
+      "date": "2026-12-04",
+      "logged_at": "2026-12-04T13:48:09+00:00",
+      "terms": [
+        "reasoning",
+        "alpamayo",
+        "auditable",
+        "compiling",
+        "esta",
+        "mem",
+        "navigation",
+        "enable",
+        "resolution",
+        "robotic",
+        "trajectories",
+        "visual"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.05939v1",
+        "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/"
+      ],
+      "sources": [
+        "NVIDIA technical blog",
+        "arXiv agents"
+      ],
+      "primary": true
     }
   ]
 }

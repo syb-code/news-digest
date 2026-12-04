@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T13:47:01+00:00",
+  "model": "extractive",
+  "llm": false,
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0.0
+  },
+  "email_summary": "Today's briefing covers 5 topics: Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo, Agentic Geometric Perception, b12978: opencl: split backend implementation by operation (#29354), b12980: metal : support bf16 K/V and fix the FA kv_rows partial chunks (#33608) and CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows.",
+  "topics": [
+    {
+      "id": "enable-reasoning-based-robotic-navigation-with-nvidia",
+      "title": "Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo",
+      "lanes": [
+        "Agents and loops",
+        "Frontier models",
+        "Efficiencies"
+      ],
+      "off_lane": false,
+      "what_happened": "NVIDIA technical blog: As robots take on more varied tasks in complex environments, reasoning models become increasingly important for guiding their mobility using task intent and...\n\narXiv agents: Cognitive science shows that human visual memory binds observations to their sources for reliable decisions. In recent years, multimodal large language models (MLLMs) have approached human visual reasoning ability, but processing high-resolution images remains challenging. Existing agent methods enhance the visual perception ability of MLLMs, and multi-agent systems further improve complex reasoning by splitting tasks and assigning them to specialized roles. However, as multi-agent...",
+      "why_it_matters": "2 sources covered this story, including a primary source. It is new since last week. It fits your Agents and loops, Frontier models and Efficiencies lanes. Today's briefing was built without a model, so this topic quotes the feeds instead of explaining them.",
+      "read_first": [
+        {
+          "title": "Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo",
+          "url": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
+          "source": "NVIDIA technical blog",
+          "why": "Primary source."
+        },
+        {
+          "title": "ESTA-Mem: Compiling Multi-Agent Trajectories into Auditable Memory for High-Resolution Visual Reasoning",
+          "url": "https://arxiv.org/abs/2612.05939v1",
+          "source": "arXiv agents",
+          "why": "Primary source."
+        }
+      ],
+      "open_question": "What does this change for your work on Agents and loops?",
+      "reading_minutes": 1,
+      "signals": {
+        "sources": 2,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 6,
+        "score": 5.7
+      }
+    },
+    {
+      "id": "agentic-geometric-perception",
+      "title": "Agentic Geometric Perception",
+      "lanes": [
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "arXiv agents: AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D structure and motion from visual observations, where images and videos captured in the wild may require different sources of evidence and reasoning strategies. Existing methods, whether feed-forward, optimization-based, or their...",
+      "why_it_matters": "One source covered this story, including a primary source. It is new since last week. It fits your Agents and loops lane. Today's briefing was built without a model, so this topic quotes the feeds instead of explaining them.",
+      "read_first": [
+        {
+          "title": "Agentic Geometric Perception",
+          "url": "https://arxiv.org/abs/2612.06322v1",
+          "source": "arXiv agents",
+          "why": "Primary source."
+        }
+      ],
+      "open_question": "What does this change for your work on Agents and loops?",
+      "reading_minutes": 1,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "b12978-opencl-split-backend-implementation-by-operation",
+      "title": "b12978: opencl: split backend implementation by operation (#29354)",
+      "lanes": [
+        "Frontier models",
+        "Agents and loops",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "llama.cpp releases: Assisted-by: OpenAI Codex Assisted-by: Claude Opus 5.5",
+      "why_it_matters": "One source covered this story, including a primary source. It is new since last week. It fits your Frontier models, Agents and loops and Local inference lanes. Today's briefing was built without a model, so this topic quotes the feeds instead of explaining them.",
+      "read_first": [
+        {
+          "title": "b12978: opencl: split backend implementation by operation (#29354)",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12978",
+          "source": "llama.cpp releases",
+          "why": "Primary source."
+        }
+      ],
+      "open_question": "What does this change for your work on Frontier models?",
+      "reading_minutes": 1,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 5,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "b12980-metal-support-bf16-k-v-and-fix-the-fa-kv-rows",
+      "title": "b12980: metal : support bf16 K/V and fix the FA kv_rows partial chunks (#33608)",
+      "lanes": [
+        "Local inference",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "llama.cpp releases: metal : accumulate the bf16 flash attention O in bfloat The bf16 prefill kernel kept the O accumulator in half while Q/K/V are bfloat, which mixed the accumulator type with the operands. Accumulate in bfloat and rescale the O matrix in float, since Metal does not allow bfloat4 *= float. Assisted-by: dsh:llama.cpp/ggml-org/DeepSeek-V4.1-Flash-1017-GGUF (Mac Studio, M5 Ultra, 256GB) metal : fix flash attention kv_rows with partial K/V chunks The kv_rows path assumed the row lists are padded to...",
+      "why_it_matters": "One source covered this story, including a primary source. It is new since last week. It fits your Local inference and Frontier models lanes. Today's briefing was built without a model, so this topic quotes the feeds instead of explaining them.",
+      "read_first": [
+        {
+          "title": "b12980: metal : support bf16 K/V and fix the FA kv_rows partial chunks (#33608)",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12980",
+          "source": "llama.cpp releases",
+          "why": "Primary source."
+        }
+      ],
+      "open_question": "What does this change for your work on Local inference?",
+      "reading_minutes": 1,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 5,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "cadagentbench-benchmarking-llm-agents-on-end-to-end",
+      "title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
+      "lanes": [
+        "Agents and loops",
+        "Best processes",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "arXiv agents: Large language model (LLM) agents show strong promise for automating mechanical part development, from reading drawings and standards to computer-aided design and physics simulation. However, existing benchmarks remain fragmented, mostly testing single-turn shape generation without structural physics or relying on model-based judges. We introduce CADAgentBench, an agentic benchmark for end-to-end mechanical engineering workflows across closed-ended reconstruction and open-ended structural...",
+      "why_it_matters": "One source covered this story, including a primary source. It is new since last week. It fits your Agents and loops, Best processes and Frontier models lanes. Today's briefing was built without a model, so this topic quotes the feeds instead of explaining them.",
+      "read_first": [
+        {
+          "title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
+          "url": "https://arxiv.org/abs/2612.06015v1",
+          "source": "arXiv agents",
+          "why": "Primary source."
+        }
+      ],
+      "open_question": "What does this change for your work on Agents and loops?",
+      "reading_minutes": 1,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 5,
+        "score": 3.7
+      }
+    }
+  ]
+}

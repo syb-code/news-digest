@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-03",
+  "latest": "2026-12-04",
   "days": [
+    {
+      "date": "2026-12-04",
+      "topics": [
+        "Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo",
+        "Agentic Geometric Perception",
+        "b12978: opencl: split backend implementation by operation (#29354)",
+        "b12980: metal : support bf16 K/V and fix the FA kv_rows partial chunks (#33608)",
+        "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows"
+      ]
+    },
     {
       "date": "2026-12-03",
       "topics": [

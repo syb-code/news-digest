@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-03T13:46:04+00:00",
+  "generated_at": "2026-12-04T13:46:03+00:00",
   "items": [
+    {
+      "id": "f1105f6dbf7cb4f9b56391c57e1e7e45",
+      "title": "Why OpenAI and Anthropic Must Release Their Secret Models",
+      "url": "https://www.youtube.com/watch?v=n9X9Lbudu9M",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-03T21:06:15+00:00",
+      "first_seen": "2026-12-04T13:46:03+00:00",
+      "summary": "The AI Daily Brief helps you understand the most important news and discussions in AI. Subscribe to the podcast version of The AI Daily Brief wherever you listen: https://pod.link/1680633614 Get it ad free at http://patreon.com/aidailybrief Learn more about the show...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "294109a938ee21c25c88797f8a7ec8c9",
       "title": "How People Are Using AI to Build Personal Software",
@@ -553,22 +569,6 @@
       "read_minutes": 3,
       "duration_sec": null,
       "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "ce265686073e8c7b0d9dfab6900fb5fc",
-      "title": "7 Things AI-Native Companies Do Differently",
-      "url": "https://www.youtube.com/watch?v=zXrty-ZAIUo",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-17T01:24:07+00:00",
-      "first_seen": "2026-11-17T13:46:08+00:00",
-      "summary": "The AI Daily Brief helps you understand the most important news and discussions in AI. Subscribe to the podcast version of The AI Daily Brief wherever you listen: https://pod.link/1680633614 Get it ad free at http://patreon.com/aidailybrief Learn more about the show...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
       "bucket": "deeper"
     },
     {
