@@ -3146,6 +3146,134 @@
         "arXiv agents"
       ],
       "primary": true
+    },
+    {
+      "id": "ash-a-leading-physical-ai-model-built-for-the-edge",
+      "title": "Multiverse Computing introduces Ash, a compact robot model for edge hardware",
+      "date": "2026-12-05",
+      "logged_at": "2026-12-05T13:48:11+00:00",
+      "terms": [
+        "ash",
+        "physical",
+        "edge",
+        "leading"
+      ],
+      "urls": [
+        "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+      ],
+      "sources": [
+        "Hugging Face blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "claude-code-releases-v2-1-337",
+      "title": "Claude Code v2.1.337 adds git plugin installs and richer mods",
+      "date": "2026-12-05",
+      "logged_at": "2026-12-05T13:48:11+00:00",
+      "terms": [
+        "v2.1.337",
+        "code",
+        "added",
+        "address",
+        "away",
+        "box",
+        "button",
+        "cards",
+        "chords",
+        "clickable",
+        "desktop",
+        "details"
+      ],
+      "urls": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+      ],
+      "sources": [
+        "Claude Code releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "deep-learning-weekly-issue-484",
+      "title": "Deep Learning Weekly 484 covers Ergo, social reasoning and context",
+      "date": "2026-12-05",
+      "logged_at": "2026-12-05T13:48:11+00:00",
+      "terms": [
+        "484",
+        "assistants",
+        "letting",
+        "manage",
+        "social",
+        "stand",
+        "verifiable",
+        "amazon",
+        "ergo",
+        "reasoning",
+        "context",
+        "llm"
+      ],
+      "urls": [
+        "https://www.deeplearningweekly.com/p/deep-learning-weekly-issue-484"
+      ],
+      "sources": [
+        "Deep Learning Weekly"
+      ],
+      "primary": false
+    },
+    {
+      "id": "monitor-aws-quick-and-kiro-usage-and-adoption-across-your",
+      "title": "AWS shows how to track Quick and Kiro adoption with usage datasets",
+      "date": "2026-12-05",
+      "logged_at": "2026-12-05T13:48:11+00:00",
+      "terms": [
+        "adoption",
+        "aws",
+        "kiro",
+        "monitor",
+        "organization",
+        "quick",
+        "across",
+        "usage",
+        "ask",
+        "datasets",
+        "extend",
+        "four"
+      ],
+      "urls": [
+        "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/"
+      ],
+      "sources": [
+        "AWS machine learning blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "ollama-releases-v0-40-21",
+      "title": "Ollama v0.40.21 adds Qwen4-35B-A3B and a llama.cpp update",
+      "date": "2026-12-05",
+      "logged_at": "2026-12-05T13:48:11+00:00",
+      "terms": [
+        "ollama",
+        "rc0",
+        "v0.40.21",
+        "v0.40.22",
+        "20125",
+        "20138",
+        "20145",
+        "280",
+        "alibaba",
+        "available",
+        "b12973",
+        "budget20"
+      ],
+      "urls": [
+        "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+        "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc0"
+      ],
+      "sources": [
+        "Ollama releases"
+      ],
+      "primary": true
     }
   ]
 }

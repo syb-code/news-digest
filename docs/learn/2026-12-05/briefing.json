@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T13:46:53+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 3696,
+    "output_tokens": 5953,
+    "cost_usd": 0.133844
+  },
+  "email_summary": "Today: Multiverse Computing's Ash, a compact physical AI model for edge robots. Claude Code v2.1.337 adds plugin install from git and richer mods. AWS shows how to track Quick and Kiro adoption. Ollama v0.40.21 brings Qwen4-35B-A3B. Deep Learning Weekly 484 widens the view with context management research.",
+  "topics": [
+    {
+      "id": "ash-a-leading-physical-ai-model-built-for-the-edge",
+      "title": "Multiverse Computing introduces Ash, a compact robot model for edge hardware",
+      "lanes": [
+        "Best skills",
+        "Frontier models",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 4, 2026, a post appeared on the Hugging Face blog titled \"Ash: a leading Physical AI model built for the edge.\" The post sits under the MultiverseComputingCAI account, so it appears to come from Multiverse Computing, a company known for compressing models. The address of the post calls Ash \"a compact robot model,\" which suggests a small model meant to control or reason for robots on the device itself rather than in a data center.\n\nThat is close to everything the feed gives us. The item carries no summary at all, only the title and the link. So we cannot say from this data how large Ash is, what it was trained on, which robots or tasks it targets, what hardware it runs on, how it was compressed, what license the weights use, or what benchmarks back the word \"leading.\" That word is the vendor's own claim, and nothing in the item lets us check it.\n\nWhat we can say is that this is a primary source, the company describing its own release on the platform where open models are usually published, and that it is new this week. Physical AI, meaning models that perceive and act in the real world, has mostly been shown off with large models running on remote servers. A team publishing a compact version aimed at edge hardware is a different bet. Read the post itself before drawing any conclusion, because the feed is too thin to describe the model fairly.",
+      "why_it_matters": "For a builder, the interesting part is the edge framing. Robots cannot always wait on a network round trip, and they often run on modest onboard compute. If a compact model can handle perception and action planning locally, that changes what is possible for hobby robots, warehouse arms and any device that has to keep working offline.\n\nThis also touches your local inference lane in a general way. The same tricks that make language models fit on a laptop, such as quantization and pruning, are what make robot models fit on a small board. Multiverse's background in compression makes it worth checking whether they describe their method, because methods transfer even if the model does not fit your project.\n\nWhen you read the post, look for four things: the parameter count and memory footprint, the exact hardware it was tested on, the license on the weights, and how \"leading\" was measured. If the weights are on Hugging Face with a usable license, try loading it and measuring latency on whatever small hardware you own. If the claims rest only on internal numbers, treat it as a signal to watch rather than a tool to adopt. Either way, it is a good prompt to learn the basics of how vision, language and action models are wired together, a skill that will matter as more of these ship.",
+      "read_first": [
+        {
+          "title": "Ash: a leading Physical AI model built for the edge",
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+          "source": "Hugging Face blog",
+          "why": "It is the only source and the feed carried no summary, so the post itself is the only place to learn the model's size, hardware, license and benchmarks."
+        }
+      ],
+      "open_question": "How much real capability survives when a robot model is compressed enough to run on edge hardware, and can anyone outside the vendor verify the \"leading\" claim yet?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "claude-code-releases-v2-1-337",
+      "title": "Claude Code v2.1.337 adds git plugin installs and richer mods",
+      "lanes": [
+        "Agents and loops",
+        "Best skills",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "Anthropic published Claude Code v2.1.337 on GitHub on December 4, 2026. The release notes in the feed are cut off partway, so this covers only the changes that are visible.\n\nThe headline change for most users is a new way to install plugins. You can now run /plugin install followed by a git address in the terminal. The notes say you can type or paste a git@ address, an https:// address, or a short owner/repo form, and the plugin installs so you can use it right away.\n\nSeveral changes target mods, which appear to be a way of building custom interface panes inside Claude Code. A mod's pane can now set overflowY=\"scroll\". The ui.key setting supports unbound chords. A running Progress element can show a spinner. File paths in a mod's Markdown are now clickable. There are also picture cards for mods: in the terminal, a Button can hold Box and Image elements and act as one control.\n\nOne change touches the Model Context Protocol. The MCP server details that hooks receive now include a built_in field. The sentence continues with \"Claude Desktop\" and then the summary ends, so we do not know exactly what built_in marks. A reasonable reading is that it lets a hook tell built in servers apart from ones the user added, but that is a guess and the full notes should be checked.\n\nThis is a point release with no model changes mentioned. It is about the tool's extension surface: plugins, mods and hooks.",
+      "why_it_matters": "If you use Claude Code as a coding agent, the plugin change lowers the cost of sharing skills. A team can keep its plugins in an ordinary git repository and install them with one command, which makes it easier to version, review and roll back what your agent is allowed to do. That is a best practices win, but it cuts both ways. Installing straight from any git address also means installing code from anywhere, so decide now which repositories your team trusts and pin versions where you can.\n\nThe mods changes matter if you build internal tooling on top of Claude Code. Scrollable panes, spinners, clickable paths and image buttons are the small pieces you need to make a status panel or review view that people will actually use.\n\nThe built_in field is worth watching for anyone who writes hooks as guardrails. Hooks are where you enforce rules like blocking certain tools or logging calls. If a hook can tell built in MCP servers from added ones, you can write stricter policies for third party servers without breaking the defaults. Read the full notes, then try a small hook that logs MCP server details so you can see the field in practice before relying on it.",
+      "read_first": [
+        {
+          "title": "Claude Code releases: v2.1.337",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+          "source": "Claude Code releases",
+          "why": "The feed summary is truncated mid sentence, so the full release notes are needed to see every change and what the built_in field actually means."
+        }
+      ],
+      "open_question": "As plugins become one command installs from any git address, what review and trust process should teams put in front of them before an agent gets new powers?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 6,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "monitor-aws-quick-and-kiro-usage-and-adoption-across-your",
+      "title": "AWS shows how to track Quick and Kiro adoption with usage datasets",
+      "lanes": [
+        "Best processes",
+        "Efficiencies",
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 4, 2026, the AWS machine learning blog published a post on monitoring usage and adoption of AWS Quick and Kiro across an organization. Quick is AWS's workplace AI product and Kiro is its agentic coding tool, though the item itself focuses on the monitoring rather than describing either product.\n\nAccording to the summary, Quick provides native usage datasets. These record who uses Quick and Kiro, how much they use them, and where agent hours go. The phrase \"agent hours\" suggests AWS is measuring the time agents spend working, not only how many prompts people send.\n\nThe post is a how to. It shows four steps or areas: setting up the four usage datasets, asking questions about them in plain language, controlling who can read the datasets, and extending them with Kiro data and organizational data. The last part implies you can join usage records with things like team or department information to see adoption by group.\n\nThe summary does not name the four datasets, list their fields, explain how agent hours are counted, or say whether there is any extra cost for using them. It also does not give example findings from a real organization. Those details should be in the full post. This is a primary source from the vendor, so expect it to present the features favorably, and check the setup steps against your own account before planning around them.",
+      "why_it_matters": "Most teams rolling out AI tools struggle with one question: is anyone actually using this, and is it worth the spend? This post fits your processes lane because it offers built in data to answer that, rather than surveys or guesswork.\n\nThe agent hours idea is the part to think about. As coding agents run longer tasks on their own, seat counts and prompt counts stop telling you much. Time spent by agents, broken down by team, is closer to a measure of real work being delegated. If you use Kiro or Quick, set up the datasets and look at the spread across teams. Uneven adoption usually points to a training gap or a workflow that does not fit, not a tool problem.\n\nThe access control step deserves attention too. Usage data shows who uses what and how much, which is sensitive. Decide who can read it before you share dashboards widely.\n\nEven if you do not use AWS, borrow the pattern. Whatever agents you run, log who started them, how long they ran and what they touched, then join that with team data. That gives you an efficiency baseline and makes it easier to defend or cut spending later.",
+      "read_first": [
+        {
+          "title": "Monitor AWS Quick and Kiro usage and adoption across your organization",
+          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/",
+          "source": "AWS machine learning blog",
+          "why": "It is the only source and contains the actual setup steps, dataset details and access controls that the short summary leaves out."
+        }
+      ],
+      "open_question": "Is agent hours a useful measure of value delivered, or does it risk rewarding agents that run long rather than agents that finish the job well?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "ollama-releases-v0-40-21",
+      "title": "Ollama v0.40.21 adds Qwen4-35B-A3B and a llama.cpp update",
+      "lanes": [
+        "Local inference",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "Ollama released v0.40.21 on December 4, 2026, and a release candidate for v0.40.22 followed the same day.\n\nThe main news in v0.40.21 is model support. The notes say Alibaba's new Qwen4-35B-A3B is now available in Ollama. The name follows the pattern Qwen has used for mixture of experts models, where the first number is total parameters and the A number is active parameters per token. By that convention this would be about 35 billion total with about 3 billion active, but the release notes do not spell this out, so treat it as a reading of the name.\n\nThe other changes are smaller. A build change adds sm120 to the CUDA preset labeled woa, contributed by a first time contributor. sm120 refers to a newer NVIDIA GPU architecture, and woa likely means Windows on Arm, though the notes give no detail. The bundled llama.cpp was bumped to build b12973. The documentation now covers a licenses field in the show API, which returns license information about a model.\n\nOne oddity: the full changelog link in the summary compares v0.40.20 to v0.40.21-rc0, not to the final tag, so the notes may have been carried over from the release candidate.\n\nThe v0.40.22-rc0 notes are cut short. The visible change gives EmbeddingGemma 2 images the reference 280 token budget, which suggests image inputs to that embedding model now use the token allowance its reference implementation expects.",
+      "why_it_matters": "For local inference, the model is the story. A mixture of experts model with roughly 3 billion active parameters can generate tokens far faster than a dense model of the same total size, because only a slice of the weights is used per token. The catch is memory: you still have to hold all the weights, so check the quantized size against your RAM or VRAM before pulling it. If it fits, compare it against whatever dense model you use now on a few of your real tasks, measuring both speed and answer quality.\n\nThe licenses field in the show API is a quiet but useful change. If you build tools on Ollama, you can now read license information programmatically and flag models your organization cannot use commercially, which is a cheap guardrail to add.\n\nThe llama.cpp bump means the usual underlying fixes and speedups flow through, so rerun your own benchmarks after upgrading instead of assuming nothing changed.\n\nIf you do multimodal retrieval with EmbeddingGemma 2, watch the v0.40.22 release. A change to the image token budget can shift embeddings, which means you may need to re-embed images so old and new vectors stay comparable.",
+      "read_first": [
+        {
+          "title": "Ollama releases: v0.40.21",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+          "source": "Ollama releases",
+          "why": "It confirms Qwen4-35B-A3B support and lists the build, llama.cpp and API documentation changes in this release."
+        },
+        {
+          "title": "Ollama releases: v0.40.22-rc0",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc0",
+          "source": "Ollama releases",
+          "why": "The feed summary is truncated, and anyone using EmbeddingGemma 2 for images should see the full change before upgrading."
+        }
+      ],
+      "open_question": "How does Qwen4-35B-A3B's quality compare with dense models that fit the same memory, and does its speed advantage hold on a typical laptop?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "deep-learning-weekly-issue-484",
+      "title": "Deep Learning Weekly 484 covers Ergo, social reasoning and context",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "Deep Learning Weekly published Issue 484 on December 4, 2026. It is a newsletter that rounds up research and industry news, not a primary source, so anything it mentions should be traced back to the original paper or announcement.\n\nThe feed summary names three items from the issue and then says \"and many more.\" The first is Amazon's Ergo. The summary gives no description, so we do not know from this data whether Ergo is a model, a tool, a robot or something else. The second is work on Verifiable Social Reasoning for LLM Assistants, which by its title is about making an assistant's reasoning about people and social situations something that can be checked. The third is a paper titled \"Letting Models Manage Their Own Context: Where We Stand,\" which by its title reviews the state of approaches where a model decides what to keep, drop or summarize in its own context window.\n\nBeyond those titles, the summary gives no findings, authors or links. So this briefing cannot tell you what any of these works concluded. The topic was included as an off lane pick to widen the view, and it scored low on the ranking signals: one secondary source with no direct lane match. The value here is as a pointer to read, not as news to act on.",
+      "why_it_matters": "Even off lane, one of these items connects closely to everyday work with AI. Context management is the hidden variable behind a lot of agent behavior. When a coding agent forgets an earlier decision, repeats work or drifts from instructions in a long session, the cause is often what got pushed out of or squeezed into its context. A paper surveying where models managing their own context stand could help you judge whether to trust an agent's built in compaction or to control context yourself with notes files, summaries and fresh sessions.\n\nThe social reasoning item matters if you build assistants that deal with customers or colleagues. Verifiability is the useful word there. Reasoning you can check is reasoning you can test, which ties back to evals.\n\nA practical habit from a roundup like this: skim it, pick the one item that touches a problem you have this week, and read the primary source. Here, that is probably the context paper. Note one claim from it and test it against an agent you already use, for example by comparing a long session with automatic compaction to one where you reset and hand over a short written summary.",
+      "read_first": [
+        {
+          "title": "Deep Learning Weekly: Issue 484",
+          "url": "https://www.deeplearningweekly.com/p/deep-learning-weekly-issue-484",
+          "source": "Deep Learning Weekly",
+          "why": "The feed only lists titles, so the issue itself is needed to find out what Ergo is and to get links to the context management and social reasoning papers."
+        }
+      ],
+      "open_question": "Should agents decide for themselves what stays in their context, or do builders get more reliable results by managing context explicitly outside the model?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}

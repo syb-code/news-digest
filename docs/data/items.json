@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-04T20:00:15+00:00",
+  "generated_at": "2026-12-05T13:46:05+00:00",
   "items": [
+    {
+      "id": "8b1979b8fb807b85110514ebb53f393e",
+      "title": "AI Cryptography Threat",
+      "url": "https://www.youtube.com/watch?v=hYZuc-i-7Js",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-05T00:34:50+00:00",
+      "first_seen": "2026-12-05T13:46:05+00:00",
+      "summary": "The AI Daily Brief helps you understand the most important news and discussions in AI. Subscribe to the podcast version of The AI Daily Brief wherever you listen: https://pod.link/1680633614 Get it ad free at http://patreon.com/aidailybrief Learn more about the show...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "39ad0f26d7f03f91eedd00465c305445",
       "title": "Deep Learning Weekly: Issue 484",
@@ -534,22 +550,6 @@
       "published": "2026-11-18T16:50:20+00:00",
       "first_seen": "2026-11-18T20:00:19+00:00",
       "summary": "Business AI usage is growing much faster than spending as token prices fall and buyers gain leverage. NLW breaks down new data from Ramp, Databricks, and Arcana on model switching, spend concentration, and where enterprise agents really stand. In the headlines: the Nvidia...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
-      "id": "4812dca4c6cccf2304aee61a2a1d858b",
-      "title": "5 Questions Shaping AI This Week",
-      "url": "https://www.youtube.com/watch?v=X8Nfe1smEYI",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-17T22:52:08+00:00",
-      "first_seen": "2026-11-18T00:21:13+00:00",
-      "summary": "Anthropic’s IPO could change how Wall Street judges the entire AI industry, while the fight over Jensen Huang’s future could reshape its most important chipmaker. NLW breaks down five questions defining the week: how Anthropic’s debut will land, whether OpenAI will release a...",
       "read_minutes": 1,
       "duration_sec": null,
       "themes": [

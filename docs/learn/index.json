@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-04",
+  "latest": "2026-12-05",
   "days": [
+    {
+      "date": "2026-12-05",
+      "topics": [
+        "Multiverse Computing introduces Ash, a compact robot model for edge hardware",
+        "Claude Code v2.1.337 adds git plugin installs and richer mods",
+        "AWS shows how to track Quick and Kiro adoption with usage datasets",
+        "Ollama v0.40.21 adds Qwen4-35B-A3B and a llama.cpp update",
+        "Deep Learning Weekly 484 covers Ergo, social reasoning and context"
+      ]
+    },
     {
       "date": "2026-12-04",
       "topics": [
