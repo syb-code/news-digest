@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-05T13:46:05+00:00",
+  "generated_at": "2026-12-05T20:00:28+00:00",
   "items": [
+    {
+      "id": "bb9cc35c9e7c7c524e4804e7873cc20d",
+      "title": "🧠 Community Wisdom: Missing the joy of building, career growth vs. financial stability, making AI cartoons for your kids, partnering with PMs as a finance specialist, and more",
+      "url": "https://www.lennysnewsletter.com/p/community-wisdom-missing-the-joy",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-05T17:02:08+00:00",
+      "first_seen": "2026-12-05T20:00:28+00:00",
+      "summary": "Community Wisdom 308",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "highlight"
+    },
     {
       "id": "8b1979b8fb807b85110514ebb53f393e",
       "title": "AI Cryptography Threat",
@@ -799,20 +815,6 @@
       "themes": [
         "AI/ML"
       ],
-      "bucket": "highlight"
-    },
-    {
-      "id": "14a15ec0b789e539b700a9356d973cd1",
-      "title": "How this founder built a better Duolingo with Codex | William Imoh",
-      "url": "https://www.lennysnewsletter.com/p/how-this-founder-built-a-better-duolingo",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-09T13:04:17+00:00",
-      "first_seen": "2026-11-09T13:04:17+00:00",
-      "summary": "Watch now (39 mins) | 🎙️ Hackmamba founder William Imoh shows the native app he built with Codex to learn Norwegian, and the Lord of the Rings Grok bot fellowship that helps run his company",
-      "read_minutes": 2,
-      "duration_sec": null,
-      "themes": [],
       "bucket": "highlight"
     },
     {
