@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-05T20:00:28+00:00",
+  "generated_at": "2026-12-06T13:46:01+00:00",
   "items": [
+    {
+      "id": "82e6bbad3450cc260ecefe5052ef805d",
+      "title": "Inside tech’s fastest-growing role: Why everyone is hiring forward deployed engineers | Jack Gaul (Founding Deployed SWE @ Serval)",
+      "url": "https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-06T13:31:28+00:00",
+      "first_seen": "2026-12-06T13:46:01+00:00",
+      "summary": "Listen now (94 mins) | Jack Gaul on why forward deployed engineering is the fastest-growing role in tech",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [],
+      "bucket": "highlight"
+    },
+    {
+      "id": "66b8c94e84c3c476ba68ac3093c2cc47",
+      "title": "Why AI Chip Prices Are Falling In Asia (and Rising Everywhere Else) | Carmen Li of Silicon Data",
+      "url": "https://www.youtube.com/watch?v=mx5BR5UTNZU",
+      "source": "@Monetary-Matters",
+      "source_type": "youtube",
+      "published": "2026-12-05T23:33:09+00:00",
+      "first_seen": "2026-12-06T13:46:01+00:00",
+      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Carmen Li of Silicon Data and Compute Exchange joins Jack Farley to break down what's actually...",
+      "read_minutes": 4,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "bb9cc35c9e7c7c524e4804e7873cc20d",
       "title": "🧠 Community Wisdom: Missing the joy of building, career growth vs. financial stability, making AI cartoons for your kids, partnering with PMs as a finance specialist, and more",
@@ -802,22 +832,6 @@
       "bucket": "highlight"
     },
     {
-      "id": "bfd0c8051728ba8d04986b8921c451f1",
-      "title": "🎙️ How I AI: How this founder built a better Duolingo with Codex",
-      "url": "https://www.lennysnewsletter.com/p/how-i-ai-how-this-founder-built-a",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-09T16:01:20+00:00",
-      "first_seen": "2026-11-09T16:01:20+00:00",
-      "summary": "Your weekly listens from How I AI, part of the Lenny's Podcast Network",
-      "read_minutes": 4,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "highlight"
-    },
-    {
       "id": "324c4b3de93cfb7d3c7c27cbecd670d8",
       "title": "Inside a Short Seller’s Private Credit Investigation | Laks Ganipathi",
       "url": "https://www.youtube.com/watch?v=euG3B0hYoaM",
@@ -871,20 +885,6 @@
       "first_seen": "2026-11-04T22:11:26+00:00",
       "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ The Democrats decisive victories in this years midterm elections are already rocking markets and will...",
       "read_minutes": 2,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "26a5689567ca60e4f83169d6d5ef1934",
-      "title": "Michael Howell: Pain Now, Money Printing Later",
-      "url": "https://www.youtube.com/watch?v=dYRYNvzuV-Q",
-      "source": "@Monetary-Matters",
-      "source_type": "youtube",
-      "published": "2026-11-02T17:45:57+00:00",
-      "first_seen": "2026-11-02T17:45:57+00:00",
-      "summary": "20% discount to annual subscription of Michael Howell’s Substack, “Capital Wars”: https://capitalwars.substack.com/MonetaryMatters This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance...",
-      "read_minutes": 4,
       "duration_sec": null,
       "themes": [],
       "bucket": "deeper"

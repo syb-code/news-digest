@@ -3274,6 +3274,160 @@
         "Ollama releases"
       ],
       "primary": true
+    },
+    {
+      "id": "b13030-metal-add-native-f8-e4m3-support-33533",
+      "title": "llama.cpp adds native FP8 on Metal with big Mac speedups",
+      "date": "2026-12-06",
+      "logged_at": "2026-12-06T13:47:59+00:00",
+      "terms": [
+        "33533",
+        "b13030",
+        "e4m3",
+        "f8",
+        "metal",
+        "native",
+        "add",
+        "support",
+        "27b",
+        "290",
+        "340",
+        "556"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13030"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "community-wisdom-missing-the-joy-of-building-career-growth",
+      "title": "Lenny's community on missing the joy of building and career tradeoffs",
+      "date": "2026-12-06",
+      "logged_at": "2026-12-06T13:47:59+00:00",
+      "terms": [
+        "career",
+        "cartoons",
+        "finance",
+        "financial",
+        "joy",
+        "partnering",
+        "specialist",
+        "stability",
+        "growth",
+        "making",
+        "missing",
+        "kids"
+      ],
+      "urls": [
+        "https://www.lennysnewsletter.com/p/community-wisdom-missing-the-joy"
+      ],
+      "sources": [
+        "Lenny’s Newsletter (Substack)"
+      ],
+      "primary": false
+    },
+    {
+      "id": "joint-statement-from-openai-and-anthropic-on-recent",
+      "title": "OpenAI and Anthropic say models found weaknesses in internet cryptography",
+      "date": "2026-12-06",
+      "logged_at": "2026-12-06T13:47:59+00:00",
+      "terms": [
+        "joint",
+        "statement",
+        "anthropic",
+        "recent",
+        "cryptography",
+        "advances",
+        "nist",
+        "quantum",
+        "quoting",
+        "standards",
+        "weaknesses",
+        "support"
+      ],
+      "urls": [
+        "https://openai.com/index/joint-statement-recent-advances-cryptography",
+        "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/"
+      ],
+      "sources": [
+        "OpenAI news",
+        "Simon Willison"
+      ],
+      "primary": true
+    },
+    {
+      "id": "llama-cpp-releases-b13016",
+      "title": "llama.cpp ships a run of backend fixes and speedups",
+      "date": "2026-12-06",
+      "logged_at": "2026-12-06T13:47:59+00:00",
+      "terms": [
+        "llama.cpp",
+        "ggml",
+        "24.04",
+        "fix",
+        "ubuntu24.04",
+        "b13016",
+        "b13017",
+        "b13018",
+        "b13019",
+        "b13023",
+        "b13024",
+        "b13026"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13016",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13017",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13018",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13019",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13023",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13024",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13026",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13028",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13029"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "openai-codex-releases-0-176-0-alpha-16",
+      "title": "OpenAI Codex pushes many 0.176.0 alpha builds in two days",
+      "date": "2026-12-06",
+      "logged_at": "2026-12-06T13:47:59+00:00",
+      "terms": [
+        "0.176.0",
+        "releases0.176.0",
+        "codex",
+        "alpha.16",
+        "alpha.17",
+        "alpha.18",
+        "alpha.19",
+        "alpha.20",
+        "alpha.21",
+        "alpha.22",
+        "alpha.23",
+        "alpha.24"
+      ],
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.16",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.17",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.18",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.19",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.20",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.21",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.22",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.23",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.24",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25"
+      ],
+      "sources": [
+        "OpenAI Codex releases"
+      ],
+      "primary": true
     }
   ]
 }

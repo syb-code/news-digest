@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T13:46:28+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 7711,
+    "output_tokens": 6832,
+    "cost_usd": 0.167484
+  },
+  "email_summary": "Today: OpenAI and Anthropic say unreleased models found weaknesses in some internet cryptography and urge a faster move to post-quantum standards. Also, a busy run of llama.cpp builds, a burst of Codex alpha releases, native FP8 on Apple Metal with large speedups, and a community roundup on missing the joy of building.",
+  "topics": [
+    {
+      "id": "joint-statement-from-openai-and-anthropic-on-recent",
+      "title": "OpenAI and Anthropic say models found weaknesses in internet cryptography",
+      "lanes": [
+        "Frontier models",
+        "Best practices",
+        "Best skills"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 5, 2026, OpenAI and Anthropic published a joint statement about cryptography. According to the statement, researchers at both companies, working separately over recent months, found weaknesses in some of the cryptography that protects the internet. They found these weaknesses while testing unreleased models, which means the discoveries came out of model evaluation work rather than a traditional cryptanalysis project.\n\nThe statement says the weaknesses sit in the underlying mathematics and have always existed. In other words, this is not a bug in one library or one implementation that a patch can fix. The two labs say the findings do not affect NIST's post-quantum standards and are not an immediate threat to the public.\n\nBoth companies say they strongly support the government's call to speed up the move to post-quantum cryptography. Their reasoning, as quoted by Simon Willison, is that the new standards rely on different math from the schemes where the weaknesses were found.\n\nThe items are thin on specifics. Neither the OpenAI post summary nor the Willison quote, as given here, names which algorithms are affected, how serious the weaknesses are in practice, which models found them, or what timeline the labs expect. Willison's post is a quotation of the statement rather than independent analysis, so there are effectively two views of a single primary source. It is also notable that two competing labs chose to speak together, which suggests they wanted to coordinate the message rather than have one lab disclose first. Anything beyond that, including the exact scope of the weakness, is not in these items and should not be assumed.",
+      "why_it_matters": "For builders, this is a frontier model capability signal more than a crypto story. Unreleased models are now credited with finding flaws in mathematics that experts have studied for decades. That changes how you should think about what a model can do when pointed at a hard, well-specified technical problem, and it raises the stakes of capability evaluations before release.\n\nOn the practical side, treat it as a nudge to audit your own crypto dependencies. List where your systems use key exchange, signatures and TLS, and check whether your libraries and cloud providers already offer the NIST post-quantum options. Many stacks support hybrid modes, which let you add post-quantum protection without dropping existing schemes. Even if the labs say there is no immediate threat, migrations take a long time, and the call is explicitly to move faster.\n\nFor best practices, note how the labs handled this: coordinated disclosure, a clear statement of what is and is not affected, and a concrete recommendation. If your team uses agents for security review or code audits, this is a good model for how to report what they find.\n\nFor skills, a working understanding of post-quantum cryptography and crypto agility, meaning the ability to swap algorithms without rewriting systems, is becoming a useful thing to learn now. Watch for the labs' follow-up details and for any system card language about cryptanalysis capabilities.",
+      "read_first": [
+        {
+          "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+          "source": "OpenAI news",
+          "why": "It is the primary source and the only place to get the labs' exact wording on scope and recommendations."
+        },
+        {
+          "title": "Quoting Joint statement from OpenAI and Anthropic",
+          "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
+          "source": "Simon Willison",
+          "why": "Willison quotes the key passages compactly, which makes the core claims easy to scan."
+        }
+      ],
+      "open_question": "If unreleased models can find long-standing weaknesses in core mathematics, how should labs decide what to disclose, when, and to whom before those models ship?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 2,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 7,
+        "score": 5.7
+      }
+    },
+    {
+      "id": "llama-cpp-releases-b13016",
+      "title": "llama.cpp ships a run of backend fixes and speedups",
+      "lanes": [
+        "Local inference",
+        "Frontier models",
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "Between December 5 and 6, 2026, the llama.cpp project published a string of builds, from b13016 through b13029. Each is a small, focused change, and together they show where the work is going.\n\nb13016 fixes a build error on non-AVX x86 targets, where FP8 E4M3 dot product variables were unused after an earlier change. b13018 adds a 256-bit SVE path on Arm for the repacked Q5_K matrix-vector product, used when SVE with I8MM is available, with other vector lengths falling back to the existing NEON code. b13019 fixes inline assembly register clobbers in softmax and ssm_scan kernels for the ggml-et backend.\n\nb13023 is the largest. It optimizes Gated Delta Net prefill on Qualcomm Hexagon, with ping-pong scheduling between HMX and HVX units, memory bank padding, and several fusion fixes, plus a faster F16 RMS_NORM. b13024 adds pipelined direct I/O reads for the MoE expert cache, which concerns how expert weights get loaded. b13026 lets Vulkan handle strided F32 inputs for OUT_PROD, while SYCL now requires a contiguous input. b13028 fixes buffer sizing for flash attention on Metal when the KV cache is quantized. b13029 disables buffer device address for MoltenVK, the Vulkan layer on Apple hardware.\n\nOne more detail: several release notes carry an Assisted-by line. Credited assistants include Antigravity, OpenAI Codex, Gemini, and in b13016 a local setup running a Qwen4-35B-A3B GGUF model on an RTX 5090. The notes do not include benchmark numbers for these changes.",
+      "why_it_matters": "If you run models locally, these builds touch the paths you actually use. Quantized KV cache on Metal, MoE expert loading, and Vulkan on Apple hardware are common setups for laptop and single GPU inference. If you hit crashes or odd memory behavior with quantized KV on a Mac, or Vulkan trouble through MoltenVK, update and retest before filing bugs.\n\nThe MoE cache change is worth watching for efficiency. Mixture of experts models only use part of their weights per token, so faster expert loading is how big MoE models become usable on machines that cannot hold all weights in fast memory. Try it with a model like the Qwen MoE builds and compare load and generation times against your current build.\n\nThe Hexagon and Arm SVE work point to phones and Arm servers as serious targets, and Gated Delta Net support suggests newer linear attention style architectures are getting first-class attention.\n\nFor the agents lane, the Assisted-by lines are a useful signal. A major open source project is accepting and labeling AI-assisted low-level kernel changes, including one made with a locally hosted model. If your team uses coding agents, copying this disclosure habit in commits is a cheap practice that helps review and later debugging.\n\nPractical step: pin a known good build, then test new ones against your own prompts and hardware before switching.",
+      "read_first": [
+        {
+          "title": "llama.cpp releases: b13024",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13024",
+          "source": "llama.cpp releases",
+          "why": "The pipelined MoE expert reads are the change most likely to affect speed on memory limited machines."
+        },
+        {
+          "title": "llama.cpp releases: b13028",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13028",
+          "source": "llama.cpp releases",
+          "why": "Read this if you use a quantized KV cache on Apple Silicon, since it fixes flash attention buffer sizing."
+        },
+        {
+          "title": "llama.cpp releases: b13016",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13016",
+          "source": "llama.cpp releases",
+          "why": "It shows the Assisted-by practice with a locally run model and ties to the FP8 work landing on other backends."
+        }
+      ],
+      "open_question": "As more kernel code is written with AI assistance, how will projects like llama.cpp keep review quality high across so many hardware backends?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 9,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "openai-codex-releases-0-176-0-alpha-16",
+      "title": "OpenAI Codex pushes many 0.176.0 alpha builds in two days",
+      "lanes": [
+        "Agents and loops",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "OpenAI's Codex repository published a rapid series of alpha releases for version 0.176.0 of its Rust-based tool on December 5 and 6, 2026. The items here include alpha.16, alpha.19, alpha.20 and alpha.21 on December 5, and alpha.22, alpha.23, alpha.24 and alpha.25 on December 6. Alpha.17 and alpha.18 are not among the items, so it is unclear whether they were published, skipped, or simply missed by the feed.\n\nThat is the full extent of the facts available. Every item's summary reads only as the release name, for example Release 0.176.0-alpha.25. There are no release notes, changelogs, feature descriptions or bug fix lists in the data. Nothing here says what changed between any two alphas, whether a stable 0.176.0 is close, or whether any change touches models, tools, sandboxing or the command line interface.\n\nWhat can be said is about the pattern. Eight or more prerelease tags across roughly two days is a high cadence, even for an alpha channel. It suggests active iteration on the next version, possibly tied to testing, fixes found during internal use, or a feature that is being stabilized. But that is an inference from the tag count, not something the items state. Readers who want specifics will need to open the GitHub release pages and the commit history between tags, since the feed did not capture any content.\n\nAs a related note from another topic today, llama.cpp release b13026 credits OpenAI Codex as an assistant, a small sign that Codex is being used for real low-level open source work.",
+      "why_it_matters": "Codex is one of the main coding agents builders use, and its release cadence tells you something even when the notes are empty. A burst of alphas usually means behavior is changing fast. If you depend on Codex in scripts, CI or agent loops, that is a reason to be deliberate about versions.\n\nConcretely: pin the stable version you use in automation, and do not let alpha builds flow into shared pipelines. If you want to try new capabilities early, run the alpha in a separate environment against a fixed set of tasks you already know the right answers for. A small eval of ten or twenty real tasks from your repo, with pass or fail checks, will show whether a new build is better or worse faster than reading notes.\n\nFor the agents lane, watch what lands in the stable 0.176.0 release: changes to tool use, sandbox permissions, MCP support, or subagent behavior would affect how you design loops around it. For best processes, this is a good moment to write down which agent version each team workflow depends on, so upgrades become a choice rather than a surprise.\n\nIf you follow Codex closely, compare the diffs between alpha tags on GitHub. The commit history often explains more than the release pages.",
+      "read_first": [
+        {
+          "title": "OpenAI Codex releases: 0.176.0-alpha.25",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25",
+          "source": "OpenAI Codex releases",
+          "why": "It is the latest tag in the batch and the best place to see the current state of the release."
+        },
+        {
+          "title": "OpenAI Codex releases: 0.176.0-alpha.16",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.16",
+          "source": "OpenAI Codex releases",
+          "why": "It is the starting point of this burst, useful as the base for comparing what changed across the alphas."
+        }
+      ],
+      "open_question": "What is driving so many Codex alphas in two days, and will the stable 0.176.0 change how coding agents handle tools or permissions?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "b13030-metal-add-native-f8-e4m3-support-33533",
+      "title": "llama.cpp adds native FP8 on Metal with big Mac speedups",
+      "lanes": [
+        "Best practices",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 6, 2026, llama.cpp build b13030 added native support for the F8_E4M3 number format on Apple's Metal backend. F8_E4M3 is an 8-bit floating point format, with 4 exponent bits and 3 mantissa bits.\n\nThe change adds FP8 dequantization and Metal kernels for several core operations: MUL_MAT and MUL_MAT_ID for matrix multiplication, including the expert routed variant, plus GET_ROWS, CPY, ADD and FLASH_ATTN_EXT for flash attention. There are limits. When the inner dimension k is not aligned, FP8 matrix multiplication falls back to the slower matrix-vector path. Flash attention covers the same head sizes as the existing F16 flash attention, for K and V that are 32-aligned.\n\nThe release notes give one concrete result. The Qwen3.8-27B-NVFP4 model now runs fully on Metal. Before, the compute graph had to be split 290 times between backends, and now it splits 2 times. Prompt processing went from 4.5 tokens per second to about 340 tokens per second, and generation went from about 3 tokens per second to about 25. The notes do not say which Mac was used for these numbers.\n\nFor validation, the notes report that test-backend-ops passed 556 of 556 F8_E4M3 cases. This fits with b13016 from the day before, which fixed a build error in FP8 dot product code on the CPU side, suggesting FP8 support is being built out across backends. The items only cover this one model, so the gains on other FP8 models are not shown here.",
+      "why_it_matters": "If you run models on a Mac, this is a large practical change. Going from about 3 to about 25 tokens per second for generation moves a 27B model from unusable to comfortable for interactive work, and 340 tokens per second for prompts makes long context and agent loops far more realistic locally. More model releases now ship with FP8 or mixed low precision weights, so native support means fewer conversions and less quality risk.\n\nThe most useful lesson is about graph splits. When a backend lacks a kernel for one operation, llama.cpp hands that part to another device, and every handoff costs time. Dropping from 290 splits to 2 explains most of the speedup. When local inference feels slow, check the log for split counts and fallbacks before blaming the hardware or the model size.\n\nFor best practices, note how the change was validated: a full backend operation test suite passing all FP8 cases, plus a real model benchmark. That pairing, unit level correctness and end to end speed, is a good template for your own evaluations of quantized models.\n\nWhat to try: update to b13030 or later, run an FP8 or NVFP4 model you care about, and compare speed and output quality against a Q4 or Q8 GGUF of the same model on your own prompts. Watch for head sizes or unaligned shapes that hit the fallback paths.",
+      "read_first": [
+        {
+          "title": "b13030: metal : add native F8_E4M3 support (#33533)",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13030",
+          "source": "llama.cpp releases",
+          "why": "It has the full list of supported operations, the fallback limits, and the before and after numbers."
+        }
+      ],
+      "open_question": "Will FP8 weights on Apple Silicon match the quality and speed of well tuned 4-bit GGUF quantizations across many models, or only on specific ones like this Qwen build?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 2,
+        "score": 3.3
+      }
+    },
+    {
+      "id": "community-wisdom-missing-the-joy-of-building-career-growth",
+      "title": "Lenny's community on missing the joy of building and career tradeoffs",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "On December 5, 2026, Lenny's Newsletter published issue 308 of its Community Wisdom series, a roundup of discussions from its member community. This item sits outside the reader's usual lanes and is included to widen the view.\n\nThe headline lists the topics covered. One is missing the joy of building, which suggests members discussed losing the satisfaction that used to come from making things themselves. Another is career growth versus financial stability, a familiar tradeoff around job moves and risk. A third is making AI cartoons for your kids, a more playful and personal use of generative tools. A fourth is partnering with product managers as a finance specialist, about how finance people work with product teams. The title ends with and more, so there are further threads not named here.\n\nThe feed provides almost nothing beyond this. The summary reads only Community Wisdom 308. There are no quotes, no named contributors, no conclusions and no advice in the data. So it is not possible to say from the items what the community actually recommended on any of these topics, or whether the joy of building thread was connected to AI tools at all. Some readers will assume it was, given the timing, but the items do not say so. The post itself is likely partly behind a subscription, which may also explain the thin summary. Anyone who wants the substance should read the post directly rather than rely on the headline.",
+      "why_it_matters": "The thread about missing the joy of building is the one most worth your attention as someone who builds with AI. As coding agents and assistants take over more of the hands on work, many builders report that their days shift toward reviewing, prompting and supervising. That can be productive and still feel hollow. Whether or not this specific thread was about AI, the question applies directly to how you and your team work now.\n\nA few concrete things to consider. Notice which parts of your work you still want to do by hand, and protect them on purpose, rather than delegating everything an agent could do. When rolling out agents to a team, ask people what they enjoy, not only what takes time. Satisfaction affects retention and quality, and a process that saves hours but drains motivation may not be a net win.\n\nThe AI cartoons for kids thread is a reminder that some of the most engaging uses of these tools are small and personal. Side projects like that are a low stakes way to learn new image, video or story tools.\n\nThe finance and PM thread is a nudge to think about cross functional partners. If AI changes how you build, it also changes how budgets, costs and value get discussed with finance.",
+      "read_first": [
+        {
+          "title": "🧠 Community Wisdom: Missing the joy of building, career growth vs. financial stability, making AI cartoons for your kids, partnering with PMs as a finance specialist, and more",
+          "url": "https://www.lennysnewsletter.com/p/community-wisdom-missing-the-joy",
+          "source": "Lenny’s Newsletter (Substack)",
+          "why": "It is the only source, and the actual community answers are not in the feed summary."
+        }
+      ],
+      "open_question": "As agents do more of the building, what parts of the craft should builders deliberately keep for themselves, and how do teams protect them?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}

@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-05",
+  "latest": "2026-12-06",
   "days": [
+    {
+      "date": "2026-12-06",
+      "topics": [
+        "OpenAI and Anthropic say models found weaknesses in internet cryptography",
+        "llama.cpp ships a run of backend fixes and speedups",
+        "OpenAI Codex pushes many 0.176.0 alpha builds in two days",
+        "llama.cpp adds native FP8 on Metal with big Mac speedups",
+        "Lenny's community on missing the joy of building and career tradeoffs"
+      ]
+    },
     {
       "date": "2026-12-05",
       "topics": [
