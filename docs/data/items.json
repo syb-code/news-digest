@@ -1,6 +1,38 @@
 {
-  "generated_at": "2026-12-07T13:46:01+00:00",
+  "generated_at": "2026-12-07T20:00:23+00:00",
   "items": [
+    {
+      "id": "db58073eff7f98e25554482dffc391b4",
+      "title": "15 Ideas for Doing More With AI Right Now",
+      "url": "https://www.youtube.com/watch?v=-BjpbKmqaNE",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-07T19:05:37+00:00",
+      "first_seen": "2026-12-07T20:00:23+00:00",
+      "summary": "Fifteen practical ideas for getting more out of AI right now, from retrying old use cases to treating yourself as a director and editor. NLW breaks down monothreads, context audits, personal agent tests, and the case for trying Gemini 4 Neon as a second opinion. Also covered...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
+    {
+      "id": "744e38d0a64dd5a05c4674a6f7da5c7c",
+      "title": "🎙️ How I AI: How two basketball coaches use AI to decide who plays and how to practice",
+      "url": "https://www.lennysnewsletter.com/p/how-i-ai-how-two-basketball-coaches",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-07T16:01:47+00:00",
+      "first_seen": "2026-12-07T20:00:23+00:00",
+      "summary": "Your weekly listens from How I AI, part of the Lenny’s Podcast Network",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "highlight"
+    },
     {
       "id": "8c0438c71834322c59b989f4cdfcaea9",
       "title": "How two basketball coaches built an AI assistant coach with Claude Code | Bill Dettering and Mike Murphy (Hoopsalytics)",
@@ -604,22 +636,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "adf595f99f7e0d64ac4c807fab68a00b",
-      "title": "How Business AI Use is Changing",
-      "url": "https://www.youtube.com/watch?v=YN4fId6Jn8k",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-18T16:50:20+00:00",
-      "first_seen": "2026-11-18T20:00:19+00:00",
-      "summary": "Business AI usage is growing much faster than spending as token prices fall and buyers gain leverage. NLW breaks down new data from Ramp, Databricks, and Arcana on model switching, spend concentration, and where enterprise agents really stand. In the headlines: the Nvidia...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "3b0ed9ae2a25d56b3b3d05ff82371050",
       "title": "35 premium tools free for a year—now with OpenRouter, LangChain, Sentry, TextExpander, and Ploy 💥",
       "url": "https://www.lennysnewsletter.com/p/35-premium-tools-free-for-a-yearnow",
@@ -800,22 +816,6 @@
         "AI/ML"
       ],
       "bucket": "highlight"
-    },
-    {
-      "id": "9f3af8cb6cd68a552eff230a5235a022",
-      "title": "State of the tech job market: late 2026",
-      "url": "https://www.lennysnewsletter.com/p/state-of-the-tech-job-market-late",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-10T15:04:03+00:00",
-      "first_seen": "2026-11-10T15:04:03+00:00",
-      "summary": "PMs are winning, engineers are plateauing, designers are hurting, and the biggest AI hiring boom isn’t in software",
-      "read_minutes": 10,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
     },
     {
       "id": "6ee7c05f3ed72e65ee97db61d0064304",
