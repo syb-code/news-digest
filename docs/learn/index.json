@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-06",
+  "latest": "2026-12-07",
   "days": [
+    {
+      "date": "2026-12-07",
+      "topics": [
+        "llama.cpp brings FP8 keys to the lightning indexer on Metal",
+        "A busy llama.cpp week: tool calls, schemas, MoE caching and kernels",
+        "OpenAI Codex pushes eight alpha builds in two days",
+        "vLLM 0.35.0rc2 fixes an Intel GPU KV connector path",
+        "Why companies are hiring forward deployed engineers"
+      ]
+    },
     {
       "date": "2026-12-06",
       "topics": [

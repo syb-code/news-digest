@@ -3428,6 +3428,157 @@
         "OpenAI Codex releases"
       ],
       "primary": true
+    },
+    {
+      "id": "b13046-metal-add-f8-e4m3-support-for-the-lightning-indexer",
+      "title": "llama.cpp brings FP8 keys to the lightning indexer on Metal",
+      "date": "2026-12-07",
+      "logged_at": "2026-12-07T13:48:06+00:00",
+      "terms": [
+        "33911",
+        "b13046",
+        "e4m3",
+        "indexer",
+        "lightning",
+        "add",
+        "f8",
+        "metal",
+        "support",
+        "128gb",
+        "32gb",
+        "5090"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13046"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "inside-techs-fastest-growing-role-why-everyone-is-hiring",
+      "title": "Why companies are hiring forward deployed engineers",
+      "date": "2026-12-07",
+      "logged_at": "2026-12-07T13:48:06+00:00",
+      "terms": [
+        "deployed",
+        "forward",
+        "gaul",
+        "serval",
+        "swe",
+        "engineers",
+        "fastest",
+        "hiring",
+        "tech",
+        "everyone",
+        "founding",
+        "growing"
+      ],
+      "urls": [
+        "https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role"
+      ],
+      "sources": [
+        "Lenny’s Newsletter (Substack)"
+      ],
+      "primary": false
+    },
+    {
+      "id": "llama-cpp-releases-b13036",
+      "title": "A busy llama.cpp week: tool calls, schemas, MoE caching and kernels",
+      "date": "2026-12-07",
+      "logged_at": "2026-12-07T13:48:06+00:00",
+      "terms": [
+        "llama.cpp",
+        "cuda",
+        "12.8",
+        "cuda12",
+        "cuda12.8",
+        "libraries",
+        "authored",
+        "b13036",
+        "b13037",
+        "b13039",
+        "b13040",
+        "b13041"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13036",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13037",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13039",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13040",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13041",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13042",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13043",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13044",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13045"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "openai-codex-releases-0-176-0-alpha-26",
+      "title": "OpenAI Codex pushes eight alpha builds in two days",
+      "date": "2026-12-07",
+      "logged_at": "2026-12-07T13:48:06+00:00",
+      "terms": [
+        "0.176.0",
+        "codex",
+        "releases0.176.0",
+        "alpha.26",
+        "alpha.27",
+        "alpha.28",
+        "alpha.29",
+        "alpha.30",
+        "alpha.31",
+        "alpha.32",
+        "alpha.33",
+        "alpha.34"
+      ],
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.26",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.27",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.28",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.29",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.30",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.31",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.32",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.33",
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.34"
+      ],
+      "sources": [
+        "OpenAI Codex releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "v0-35-0rc2-xpu-ci-fix-bmg-qwen3-30b-v1-kv-connector-path",
+      "title": "vLLM 0.35.0rc2 fixes an Intel GPU KV connector path",
+      "date": "2026-12-07",
+      "logged_at": "2026-12-07T13:48:06+00:00",
+      "terms": [
+        "71451",
+        "bmg",
+        "connector",
+        "v0.35.0rc2",
+        "v1",
+        "xpu",
+        "30b",
+        "qwen3",
+        "fix",
+        "path",
+        "1920eae",
+        "cherry"
+      ],
+      "urls": [
+        "https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc2"
+      ],
+      "sources": [
+        "vLLM releases"
+      ],
+      "primary": true
     }
   ]
 }

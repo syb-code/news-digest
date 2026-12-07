@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-06T13:46:01+00:00",
+  "generated_at": "2026-12-07T13:46:01+00:00",
   "items": [
+    {
+      "id": "8c0438c71834322c59b989f4cdfcaea9",
+      "title": "How two basketball coaches built an AI assistant coach with Claude Code | Bill Dettering and Mike Murphy (Hoopsalytics)",
+      "url": "https://www.lennysnewsletter.com/p/how-two-basketball-coaches-built",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-07T13:02:54+00:00",
+      "first_seen": "2026-12-07T13:46:01+00:00",
+      "summary": "Watch now (41 mins) | 🎙️ Hoopsalytics co-founders Bill Dettering and Mike Murphy show how their AI assistant coach turns box scores into game summaries, lineup recommendations, and shooting reports",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "highlight"
+    },
     {
       "id": "82e6bbad3450cc260ecefe5052ef805d",
       "title": "Inside tech’s fastest-growing role: Why everyone is hiring forward deployed engineers | Jack Gaul (Founding Deployed SWE @ Serval)",
@@ -814,22 +830,6 @@
       "duration_sec": null,
       "themes": [],
       "bucket": "deeper"
-    },
-    {
-      "id": "325e2c658af490ebbe4fe2ae5397c5f0",
-      "title": "Claude Fable 5.2 review: fast, creative, and finally not annoying",
-      "url": "https://www.lennysnewsletter.com/p/claude-fable-52-review-fast-creative",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-09T20:37:49+00:00",
-      "first_seen": "2026-11-09T20:37:49+00:00",
-      "summary": "Watch now (25 mins) | 🎙️ My first-look at Fable 5.2: what it built for me, where it fell down, and whether it belongs in your daily AI stack",
-      "read_minutes": 2,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "highlight"
     },
     {
       "id": "324c4b3de93cfb7d3c7c27cbecd670d8",
