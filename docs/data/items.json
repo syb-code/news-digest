@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-08T13:46:05+00:00",
+  "generated_at": "2026-12-08T20:00:19+00:00",
   "items": [
+    {
+      "id": "d185759a1108d3464c9dbab935e0c46b",
+      "title": "New AI Cryptography Threat Incites an Old Cryptography Battle",
+      "url": "https://www.youtube.com/watch?v=awlQKLd4s80",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-08T15:00:33+00:00",
+      "first_seen": "2026-12-08T20:00:19+00:00",
+      "summary": "A new AI cryptography threat has revived the old fight over whether strong encryption belongs to governments or to everyone. NLW breaks down the joint OpenAI and Anthropic statement, the NSA push to slow cryptography research, and what the fallout means for open models and...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
+    {
+      "id": "6c24fbb88ed875f8cc759c9e877c4d47",
+      "title": "The management training you never got",
+      "url": "https://www.lennysnewsletter.com/p/the-management-training-you-never",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-08T14:31:17+00:00",
+      "first_seen": "2026-12-08T20:00:19+00:00",
+      "summary": "Introducing the Management Prism: nine sentences that assess the skills, strategies, and outlook you need to be a great manager",
+      "read_minutes": 15,
+      "duration_sec": null,
+      "themes": [],
+      "bucket": "deeper"
+    },
     {
       "id": "db58073eff7f98e25554482dffc391b4",
       "title": "15 Ideas for Doing More With AI Right Now",
@@ -620,22 +650,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "534ea0334af9e2f690c87cc09b1ca244",
-      "title": "Why the AI Kids Hate Astra 6.2",
-      "url": "https://www.youtube.com/watch?v=uSzew8QPRX0",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-19T13:50:08+00:00",
-      "first_seen": "2026-11-19T20:00:30+00:00",
-      "summary": "OpenAI’s GPT-6.2 Astra and Sol launch drew some of the worst first impressions on record, yet the efficiency numbers tell a different story. NLW breaks down the benchmarks, the early tester backlash, and what the release says about OpenAI’s push toward cost-efficient...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "3b0ed9ae2a25d56b3b3d05ff82371050",
       "title": "35 premium tools free for a year—now with OpenRouter, LangChain, Sentry, TextExpander, and Ploy 💥",
       "url": "https://www.lennysnewsletter.com/p/35-premium-tools-free-for-a-yearnow",
@@ -800,22 +814,6 @@
         "AI/ML"
       ],
       "bucket": "deeper"
-    },
-    {
-      "id": "ac014de22f79eb9e74898d0e94009a15",
-      "title": "Claude Code + Obsidian: My family’s AI brain | Scott Farrar",
-      "url": "https://www.lennysnewsletter.com/p/claude-code-obsidian-my-familys-ai",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-11T13:04:09+00:00",
-      "first_seen": "2026-11-11T13:04:09+00:00",
-      "summary": "Watch now (34 mins) | 🎙️ Scott Farrar walks through the Claude Code and Obsidian system he built to track appliances, chase insurance quotes, and keep household projects moving",
-      "read_minutes": 2,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "highlight"
     },
     {
       "id": "6ee7c05f3ed72e65ee97db61d0064304",
