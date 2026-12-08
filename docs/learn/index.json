@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-07",
+  "latest": "2026-12-08",
   "days": [
+    {
+      "date": "2026-12-08",
+      "topics": [
+        "Flow matching paper asks whether trajectory predictions are actually useful",
+        "AgentCR says recommender agents need decision skill, not just understanding",
+        "When LLM agents shop for you, demand curves may change",
+        "AWS Quick runs agents on a crash-tolerant agentic OS, now open source",
+        "Two basketball coaches use AI for lineups and practice plans"
+      ]
+    },
     {
       "date": "2026-12-07",
       "topics": [

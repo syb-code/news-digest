@@ -3579,6 +3579,137 @@
         "vLLM releases"
       ],
       "primary": true
+    },
+    {
+      "id": "acuc-fm-anchored-contextual-utilitycalibrated-flow-matching",
+      "title": "Flow matching paper asks whether trajectory predictions are actually useful",
+      "date": "2026-12-08",
+      "logged_at": "2026-12-08T13:48:02+00:00",
+      "terms": [
+        "acuc",
+        "anchored",
+        "flow",
+        "matching",
+        "trajectory",
+        "utilitycalibrated",
+        "contextual",
+        "interactive",
+        "prediction",
+        "multi",
+        "applications",
+        "assessing"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.11458v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "agentcr-self-improving-agentic-recommendation-by-evolving",
+      "title": "AgentCR says recommender agents need decision skill, not just understanding",
+      "date": "2026-12-08",
+      "logged_at": "2026-12-08T13:48:02+00:00",
+      "terms": [
+        "agentcr",
+        "competence",
+        "evolving",
+        "recommendation",
+        "decision",
+        "improving",
+        "self",
+        "agentic",
+        "argue",
+        "behavioral",
+        "cognition",
+        "experience"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.11277v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "agentic-demand-curves-when-large-language-models-become",
+      "title": "When LLM agents shop for you, demand curves may change",
+      "date": "2026-12-08",
+      "logged_at": "2026-12-08T13:48:02+00:00",
+      "terms": [
+        "consumers",
+        "curves",
+        "demand",
+        "become",
+        "large",
+        "language",
+        "agentic",
+        "models",
+        "058",
+        "500",
+        "altering",
+        "behalf"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.11150v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "agentic-os-how-aws-quick-runs-and-coordinates-agents",
+      "title": "AWS Quick runs agents on a crash-tolerant agentic OS, now open source",
+      "date": "2026-12-08",
+      "logged_at": "2026-12-08T13:48:02+00:00",
+      "terms": [
+        "coordinates",
+        "runs",
+        "quick",
+        "aws",
+        "agentic",
+        "alive",
+        "append",
+        "coordinated",
+        "coordinator",
+        "deterministic",
+        "durable",
+        "functions"
+      ],
+      "urls": [
+        "https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/"
+      ],
+      "sources": [
+        "AWS machine learning blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "how-i-ai-how-two-basketball-coaches-use-ai-to-decide-who",
+      "title": "Two basketball coaches use AI for lineups and practice plans",
+      "date": "2026-12-08",
+      "logged_at": "2026-12-08T13:48:02+00:00",
+      "terms": [
+        "plays",
+        "practice",
+        "basketball",
+        "coaches",
+        "decide",
+        "listens",
+        "network",
+        "lenny"
+      ],
+      "urls": [
+        "https://www.lennysnewsletter.com/p/how-i-ai-how-two-basketball-coaches"
+      ],
+      "sources": [
+        "Lenny’s Newsletter (Substack)"
+      ],
+      "primary": false
     }
   ]
 }

@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T13:46:41+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 3752,
+    "output_tokens": 5681,
+    "cost_usd": 0.128628
+  },
+  "email_summary": "Today: AWS explains the agentic OS that keeps its Quick agents alive and coordinated, now open-sourced in Strands Agents. Three new arXiv papers cover LLM agents as shoppers, self-improving recommender agents, and utility-aware multi-agent trajectory prediction. The off-lane pick is a How I AI episode on basketball coaches using AI for lineups and practice.",
+  "topics": [
+    {
+      "id": "acuc-fm-anchored-contextual-utilitycalibrated-flow-matching",
+      "title": "Flow matching paper asks whether trajectory predictions are actually useful",
+      "lanes": [
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "A new paper posted to arXiv on December 7, 2026 introduces ACUC-FM, short for Anchored Contextual Utility-Calibrated Flow Matching. It targets multi-agent trajectory prediction, which means forecasting how several moving agents, such as pedestrians around a robot or players on a sports field, will move given how they interact with each other.\n\nThe abstract frames the problem this way. Trajectory prediction feeds human-robot interaction and the study of collective behavior, with applications like robot navigation among pedestrians and sports motion analysis. Motion is uncertain, so a good model should produce several plausible futures rather than one. Flow matching is a generative method that can do this, producing multiple candidate trajectories conditioned on the interaction context.\n\nThe authors then name a limitation in existing work: current models mainly minimize overall prediction error without explicitly assessing whether something else holds. The feed summary is cut off at exactly that point, so the specific gap they address is not visible in the item. Based on the method name, the paper appears to add anchoring, context conditioning and a utility calibration step on top of flow matching, but how those parts work and what results they report are not in the summary.\n\nThis is a single primary source with no outside coverage yet. Note that \"agents\" here means physical or simulated moving entities, not LLM agents. The paper was routed to the Agents and loops lane because it came through an arXiv agents feed, so treat its relevance to software agents as indirect.",
+      "why_it_matters": "For most people building with LLM agents, this paper is adjacent rather than central. It is still worth a few minutes for one idea that carries over: measuring average error is not the same as measuring whether outputs are useful for the decision that follows.\n\nThe abstract's complaint, that models minimize overall error without checking something more specific, maps directly onto how many teams evaluate agents. A coding agent can score well on an aggregate benchmark while failing on the few cases that matter most. A planner can produce a range of candidate plans that look reasonable on average but includes none that are safe to act on. Utility calibration, as the title suggests, ties a model's outputs to the cost of being wrong in context.\n\nIf you work on robotics, simulation, games or sports analytics, read the method section directly. Generative predictors that output several futures are a natural input for an agent that must choose actions under uncertainty.\n\nIf you work on LLM agents, the practical move is to review your evals. Ask whether you score outputs by how close they are to a reference, or by whether the downstream action would have succeeded. Consider adding a small set of cases weighted by consequence, and track those separately from the overall score.",
+      "read_first": [
+        {
+          "title": "ACUC-FM: Anchored Contextual UtilityCalibrated Flow Matching for Multi-Agent Interactive Trajectory Prediction",
+          "url": "https://arxiv.org/abs/2612.11458v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the full abstract will show the limitation the feed summary cut off."
+        }
+      ],
+      "open_question": "What does utility mean for a trajectory prediction, and could the same calibration idea be used to score the multiple candidate plans that LLM agents generate before they act?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "agentcr-self-improving-agentic-recommendation-by-evolving",
+      "title": "AgentCR says recommender agents need decision skill, not just understanding",
+      "lanes": [
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper posted to arXiv on December 7, 2026 proposes AgentCR, described as a self-improving agentic recommendation system that evolves its decision competence over time.\n\nThe abstract starts from a recent trend. Agentic recommendation brings explicit preference cognition, semantic reasoning and multi-agent collaboration into recommender systems. In plain terms, instead of only matching items to users through learned embeddings, these systems use language model agents that reason about what a user wants, sometimes with several agents working together.\n\nThe authors argue that this richer understanding does not automatically produce better recommendations. They call this a fundamental gap between preference cognition, knowing what the user likes, and decision competence, actually picking the right item. Their position is that a self-improving agentic recommender has to turn behavioral experience, meaning what happened after past recommendations, into decision capabilities that keep evolving.\n\nAgentCR is their proposal for doing that. The feed summary ends before describing the architecture, the training or feedback loop, the datasets used or any results. So the item supports the problem framing and the high-level claim, but not details on how the self-improvement works or how much it helps.\n\nThis is one primary source with no independent coverage. As with any fresh arXiv preprint, the claims have not been peer reviewed or replicated. It sits in the Agents and loops lane because the core idea is an agent that learns from the outcomes of its own actions.",
+      "why_it_matters": "The distinction the paper draws is useful well beyond recommenders. Many agent builders invest heavily in understanding: richer context, longer memory, better user profiles. The paper's claim is that understanding and good decisions are separate abilities, and the second one has to be learned from feedback on outcomes.\n\nThat is a pattern you can test in your own agents. If your agent writes a detailed summary of the user's goal and then still takes the wrong action, more context will probably not fix it. What may help is a loop that records actions and their outcomes, then feeds that experience back as examples, rules or updated instructions.\n\nConcretely, try three things. First, log decisions and outcomes separately from reasoning traces, so you can see where understanding was right but the choice was wrong. Second, build an eval that scores the final decision against what actually worked, not against how sensible the explanation sounds. Third, if you add self-improvement, gate it: review what the agent has learned before it changes production behavior, since experience-driven updates can drift.\n\nFor marketing and product teams, agentic recommenders are a likely next step for personalization in email, onsite content and ads, so this framing is worth carrying into vendor conversations.",
+      "read_first": [
+        {
+          "title": "AgentCR: Self-Improving Agentic Recommendation by Evolving Decision Competence",
+          "url": "https://arxiv.org/abs/2612.11277v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the method and results sections will show whether the self-improvement loop is practical to copy."
+        }
+      ],
+      "open_question": "How should a self-improving agent separate genuine lessons from noise in behavioral feedback, especially when user reactions are sparse, delayed or shaped by the agent's own earlier recommendations?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "agentic-demand-curves-when-large-language-models-become",
+      "title": "When LLM agents shop for you, demand curves may change",
+      "lanes": [
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper posted to arXiv on December 7, 2026 asks what happens to market demand when AI agents make purchasing decisions on behalf of people.\n\nThe authors start from the observation that demand is no longer generated only by humans. When consumers hand choices to large language models, a new kind of economic decision-maker enters the market, and that could shift demand patterns and market outcomes.\n\nTo test this, they ran a pricing study on 40 products drawn from the Twin-2k-500 dataset. They replaced 2,058 human respondents with LLM agents and compared the resulting demand curves to the human ones, both in aggregate and product by product. A demand curve shows how much of a product people want at different prices, so the comparison tests whether agents respond to price the way people do.\n\nThe abstract mentions prior work and begins to set up a contrast with it, but the feed summary is cut off there. That means the findings themselves, whether agents are more or less price sensitive, more uniform than humans, or closer at the aggregate level than per product, are not in the item. Which models were used and how they were prompted with each respondent's profile are also not stated.\n\nThis is a single primary source with no outside coverage. The study design is clear from the summary, and the scale, 40 products and over two thousand simulated respondents, is meaningful for this kind of work, but the conclusions need to be read in the paper itself.",
+      "why_it_matters": "This sits in the Agents and loops lane, but it lands squarely on marketing. If shopping agents become common, part of your audience will be software. Pricing, product pages, ads and email all assume a human reader, and this paper is an early attempt to measure how differently an agent buyer behaves.\n\nThere are two practical angles. The first is research. Many teams already use LLMs as synthetic respondents for surveys and pricing tests because it is cheap and fast. Product-level comparisons like the ones here are exactly what tells you whether that shortcut is safe. Before trusting synthetic demand data, compare it against a small real sample, and check individual products rather than only averages, since aggregates can hide large errors.\n\nThe second is go-to-market. If agents start buying, structured, clear product information and transparent pricing may matter more than persuasion aimed at people. Try running a few shopping-style prompts against current models with your own product pages and competitors, and see what they choose and why.\n\nWatch for follow-up work that names models and prompting choices, because agent demand likely varies a lot by model.",
+      "read_first": [
+        {
+          "title": "Agentic Demand Curves: When Large Language Models Become Consumers",
+          "url": "https://arxiv.org/abs/2612.11150v1",
+          "source": "arXiv agents",
+          "why": "The results that the feed summary cut off, how agent and human demand curves actually differ, are only in the full paper."
+        }
+      ],
+      "open_question": "If agent buyers respond to price differently than people, will sellers start optimizing prices and listings for specific models, and how would anyone detect that happening?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "agentic-os-how-aws-quick-runs-and-coordinates-agents",
+      "title": "AWS Quick runs agents on a crash-tolerant agentic OS, now open source",
+      "lanes": [
+        "Agents and loops",
+        "Efficiencies"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 7, 2026, AWS published a post on its machine learning blog explaining the architecture behind AWS Quick's agents, which it calls an agentic OS.\n\nAccording to the summary, the design has three main parts. A deterministic coordinator sits on top and manages the work. Under it run isolated workers, which carry out tasks separately from one another. Sessions are stored as durable, append-only event logs, meaning every step is recorded in order and never overwritten.\n\nAWS says this combination keeps long-running agents alive, makes them tolerant of crashes and keeps them coordinated. The post walks through how the system works, starting from the coordinator and going up to deep research, which is a typical long-running agent task that gathers and synthesizes information over many steps.\n\nThe most practical news is that AWS says it has open-sourced this approach in two projects: Strands Agents, its agent framework, and AI Functions. The summary does not say what parts were released, under what license, or how much of the internal system is included, so check the post and repositories for the specifics.\n\nThis is a single primary source from the vendor itself. There is no independent coverage or benchmark data in the item, and the summary gives no figures on reliability, cost or latency. The claims about crash tolerance and coordination are AWS's own description of its system.",
+      "why_it_matters": "This is one of the clearer public statements of a pattern that many teams discover the hard way: long-running agents fail like distributed systems, so they need distributed-systems design. A single loop holding state in memory breaks when a process dies, a tool call hangs or a job runs for hours.\n\nThe three ideas are worth borrowing even if you never use AWS. A deterministic coordinator means the control logic is ordinary code, not a model deciding what runs next, which makes behavior testable and repeatable. Isolated workers limit the blast radius when one subtask goes wrong. An append-only event log lets you resume after a crash by replaying history, and it doubles as an audit trail for review and debugging.\n\nThere is an efficiency angle too. If an agent can resume from its log, a crash at step forty does not mean paying again for the first thirty-nine model calls.\n\nTo try this, look at Strands Agents and AI Functions and see how they model sessions and workers. Or audit your own agent: can it survive a restart midway through a task, and can you reconstruct exactly what it did from stored records? If not, an event log is a good first change.",
+      "read_first": [
+        {
+          "title": "Agentic OS: How AWS Quick runs and coordinates agents",
+          "url": "https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/",
+          "source": "AWS machine learning blog",
+          "why": "It is the primary source and explains the coordinator, workers and event-log sessions, with pointers to the open-source code."
+        }
+      ],
+      "open_question": "How much flexibility do you give up by keeping the coordinator deterministic, and where is the right line between code-driven orchestration and letting a model decide the next step?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "how-i-ai-how-two-basketball-coaches-use-ai-to-decide-who",
+      "title": "Two basketball coaches use AI for lineups and practice plans",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "On December 7, 2026, Lenny's Newsletter shared a new episode of How I AI, a show in the Lenny's Podcast Network. The episode title says it features two basketball coaches describing how they use AI to decide who plays and how to run practice.\n\nThat is close to everything the item tells us. The feed summary is only the generic line \"Your weekly listens from How I AI,\" so it does not name the coaches, the level they coach at, the tools they use, the data they feed in or how much weight they give AI output compared with their own judgment.\n\nFrom the title alone, the episode covers two kinds of decisions. Deciding who plays is a selection and allocation problem: playing time, rotations and matchups. Deciding how to practice is a planning problem: what to drill, for how long and for which players. Both are recurring, high-stakes calls that coaches have traditionally made from experience and observation.\n\nThis is a secondary source, a podcast episode listing rather than a vendor release or paper, with no other coverage in the feed. It is included today as an off-lane pick to widen the view beyond software and marketing work. Anything more specific about the coaches' workflows would be guessing, so listen to the episode for the details.",
+      "why_it_matters": "It is off lane, but the shape of the problem is familiar to anyone building with AI. Coaches are domain experts making repeated decisions under uncertainty, with people affected by the outcome. That is the same setting as a product manager prioritizing a backlog, a marketer allocating budget or an engineering lead assigning work.\n\nListen with a few questions in mind, since they transfer straight to your own work. What data do they actually give the model, and how do they structure it? Do they ask the AI for an answer, or for options and reasons they then judge? How do they check whether its suggestions were good, after the game? And how do they explain decisions to players when an AI was involved, which is a governance question every team adopting AI faces?\n\nThe practical takeaway may be a process one. Non-technical experts often build lightweight, effective AI workflows because they focus on one recurring decision and keep the human in charge. If you are rolling out AI to a team, a short case study like this can be more persuasive than a tool demo. Look for the playbook: inputs, prompt, review step, and how they learn from results.",
+      "read_first": [
+        {
+          "title": "🎙️ How I AI: How two basketball coaches use AI to decide who plays and how to practice",
+          "url": "https://www.lennysnewsletter.com/p/how-i-ai-how-two-basketball-coaches",
+          "source": "Lenny’s Newsletter (Substack)",
+          "why": "The feed summary is empty of details, so the episode itself is the only way to learn the coaches' actual workflow."
+        }
+      ],
+      "open_question": "When AI helps decide who gets a chance, such as playing time or assignments, how should the person in charge explain and own those decisions to the people affected?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}
