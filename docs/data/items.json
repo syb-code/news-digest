@@ -1,6 +1,20 @@
 {
-  "generated_at": "2026-12-09T13:46:03+00:00",
+  "generated_at": "2026-12-09T20:00:17+00:00",
   "items": [
+    {
+      "id": "6448b63f52fba3482d302a3642e8780c",
+      "title": "Anthropic Just Solved All Math",
+      "url": "https://www.youtube.com/watch?v=aDG1bHODSIg",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-09T16:29:51+00:00",
+      "first_seen": "2026-12-09T20:00:17+00:00",
+      "summary": "An Anthropic mathematician claims to have solved a stack of the biggest open problems in number theory with help from Claude. NLW breaks down the claims from Levent Alpoge, the reactions from mathematicians, and the debate over labs holding exclusive models that let employees...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [],
+      "bucket": "deeper"
+    },
     {
       "id": "f75ea7359ce136dcf006fc6492cf7f8a",
       "title": "How Metaview hit 90% AI adoption company-wide | Nick Mayhew (CTO, Metaview)",
@@ -633,22 +647,6 @@
       "read_minutes": 6,
       "duration_sec": null,
       "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "c4509bd3f99304c366f530698c21ef0c",
-      "title": "The 10 Biggest Days in AI History",
-      "url": "https://www.youtube.com/watch?v=xskAzAc_0ws",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-20T01:59:59+00:00",
-      "first_seen": "2026-11-20T13:46:06+00:00",
-      "summary": "Anthropic’s first day of trading makes a fitting moment to look back at the biggest days in AI history. NLW counts down ten dates, from the founding of OpenAI and the launch of ChatGPT to the DeepSeek sell-off, the agentic era, and the Anthropic IPO. Honorable mentions...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
       "bucket": "deeper"
     },
     {
