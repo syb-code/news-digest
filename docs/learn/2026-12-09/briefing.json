@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T13:46:33+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 4257,
+    "output_tokens": 6013,
+    "cost_usd": 0.137288
+  },
+  "email_summary": "Today: Google's Nano Banana 3 brings object-level image editing to products including Google Ads. Latent Space publishes its top 100 papers of 2026 and a NeurIPS field report. Three new arXiv papers cover grep-based context for coding agents, agentic search to configure promptable detectors, and AI4Sci-Bench, a benchmark of 100 real science analysis tasks.",
+  "topics": [
+    {
+      "id": "nano-banana-3-brings-precise-creative-control-to-your-images",
+      "title": "Google ships Nano Banana 3 with object-level image editing",
+      "lanes": [
+        "AI in marketing",
+        "Best skills",
+        "Best processes"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 8, 2026, Google DeepMind published a blog post announcing Nano Banana 3, the new version of its image generation and editing model. The title of the post frames the release around one idea: precise creative control over your images. The feed did not include a summary of the post itself, so the details here come from the two outside reports.\n\nSearch Engine Journal, writing the same day, says Google describes Nano Banana 3 as able to edit one object or one line of text at a time. In practice that means you can change a single element in an image without the model redrawing everything around it. The article also says the model is rolling out across Google products, and it names Google Ads as one of them. That puts the model directly inside an ad platform, not only in a creative app or an API.\n\nLatent Space covered the launch on December 9 under the headline \"Editability is All You Need.\" Its short summary calls Nano Banana 3 the annual refresh of Google's state of the art image model and says it \"creeps ever closer to replacing Photoshop.\" That is a commentator's judgment, not a measured claim.\n\nWhat the items do not tell us is just as important. There are no benchmark numbers, no pricing, no API rate limits, no word on which Google Ads surfaces get it first, and no list of regions or dates for the rollout. There is also nothing on how generated or edited images are labeled. Treat the specific capability claims as Google's description until you can test it yourself.",
+      "why_it_matters": "For anyone doing marketing work with AI, the key change is editability. Earlier image models were good at producing a fresh picture but bad at changing one thing in it. If you asked to fix the headline text, you often got a new background, a new face or a new product angle. Edits scoped to one object or one line of text would make these models usable for real production tasks: swapping a price, localizing a tagline, changing a product color, or making ten variants that differ in only one element.\n\nThat last point matters for measurement. Clean A/B tests need variants that differ in one thing. If the model can hold everything else steady, creative testing in Google Ads gets cheaper and more trustworthy.\n\nFor process, now is a good time to write down a review step before generated or edited creative ships. Check brand assets, legal text, prices and any text rendered inside the image, since a single wrong character in an ad is costly.\n\nA concrete thing to try: take three existing ads and ask for one scoped edit each, such as a text change, an object swap and a color change. Then diff the outputs against the originals and note what changed that you did not ask for. That small test will tell you more than the launch copy. Also watch your Google Ads account for the feature appearing, and check what controls and disclosures come with it.",
+      "read_first": [
+        {
+          "title": "Nano Banana 3 brings precise creative control to your images",
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "source": "Google DeepMind blog",
+          "why": "This is the primary source, so read it first for Google's own claims, examples and any stated limits."
+        },
+        {
+          "title": "Google Ads Is Getting Nano Banana 3, Google’s New Image Model via @sejournal, @MattGSouthern",
+          "url": "https://www.searchenginejournal.com/google-ads-nano-banana-3/600633/",
+          "source": "Search Engine Journal",
+          "why": "It explains the Google Ads rollout, which is the part most likely to touch marketing workflows soon."
+        },
+        {
+          "title": "[AINews] Nano Banana 3: Editability is All You Need",
+          "url": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
+          "source": "Latent Space",
+          "why": "It gives a builder's read on why editability, not raw image quality, is the headline change."
+        }
+      ],
+      "open_question": "When image edits happen inside Google Ads itself, who reviews the creative before it serves, and how will advertisers prove which edits were made by the model?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 3,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 8,
+        "score": 7.7
+      }
+    },
+    {
+      "id": "ainews-top-100-papers-of-2026-and-neurips-2026-field-report",
+      "title": "A year of AI papers, NeurIPS notes, and a one-day research report",
+      "lanes": [
+        "Best skills",
+        "Best processes",
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "Two loosely related items landed on December 8, 2026, and both are about turning a large pile of information into something useful.\n\nThe first is from Latent Space. Its AINews issue is titled \"Top 100 Papers of 2026 and NeurIPS 2026 field report.\" The feed summary, dated December 7, says it contains field notes from Sydney and four papers worth reading from a NeurIPS episode recorded with alphaXiv. The summary does not name the four papers, does not list the 100, and does not say how they were chosen. So the useful content is in the post itself, and the feed only tells us the shape: a year-end reading list plus conference notes.\n\nThe second item is from the Marketing AI Institute and is titled \"How to Turn 100,000 Data Points Into a Report in One Day.\" It describes SmarterX's 2026 State of AI for Business report, which is based on a survey of more than 2,100 professionals and over 100,000 data points. According to the article, a first draft used to take weeks. This year Taylor Radey, Director of Research at SmarterX, produced a first draft in one day using AI. The summary does not describe the exact tools or steps, how the numbers were checked, or how much human editing followed the first draft.\n\nThe ranking program grouped these items together, but they come from different sources with different goals. One is a curated research reading list. The other is a case study of an AI-assisted analysis workflow. Neither cites the other.",
+      "why_it_matters": "For a builder, both items point at the same skill: getting from a mountain of material to a sound conclusion quickly, without losing accuracy.\n\nThe Latent Space list is a practical shortcut for staying current. A hundred papers is too many to read, but it is a good map. A sensible approach is to skim the list, pick the handful that touch agents and loops or your own stack, and read only those closely. The four papers singled out from the NeurIPS episode are a natural starting point since someone already filtered them twice.\n\nThe SmarterX story is a process lesson. Going from weeks to a day on a first draft is the kind of time saving teams want, but the draft is the easy part. The risk is in the numbers. If you try a similar workflow on survey data, keep the statistics in code or a spreadsheet that you can rerun, and let the model write prose around results you have already computed. Then spot-check every figure that appears in the text against the source table. That separation of calculation from narration is a simple guardrail that catches most invented or misread numbers.\n\nA concrete thing to try this week: take one internal dataset and time how long an AI-assisted first draft takes, then log how many corrections the review step needed. That ratio tells you whether the speedup is real.",
+      "read_first": [
+        {
+          "title": "[AINews] Top 100 Papers of 2026 and NeurIPS 2026 field report",
+          "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/",
+          "source": "Latent Space",
+          "why": "It is the main item and gives you a curated map of the year's research plus four papers already picked out as worth your time."
+        },
+        {
+          "title": "How to Turn 100,000 Data Points Into a Report in One Day",
+          "url": "https://www.marketingaiinstitute.com/blog/using-ai-to-help-with-research-reports",
+          "source": "Marketing AI Institute",
+          "why": "It is a concrete case study of compressing weeks of analysis into a day, useful for designing your own reporting workflow."
+        }
+      ],
+      "open_question": "When a first draft takes a day instead of weeks, does the time saved hold up after careful fact checking, or does the review step quietly grow to absorb it?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 2,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 4.2
+      }
+    },
+    {
+      "id": "agentic-grep-grep-centric-context-management-with-feedback",
+      "title": "Agentic-Grep pairs grep search with learned reranking for bug finding",
+      "lanes": [
+        "Agents and loops",
+        "Best practices"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper posted to arXiv on December 8, 2026, introduces Agentic-Grep, a method for software issue localization. Issue localization means finding the files and code locations that need to change to fix a reported bug, and the abstract calls it essential to bug repair.\n\nThe abstract starts from how coding agents work today. They localize issues by searching the repository and inspecting code over several steps. The authors contrast two ways to do the search. Traditional code retrieval-augmented generation, or RAG, builds an index for each repository and has to update it as the code changes, which the paper says brings substantial overhead. Agentic code retrieval instead usually runs grep directly on the current working tree. The advantage is that search results always reflect the latest edits, with no index to maintain.\n\nThe abstract in the feed is cut off right as it turns to the problem with grep, at the words \"However, grep returns...\". So we do not have the authors' own statement of the weakness they address, their exact method, the datasets, or the results. From the title, the approach is grep-centric context management combined with reranking trained on feedback. A reasonable reading is that the system manages what grep output enters the agent's context and uses a learned reranker to order it, but the details and numbers are in the paper, not in the feed.\n\nThis is a single primary source with no outside coverage yet, so there is no independent check on its claims.",
+      "why_it_matters": "If you build or use coding agents, this sits right on a choice you already make: index the repo or just grep it. Many popular coding agents lean on grep and file reads because they are simple, always current and need no infrastructure. The weak spot, which the paper appears to target, is that grep can return far more matches than an agent can usefully read, and dumping them all into context wastes tokens and attention.\n\nThe idea of keeping grep for freshness while adding a ranking layer on top is something you can approximate today. For example, cap the number of grep hits passed to the model, sort them by simple signals such as file recency, path depth, or overlap with terms from the issue text, and show the agent short snippets before full files. Then measure whether the agent finds the right file in fewer steps.\n\nThe feedback-trained part is also worth noting as a best practice. Your agent's own traces, which files it opened and which ones ended up in the final fix, are free training and evaluation data. Even without training a reranker, logging these traces lets you build a small localization eval for your codebase. That eval tells you whether a prompt or tool change actually helped, rather than relying on a feeling that the agent seems smarter.",
+      "read_first": [
+        {
+          "title": "Agentic-Grep: Grep-Centric Context Management with Feedback-Trained Reranking for Software Issue Localization",
+          "url": "https://arxiv.org/abs/2612.13150v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the full abstract and results section explain the grep weakness and the reranking method that the feed cuts off."
+        }
+      ],
+      "open_question": "Does a learned reranker trained on one set of repositories transfer to a new codebase, or does each team need its own feedback data to see the gains?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 5,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "agentic-search-for-deployment-specific-configuration-of",
+      "title": "An agent that tunes promptable detectors for each deployment",
+      "lanes": [
+        "Agents and loops",
+        "Best practices"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper posted to arXiv on December 8, 2026, looks at promptable detectors, which are object detection models that can be pointed at new target classes through prompts instead of retraining. The authors argue that even though these detectors accept new classes without retraining, each deployment still needs its own configuration to work well.\n\nThe abstract lists what that configuration covers, and the list is long and mixed. It includes prompt phrasing, visual exemplars, text and visual negatives, score calibration, box re-classification, low-rank detector updates, and tiled inference. Some of these are just wording changes. Others, like low-rank updates, are light fine-tuning. Tiled inference changes how the image is processed at run time.\n\nThe central observation is about deployment guidance. According to the abstract, guidance usually prescribes a fixed recipe, which quietly assumes that different deployments fail in similar ways. The authors say that in their experiments the failures differed, though the feed summary is cut off right at that point, so we do not have the full finding.\n\nThe title says the method is agentic search: an agent explores these configuration choices for a specific deployment rather than applying one recipe everywhere. The feed does not give the search procedure, which detectors were tested, how many deployments were studied, or how much the approach improved accuracy or cost. Those details are in the paper. This is one primary source with no outside coverage so far.",
+      "why_it_matters": "Even if you never touch object detection, the lesson carries over to most AI systems you build. A prompt or setup that works on one customer's data can fail on another's for completely different reasons. Fixed recipes are attractive because they are easy to document and reuse, but this paper suggests the right fix depends on how a given deployment fails.\n\nThe practical move is to treat configuration as a search problem with an eval at the center. First you need a small labeled set from the actual deployment. Then you define the knobs: prompt wording, examples, negative examples, thresholds, and any light fine-tuning. An agent, or even a simple script, can try combinations and keep what scores best on that set. The agent is only as good as the eval it optimizes, so most of the work is in building that set honestly.\n\nFor teams using vision models, notice the mix of cheap and costly options in the list. Prompt phrasing and negatives cost almost nothing. Low-rank updates and tiled inference cost more compute. A sensible order is to search the cheap knobs first and escalate only when the failures call for it.\n\nWatch also for overfitting. A search that tunes many knobs against a small eval set can look great and then degrade in production. Keep a held-out slice to confirm the chosen configuration.",
+      "read_first": [
+        {
+          "title": "Agentic Search for Deployment-Specific Configuration of Promptable Detectors",
+          "url": "https://arxiv.org/abs/2612.13066v1",
+          "source": "arXiv agents",
+          "why": "It is the only source and the full paper shows how failures differed across deployments and how the agent chooses among the configuration options."
+        }
+      ],
+      "open_question": "How small can a deployment's labeled eval set be before an agent searching many configuration knobs starts fitting noise instead of real failure modes?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "ai4sci-bench-end-to-end-science-tasks-for-ai-agents",
+      "title": "AI4Sci-Bench tests agents on 100 real scientific analyses",
+      "lanes": [
+        "Agents and loops",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper posted to arXiv on December 8, 2026, introduces AI4Sci-Bench, a benchmark of 100 end-to-end analysis tasks for AI agents. The tasks were built together with scientists and principal investigators from more than 10 universities, institutes, and national laboratories.\n\nThe key design choice is where the tasks come from. According to the abstract, each task is an analysis that the contributing group actually performs in its own research. That sets it apart from benchmarks built from textbook problems or synthetic puzzles. The tasks are meant to be end to end, meaning the agent has to carry an analysis through rather than answer one isolated question.\n\nThe domains listed are life sciences, chemistry and materials, clinical and population health, physics, mathematics, and neuroscience. The authors say they chose fields with a large volume of computational research whose results can be, and there the feed summary is cut off. A fair guess is that the sentence continues with something about results being checked or verified, but the feed does not confirm it.\n\nThe feed does not include which agents or frontier models were evaluated, how tasks are scored, how well current systems do, or whether the tasks and data are publicly released. Those are the most important facts for anyone who wants to use the benchmark, and you will need the paper for them. This is a single primary source with no independent coverage yet.",
+      "why_it_matters": "Benchmarks shape which models and agents look good, so where tasks come from matters. A set of 100 analyses that working labs really run is closer to real use than many popular evals, and end-to-end tasks test what builders care about: whether an agent can plan, use tools, handle messy data and finish the job, not just answer a quiz.\n\nFor anyone tracking frontier models, this is a benchmark to watch in future model cards and leaderboards. If labs start reporting AI4Sci-Bench scores, look at which domains drive the numbers, since an average across six fields can hide large gaps.\n\nFor agent builders outside science, the method is the takeaway. The strongest eval you can build for your own agent is a set of tasks your team actually does, written with the people who do them, with a clear way to check the result. Ten such tasks beat a hundred invented ones. Try writing five end-to-end tasks from your own recent work, each with a known correct output, and run your agent against them after every significant prompt or model change.\n\nAlso note the scale. One hundred tasks is small enough that a few failures move the score a lot, so treat small differences between models with caution.",
+      "read_first": [
+        {
+          "title": "AI4Sci-Bench: End-To-End Science Tasks for AI Agents",
+          "url": "https://arxiv.org/abs/2612.13502v1",
+          "source": "arXiv agents",
+          "why": "It is the only source and the full paper gives the scoring method, the models tested and how well current agents perform, none of which appear in the feed."
+        }
+      ],
+      "open_question": "When an agent completes a real lab's analysis, how should the benchmark judge cases where the agent reaches a defensible answer by a different method than the scientists used?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    }
+  ]
+}

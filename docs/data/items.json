@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-08T20:00:19+00:00",
+  "generated_at": "2026-12-09T13:46:03+00:00",
   "items": [
+    {
+      "id": "f75ea7359ce136dcf006fc6492cf7f8a",
+      "title": "How Metaview hit 90% AI adoption company-wide | Nick Mayhew (CTO, Metaview)",
+      "url": "https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-09T13:02:44+00:00",
+      "first_seen": "2026-12-09T13:46:03+00:00",
+      "summary": "Watch now (39 mins) | 🎙️ Metaview CTO Nick Mayhew walks through the Claude Code setup, MCP connector, and Slack agent that took his company from sub-20% to nearly 90% AI adoption in under a year",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "highlight"
+    },
     {
       "id": "d185759a1108d3464c9dbab935e0c46b",
       "title": "New AI Cryptography Threat Incites an Old Cryptography Battle",
@@ -733,22 +749,6 @@
       "first_seen": "2026-11-15T13:46:03+00:00",
       "summary": "Listen now | Mona Sarantakos on going from a weekend with OpenClaw to shipping the fastest-growing consumer AI product in history",
       "read_minutes": 2,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "highlight"
-    },
-    {
-      "id": "56cbb2e72e1c3c8ff125a8f488720815",
-      "title": "🧠 Community Wisdom: When you become the bottleneck for your AI agents, the PULL framework for PMs, product growth vs. growth marketing, boosting feedback response rates, and more",
-      "url": "https://www.lennysnewsletter.com/p/community-wisdom-when-you-become",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-14T21:15:46+00:00",
-      "first_seen": "2026-11-15T13:46:03+00:00",
-      "summary": "Community Wisdom 305",
-      "read_minutes": 1,
       "duration_sec": null,
       "themes": [
         "AI/ML"

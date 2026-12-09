@@ -3710,6 +3710,147 @@
         "Lenny’s Newsletter (Substack)"
       ],
       "primary": false
+    },
+    {
+      "id": "agentic-grep-grep-centric-context-management-with-feedback",
+      "title": "Agentic-Grep pairs grep search with learned reranking for bug finding",
+      "date": "2026-12-09",
+      "logged_at": "2026-12-09T13:47:49+00:00",
+      "terms": [
+        "centric",
+        "grep",
+        "localization",
+        "reranking",
+        "trained",
+        "feedback",
+        "management",
+        "software",
+        "context",
+        "agentic",
+        "augmented",
+        "bug"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.13150v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "agentic-search-for-deployment-specific-configuration-of",
+      "title": "An agent that tunes promptable detectors for each deployment",
+      "date": "2026-12-09",
+      "logged_at": "2026-12-09T13:47:49+00:00",
+      "terms": [
+        "configuration",
+        "deployment",
+        "detectors",
+        "promptable",
+        "specific",
+        "search",
+        "agentic",
+        "assuming",
+        "calibration",
+        "choices",
+        "classes",
+        "classification"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.13066v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "ai4sci-bench-end-to-end-science-tasks-for-ai-agents",
+      "title": "AI4Sci-Bench tests agents on 100 real scientific analyses",
+      "date": "2026-12-09",
+      "logged_at": "2026-12-09T13:47:49+00:00",
+      "terms": [
+        "ai4sci",
+        "science",
+        "bench",
+        "end",
+        "tasks",
+        "chose",
+        "computational",
+        "contributing",
+        "domains",
+        "fields",
+        "institutes",
+        "investigators"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.13502v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "ainews-top-100-papers-of-2026-and-neurips-2026-field-report",
+      "title": "A year of AI papers, NeurIPS notes, and a one-day research report",
+      "date": "2026-12-09",
+      "logged_at": "2026-12-09T13:47:49+00:00",
+      "terms": [
+        "report",
+        "100",
+        "field",
+        "neurips",
+        "papers",
+        "points",
+        "000",
+        "ainews",
+        "turn",
+        "data",
+        "alphaxiv",
+        "december7"
+      ],
+      "urls": [
+        "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/",
+        "https://www.marketingaiinstitute.com/blog/using-ai-to-help-with-research-reports"
+      ],
+      "sources": [
+        "Latent Space",
+        "Marketing AI Institute"
+      ],
+      "primary": false
+    },
+    {
+      "id": "nano-banana-3-brings-precise-creative-control-to-your-images",
+      "title": "Google ships Nano Banana 3 with object-level image editing",
+      "date": "2026-12-09",
+      "logged_at": "2026-12-09T13:47:49+00:00",
+      "terms": [
+        "banana",
+        "banana3",
+        "nano",
+        "image",
+        "google",
+        "brings",
+        "creative",
+        "editability",
+        "ainews",
+        "mattgsouthern",
+        "precise",
+        "ads"
+      ],
+      "urls": [
+        "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+        "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
+        "https://www.searchenginejournal.com/google-ads-nano-banana-3/600633/"
+      ],
+      "sources": [
+        "Google DeepMind blog",
+        "Latent Space",
+        "Search Engine Journal"
+      ],
+      "primary": true
     }
   ]
 }

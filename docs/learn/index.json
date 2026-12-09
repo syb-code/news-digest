@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-08",
+  "latest": "2026-12-09",
   "days": [
+    {
+      "date": "2026-12-09",
+      "topics": [
+        "Google ships Nano Banana 3 with object-level image editing",
+        "A year of AI papers, NeurIPS notes, and a one-day research report",
+        "Agentic-Grep pairs grep search with learned reranking for bug finding",
+        "An agent that tunes promptable detectors for each deployment",
+        "AI4Sci-Bench tests agents on 100 real scientific analyses"
+      ]
+    },
     {
       "date": "2026-12-08",
       "topics": [
