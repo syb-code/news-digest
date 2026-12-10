@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-10T13:46:03+00:00",
+  "generated_at": "2026-12-10T20:00:31+00:00",
   "items": [
+    {
+      "id": "f0deea7ac54f5de5f6e351d4ced6e9c0",
+      "title": "The Nationalization of AI",
+      "url": "https://www.youtube.com/watch?v=-Tc0BbYePl8",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-10T19:07:47+00:00",
+      "first_seen": "2026-12-10T20:00:31+00:00",
+      "summary": "The relationship between AI labs and the US government keeps tightening, and a quasi-nationalized AI industry looks far more plausible than it did in February. NLW breaks down the NSA role in cryptography research, Anthropic's new safeguards, and the CIA sharing intelligence...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "77d4567ffc174ee354421af61f202932",
       "title": "AI Is Triggering a Massive Cybersecurity Spending Boom | Deiya & Dean Pernas",
@@ -558,20 +574,6 @@
         "AI/ML"
       ],
       "bucket": "highlight"
-    },
-    {
-      "id": "ada9a122a8175ea506b4ee3661a0c153",
-      "title": "Why Some Are Claiming Gemini Neon is Better than Fable",
-      "url": "https://www.youtube.com/watch?v=3TH7QVL59V4",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-23T14:48:09+00:00",
-      "first_seen": "2026-11-23T20:00:26+00:00",
-      "summary": "Gemini 4 Neon is earning real praise, and Google is finally back in the conversation at the top of the model race. NLW breaks down the benchmarks, early reactions, and why a different perspective can matter more than a better one. In the headlines: Anthropic’s first day as a...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "deeper"
     },
     {
       "id": "7539044b1be47321321b40858ae2e815",
