@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-09T20:00:17+00:00",
+  "generated_at": "2026-12-10T13:46:03+00:00",
   "items": [
+    {
+      "id": "77d4567ffc174ee354421af61f202932",
+      "title": "AI Is Triggering a Massive Cybersecurity Spending Boom | Deiya & Dean Pernas",
+      "url": "https://www.youtube.com/watch?v=oSO6iIqlyss",
+      "source": "@Monetary-Matters",
+      "source_type": "youtube",
+      "published": "2026-12-10T13:00:10+00:00",
+      "first_seen": "2026-12-10T13:46:03+00:00",
+      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Deiya and Dean Pernas, founders of Pernas Research and the newly launched hedge fund Pernas Capital...",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "6448b63f52fba3482d302a3642e8780c",
       "title": "Anthropic Just Solved All Math",
@@ -790,12 +806,12 @@
       "published": "2026-11-11T14:21:42+00:00",
       "first_seen": "2026-11-11T14:21:42+00:00",
       "summary": "Catching up on five weeks: Huang under investigation, Anthropic and OpenAI priced at $1.4T and $1.25T as spending stalls, Anthropic warns it may be nearing recursive self-improvement, Gemini 4 Carbon",
-      "read_minutes": 16,
+      "read_minutes": 1,
       "duration_sec": null,
       "themes": [
         "AI/ML"
       ],
-      "bucket": "deeper"
+      "bucket": "highlight"
     },
     {
       "id": "310c75583506cf6bd152bbbad0ca4c65",
@@ -867,20 +883,6 @@
       "first_seen": "2026-11-05T16:10:39+00:00",
       "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Russell Clark, founder of Brumby, joins Other People’s Money to unpack the market fallout from the...",
       "read_minutes": 3,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "f4a952a8d150f5f1d5ae4923ad051252",
-      "title": "Breaking Down the Markets Massive Post-Midterm Moves with Andy Constan",
-      "url": "https://www.youtube.com/watch?v=jSSsBHlJ1bI",
-      "source": "@Monetary-Matters",
-      "source_type": "youtube",
-      "published": "2026-11-04T22:11:26+00:00",
-      "first_seen": "2026-11-04T22:11:26+00:00",
-      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ The Democrats decisive victories in this years midterm elections are already rocking markets and will...",
-      "read_minutes": 2,
       "duration_sec": null,
       "themes": [],
       "bucket": "deeper"

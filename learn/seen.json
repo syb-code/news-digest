@@ -3851,6 +3851,135 @@
         "Search Engine Journal"
       ],
       "primary": true
+    },
+    {
+      "id": "agentcore-payments-now-supports-agentic-commerce-with",
+      "title": "AWS AgentCore lets shopping agents take payments inside chat",
+      "date": "2026-12-10",
+      "logged_at": "2026-12-10T13:48:07+00:00",
+      "terms": [
+        "commerce",
+        "agentcore",
+        "pay",
+        "payments",
+        "paypal",
+        "stripe",
+        "supports",
+        "amazon",
+        "agentic",
+        "approves",
+        "capability",
+        "charge"
+      ],
+      "urls": [
+        "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/"
+      ],
+      "sources": [
+        "AWS machine learning blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "agents-that-wake-up-how-cuga-listens-acts-and-reports-back",
+      "title": "IBM Research describes CUGA agents that wake up on events",
+      "date": "2026-12-10",
+      "logged_at": "2026-12-10T13:48:07+00:00",
+      "terms": [
+        "acts",
+        "cuga",
+        "wake",
+        "reports",
+        "listens",
+        "back"
+      ],
+      "urls": [
+        "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up"
+      ],
+      "sources": [
+        "Hugging Face blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "aha-3d-3d-based-feedback-and-refinement-loop-for-agentic",
+      "title": "Paper finds two weak points in agent loops for 3D scenes",
+      "date": "2026-12-10",
+      "logged_at": "2026-12-10T13:48:07+00:00",
+      "terms": [
+        "aha",
+        "based",
+        "real2sim",
+        "refinement",
+        "3d",
+        "loop",
+        "feedback",
+        "agentic",
+        "blender",
+        "errors",
+        "find",
+        "frames"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.15487v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "ai-is-triggering-a-massive-cybersecurity-spending-boom",
+      "title": "Investors argue AI is driving a cybersecurity spending boom",
+      "date": "2026-12-10",
+      "logged_at": "2026-12-10T13:48:07+00:00",
+      "terms": [
+        "boom",
+        "cybersecurity",
+        "dean",
+        "deiya",
+        "pernas",
+        "triggering",
+        "spending",
+        "massive",
+        "newly",
+        "launched",
+        "fund",
+        "hedge"
+      ],
+      "urls": [
+        "https://www.youtube.com/watch?v=oSO6iIqlyss"
+      ],
+      "sources": [
+        "@Monetary-Matters"
+      ],
+      "primary": false
+    },
+    {
+      "id": "b13137-vulkan-disable-cm1-mmq-magic-bias-on-rdna3-with-radv",
+      "title": "llama.cpp speeds up prompt processing on AMD integrated GPUs",
+      "date": "2026-12-10",
+      "logged_at": "2026-12-10T13:48:07+00:00",
+      "terms": [
+        "33651",
+        "b13137",
+        "cm1",
+        "magic",
+        "mmq",
+        "radv",
+        "rdna3",
+        "vulkan",
+        "bias",
+        "disable",
+        "26b",
+        "526"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13137"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
     }
   ]
 }

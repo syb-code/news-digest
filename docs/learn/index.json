@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-09",
+  "latest": "2026-12-10",
   "days": [
+    {
+      "date": "2026-12-10",
+      "topics": [
+        "AWS AgentCore lets shopping agents take payments inside chat",
+        "IBM Research describes CUGA agents that wake up on events",
+        "Paper finds two weak points in agent loops for 3D scenes",
+        "llama.cpp speeds up prompt processing on AMD integrated GPUs",
+        "Investors argue AI is driving a cybersecurity spending boom"
+      ]
+    },
     {
       "date": "2026-12-09",
       "topics": [
