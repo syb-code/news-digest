@@ -3980,6 +3980,143 @@
         "llama.cpp releases"
       ],
       "primary": true
+    },
+    {
+      "id": "accelerate-data-preparation-with-the-amazon-sagemaker-ai",
+      "title": "AWS shows agent-guided data preparation in SageMaker AI optimizer",
+      "date": "2026-12-11",
+      "logged_at": "2026-12-11T13:48:19+00:00",
+      "terms": [
+        "accelerate",
+        "optimizer",
+        "preparation",
+        "sagemaker",
+        "data",
+        "amazon",
+        "confidence",
+        "deduplicating",
+        "description",
+        "experience",
+        "fine",
+        "formatting"
+      ],
+      "urls": [
+        "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/"
+      ],
+      "sources": [
+        "AWS machine learning blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "additional-privacy-information-for-australian-users",
+      "title": "OpenAI publishes privacy information for its Australian users",
+      "date": "2026-12-11",
+      "logged_at": "2026-12-11T13:48:19+00:00",
+      "terms": [
+        "additional",
+        "australian",
+        "information",
+        "users",
+        "privacy",
+        "accounts",
+        "computer",
+        "personalise",
+        "programs",
+        "services",
+        "may",
+        "personal"
+      ],
+      "urls": [
+        "https://openai.com/policies/au-privacy-information"
+      ],
+      "sources": [
+        "OpenAI news"
+      ],
+      "primary": true
+    },
+    {
+      "id": "b13172-model-rename-kolibri-to-bienenelfe-34301",
+      "title": "llama.cpp renames the Kolibri model to Bienenelfe for legal reasons",
+      "date": "2026-12-11",
+      "logged_at": "2026-12-11T13:48:19+00:00",
+      "terms": [
+        "34301",
+        "b13172",
+        "bienenelfe",
+        "kolibri",
+        "rename",
+        "accepted",
+        "arch",
+        "backward",
+        "bienenelfe1",
+        "compatible",
+        "currently",
+        "kolibri1"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13172"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "b13190-release-remove-macos-cpu-x64-job-34402",
+      "title": "llama.cpp stops producing macOS x64 CPU release builds",
+      "date": "2026-12-11",
+      "logged_at": "2026-12-11T13:48:19+00:00",
+      "terms": [
+        "34402",
+        "b13190",
+        "job",
+        "macos",
+        "x64",
+        "cpu",
+        "remove",
+        "release",
+        "128gb",
+        "32gb",
+        "35b",
+        "5090"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13190"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "the-open-data-behind-nemotron-models",
+      "title": "NVIDIA details the open data behind its Nemotron models",
+      "date": "2026-12-11",
+      "logged_at": "2026-12-11T13:48:19+00:00",
+      "terms": [
+        "models",
+        "open",
+        "capable",
+        "microsoft",
+        "pulse",
+        "teaming",
+        "nemotron",
+        "stop",
+        "data",
+        "anthropic",
+        "closed",
+        "factory"
+      ],
+      "urls": [
+        "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+        "https://newsletter.pragmaticengineer.com/p/the-pulse-anthropic-and-microsoft"
+      ],
+      "sources": [
+        "Hugging Face blog",
+        "The Pragmatic Engineer"
+      ],
+      "primary": true
     }
   ]
 }

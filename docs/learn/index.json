@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-10",
+  "latest": "2026-12-11",
   "days": [
+    {
+      "date": "2026-12-11",
+      "topics": [
+        "NVIDIA details the open data behind its Nemotron models",
+        "AWS shows agent-guided data preparation in SageMaker AI optimizer",
+        "OpenAI publishes privacy information for its Australian users",
+        "llama.cpp renames the Kolibri model to Bienenelfe for legal reasons",
+        "llama.cpp stops producing macOS x64 CPU release builds"
+      ]
+    },
     {
       "date": "2026-12-10",
       "topics": [
