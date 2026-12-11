@@ -1,6 +1,38 @@
 {
-  "generated_at": "2026-12-11T13:46:02+00:00",
+  "generated_at": "2026-12-11T20:00:30+00:00",
   "items": [
+    {
+      "id": "40d996df4f627ed8d63703bae32922f7",
+      "title": "I Hated GPT-6.2. GPT-6.3 Astra Changed My Mind.",
+      "url": "https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-11T19:15:38+00:00",
+      "first_seen": "2026-12-11T20:00:30+00:00",
+      "summary": "🎙️ My hands-on GPT-6.3 Astra review: Codex Persistent Mode, 70 subagents deleting nearly 250,000 lines of code overnight, Blender animations made entirely with code, and why OpenAI won me back.",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "highlight"
+    },
+    {
+      "id": "faee8c00412158c6b2aa4fc55ce971ad",
+      "title": "Deep Learning Weekly: Issue 485",
+      "url": "https://www.deeplearningweekly.com/p/deep-learning-weekly-issue-485",
+      "source": "Deep Learning Weekly",
+      "source_type": "rss",
+      "published": "2026-12-11T17:15:37+00:00",
+      "first_seen": "2026-12-11T20:00:30+00:00",
+      "summary": "Nano Banana 3, AI can now learn from practice almost as much as humans on EBR-bench, a paper on Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use, and many more!",
+      "read_minutes": 6,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "f0deea7ac54f5de5f6e351d4ced6e9c0",
       "title": "The Nationalization of AI",
@@ -756,22 +788,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "e096839007051dd76edc8c2c049d324f",
-      "title": "Meta’s Muse: How we launched the most successful consumer product this year | Mona Sarantakos",
-      "url": "https://www.lennysnewsletter.com/p/metas-muse-how-we-launched-the-most",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-15T13:31:28+00:00",
-      "first_seen": "2026-11-15T13:46:03+00:00",
-      "summary": "Listen now | Mona Sarantakos on going from a weekend with OpenClaw to shipping the fastest-growing consumer AI product in history",
-      "read_minutes": 2,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "highlight"
-    },
-    {
       "id": "c9ef94e73692db9ee84ff054754b2b51",
       "title": "OTC Markets CEO: “Capital Formation Is Broken” | Cromwell Coulson",
       "url": "https://www.youtube.com/watch?v=8dmI6LkStH0",
@@ -1292,20 +1308,6 @@
         "AI/ML"
       ],
       "bucket": "deeper"
-    },
-    {
-      "id": "9bf41bb987ce1e48e329ad3aefe4e46c",
-      "title": "Deep Learning Weekly: Issue 465",
-      "url": "https://www.deeplearningweekly.com/p/deep-learning-weekly-issue-465",
-      "source": "Deep Learning Weekly",
-      "source_type": "rss",
-      "published": "2026-07-24T15:02:41+00:00",
-      "first_seen": "2026-07-24T15:02:41+00:00",
-      "summary": "Kimi K3, Beyond the Single Trace: How We Built Agent Diagnostics for Opik, a paper on Belief Dynamics Reveal the Dual Nature of In-Context Learning and Activation Steering, and many more!",
-      "read_minutes": 5,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "highlight"
     },
     {
       "id": "48c908fd9755c1d3da3f56c495d70104",
