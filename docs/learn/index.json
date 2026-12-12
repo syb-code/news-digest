@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-11",
+  "latest": "2026-12-12",
   "days": [
+    {
+      "date": "2026-12-12",
+      "topics": [
+        "OpenAI ships GPT-6.3 Astra, a cheaper and stronger flagship",
+        "Claude Code v2.1.346 adds sandbox repo access and richer tracing",
+        "Claude Managed Agents comes to Amazon Bedrock in preview",
+        "llama.cpp extends Vulkan lightning indexer support to more GPUs",
+        "Ollama now pages long conversations to disk on MLX"
+      ]
+    },
     {
       "date": "2026-12-11",
       "topics": [

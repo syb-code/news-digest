@@ -4117,6 +4117,148 @@
         "The Pragmatic Engineer"
       ],
       "primary": true
+    },
+    {
+      "id": "claude-code-releases-v2-1-346",
+      "title": "Claude Code v2.1.346 adds sandbox repo access and richer tracing",
+      "date": "2026-12-12",
+      "logged_at": "2026-12-12T13:48:29+00:00",
+      "terms": [
+        "v2.1.346",
+        "code",
+        "added",
+        "appended",
+        "clone",
+        "commands",
+        "create",
+        "custom",
+        "deleted",
+        "error.type",
+        "git",
+        "log"
+      ],
+      "urls": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+      ],
+      "sources": [
+        "Claude Code releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "introducing-claude-managed-agents-for-amazon-bedrock-preview",
+      "title": "Claude Managed Agents comes to Amazon Bedrock in preview",
+      "date": "2026-12-12",
+      "logged_at": "2026-12-12T13:48:29+00:00",
+      "terms": [
+        "managed",
+        "preview",
+        "bedrock",
+        "amazon",
+        "agents",
+        "introducing",
+        "account",
+        "agentcore",
+        "aws",
+        "environment",
+        "gateway",
+        "iam"
+      ],
+      "urls": [
+        "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
+      ],
+      "sources": [
+        "AWS machine learning blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "introducing-gpt6-3-astra",
+      "title": "OpenAI ships GPT-6.3 Astra, a cheaper and stronger flagship",
+      "date": "2026-12-12",
+      "logged_at": "2026-12-12T13:48:29+00:00",
+      "terms": [
+        "gpt6.3",
+        "astra",
+        "6.3",
+        "per",
+        "persistent",
+        "6.2",
+        "cost",
+        "gpt6.2",
+        "mode",
+        "task",
+        "11th",
+        "3x"
+      ],
+      "urls": [
+        "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
+        "https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed",
+        "https://openai.com/index/introducing-gpt-6-3-astra",
+        "https://simonwillison.net/2026/Dec/11/gpt-63-astra/"
+      ],
+      "sources": [
+        "Latent Space",
+        "Lenny’s Newsletter (Substack)",
+        "OpenAI news",
+        "Simon Willison"
+      ],
+      "primary": true
+    },
+    {
+      "id": "llama-cpp-releases-b13171",
+      "title": "llama.cpp extends Vulkan lightning indexer support to more GPUs",
+      "date": "2026-12-12",
+      "logged_at": "2026-12-12T13:48:29+00:00",
+      "terms": [
+        "llama.cpp",
+        "b13171",
+        "b13209",
+        "1d",
+        "2d",
+        "33937",
+        "850",
+        "adreno",
+        "array",
+        "compiler",
+        "cvt.cl",
+        "devices"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13209"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "ollama-releases-v0-40-22",
+      "title": "Ollama now pages long conversations to disk on MLX",
+      "date": "2026-12-12",
+      "logged_at": "2026-12-12T13:48:29+00:00",
+      "terms": [
+        "ollama",
+        "v0.40.22",
+        "another",
+        "automatic",
+        "bounded",
+        "change",
+        "chat",
+        "checkpoint",
+        "conversations",
+        "disk",
+        "expiration",
+        "expire"
+      ],
+      "urls": [
+        "https://github.com/ollama/ollama/releases/tag/v0.40.22"
+      ],
+      "sources": [
+        "Ollama releases"
+      ],
+      "primary": true
     }
   ]
 }
