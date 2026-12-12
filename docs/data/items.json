@@ -1,6 +1,20 @@
 {
-  "generated_at": "2026-12-12T13:46:09+00:00",
+  "generated_at": "2026-12-12T20:00:17+00:00",
   "items": [
+    {
+      "id": "5e6ad992e166866996aa818f5a20edf0",
+      "title": "🧠 Community Wisdom: Feeling underwater after a promotion to director, recruiting B2B research participants, posting about a layoff on LinkedIn, and more",
+      "url": "https://www.lennysnewsletter.com/p/community-wisdom-feeling-underwater",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-12T16:54:41+00:00",
+      "first_seen": "2026-12-12T20:00:17+00:00",
+      "summary": "Community Wisdom 309",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [],
+      "bucket": "highlight"
+    },
     {
       "id": "40d996df4f627ed8d63703bae32922f7",
       "title": "I Hated GPT-6.2. GPT-6.3 Astra Changed My Mind.",
@@ -756,20 +770,6 @@
         "AI/ML"
       ],
       "bucket": "deeper"
-    },
-    {
-      "id": "5c89bdd6d685b0263e02686ae5414544",
-      "title": "How I fight token fraud as a solo founder",
-      "url": "https://www.lennysnewsletter.com/p/how-i-fight-token-fraud-as-a-solo",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-16T13:04:09+00:00",
-      "first_seen": "2026-11-16T13:46:04+00:00",
-      "summary": "Watch now (40 mins) | 🎙️ After losing tens of thousands of dollars to token fraud, I walk through six attack patterns, the defenses I built, and why I killed free trials",
-      "read_minutes": 2,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "highlight"
     },
     {
       "id": "91f70b7d93b6562e47acaccdff7e1cec",
