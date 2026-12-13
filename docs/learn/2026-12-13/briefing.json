@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T13:46:38+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 3346,
+    "output_tokens": 4957,
+    "cost_usd": 0.112524
+  },
+  "email_summary": "Today: two llama.cpp builds that tune mobile backends for Adreno GPUs and Hexagon NPUs, a busy day of OpenAI Codex releases with sparse notes, a Latent Space note on the TRACE Act and its split rules for uploading and downloading open weights, and Lenny's Community Wisdom on new directors, B2B research recruiting and layoff posts.",
+  "topics": [
+    {
+      "id": "llama-cpp-releases-b13209",
+      "title": "llama.cpp tightens its mobile GPU and NPU backends",
+      "lanes": [
+        "Local inference",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "The llama.cpp project published two builds over two days, and both touch backends for phone and edge chips rather than the core engine.\n\nBuild b13209, released on December 12, changes the OpenCL backend. Per its summary, it drops a printf workaround in the cvt.cl kernel that had been needed for the Adreno 850 compiler. Adreno is Qualcomm's mobile GPU line. A workaround like this usually exists because a vendor compiler mishandled some code. Removing it suggests the compiler issue is fixed or no longer matters, but the summary does not say which, or which driver versions are affected.\n\nBuild b13235, released on December 13, changes the Hexagon backend. Hexagon is Qualcomm's DSP and NPU block. The summary says the build adds support for a GGML_HEXAGON_STUB build option, used for testing the host side of the backend. Read plainly, developers can now build and exercise the CPU side of the Hexagon path without the Qualcomm hardware or toolchain in the loop. The summary is truncated, so the exact scope is not clear from the feed.\n\nThe build numbers are 26 apart, which fits llama.cpp's habit of tagging a release for nearly every merged change. The two items here are only a small sample of that window. Nothing in them concerns a new model or architecture, even though this topic was also tagged for frontier models. Treat it as backend and portability work, not model support news. Both items come from the project's own release page, so they are primary, but they are short and partial.",
+      "why_it_matters": "If you run models locally, the interesting part is where llama.cpp is investing. Removing a vendor compiler workaround on Adreno 850 means cleaner, possibly faster OpenCL kernels on recent Snapdragon devices. If you ship an on-device app on those phones, rebuild from a recent tag and compare tokens per second and output quality against your current pin. Compiler workarounds sometimes hide correctness bugs, so check outputs, not only speed.\n\nThe Hexagon stub build matters for process more than speed. Being able to test host-side code without the NPU makes it practical to run Hexagon backend tests in ordinary CI. That is a sign the NPU path is maturing toward something teams can depend on, and a good pattern to copy: stub the hardware so continuous testing does not need a device farm.\n\nThe practical habit is to pin a specific build number in production and read the release notes for the backend you actually use before upgrading. With dozens of tags per week, upgrading blindly invites regressions, while never upgrading means missing fixes like these. A small benchmark script that you run on each candidate build, with a fixed prompt set and quantized model, turns that decision into a few minutes of work.",
+      "read_first": [
+        {
+          "title": "llama.cpp releases: b13209",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13209",
+          "source": "llama.cpp releases",
+          "why": "It shows the Adreno OpenCL change, which is the one most likely to affect speed or correctness on current Snapdragon phones."
+        },
+        {
+          "title": "llama.cpp releases: b13235",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13235",
+          "source": "llama.cpp releases",
+          "why": "It explains the Hexagon stub build, which hints at how the NPU backend will be tested and stabilized."
+        }
+      ],
+      "open_question": "Is Qualcomm's Hexagon NPU path in llama.cpp getting close enough to production quality that on-device apps should target it over the Adreno GPU path?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "openai-codex-releases-0-178-0-alpha-4",
+      "title": "OpenAI Codex ships three releases in one day with thin notes",
+      "lanes": [
+        "Agents and loops",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 12, OpenAI's Codex repository on GitHub tagged three releases of its Rust based command line coding agent.\n\nTwo were prereleases on the next minor line: 0.178.0-alpha.4 and 0.178.0-alpha.5. Their feed summaries say only \"Release 0.178.0-alpha.4\" and \"Release 0.178.0-alpha.5\". There is no description of features, fixes or behavior changes in the items we have.\n\nThe third was a patch on the current stable line, 0.177.4. Its summary points only to a full changelog comparing rust-v0.177.3 with rust-v0.177.4. Again, the feed does not say what changed. A patch bump on the stable line usually means bug fixes or small adjustments rather than new features, but that is a convention, not something the item confirms.\n\nSo what can be said with confidence is limited. OpenAI is maintaining two tracks at once: a stable 0.177 series that keeps getting patches, and a 0.178 alpha series that went through at least two builds in a single day. Shipping alpha.4 and alpha.5 on the same date suggests active iteration, possibly fixing something found in alpha.4 quickly, but the items do not explain it.\n\nThis topic was tagged for frontier models as well as agents, but nothing in the items mentions a new model, model default or benchmark. All three items are primary, coming straight from the release page, so they are reliable on dates and version numbers and silent on substance. To learn what actually changed, you would need to open the compare views and commit history on GitHub.",
+      "why_it_matters": "Coding agents like Codex are moving fast, and their release cadence is itself a signal for anyone who builds on them. Two parallel tracks mean you have a real choice: stay on the 0.177 stable line for predictable behavior in scripts and CI, or try the 0.178 alphas to see what is coming.\n\nIf Codex runs in automated loops for you, such as in CI jobs, scheduled refactors or subagent setups, pin an exact version. An agent CLI that changes tool calling, sandbox rules or approval prompts between builds can quietly break an unattended workflow. Upgrade on purpose, after reading the diff.\n\nA useful practice is to keep a small eval suite of your own: five to ten representative tasks from your repo, each with a clear check, such as tests passing or a lint rule holding. Run it on a new version before adopting it. That turns sparse release notes into evidence about your actual work, which is the only evidence that really matters.\n\nIt is also worth trying an alpha in a throwaway branch or container now and then. Prereleases are where changes to agent loops, context handling and tool permissions usually show up first, so a quick look gives you early warning.",
+      "read_first": [
+        {
+          "title": "OpenAI Codex releases: 0.177.4",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+          "source": "OpenAI Codex releases",
+          "why": "It is the stable patch most users will actually run, and its changelog link leads to the concrete fixes."
+        },
+        {
+          "title": "OpenAI Codex releases: 0.178.0-alpha.5",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.5",
+          "source": "OpenAI Codex releases",
+          "why": "It is the latest prerelease, so its commits show where the next minor version is heading."
+        },
+        {
+          "title": "OpenAI Codex releases: 0.178.0-alpha.4",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.4",
+          "source": "OpenAI Codex releases",
+          "why": "Comparing it with alpha.5 shows what was changed within a single day of iteration."
+        }
+      ],
+      "open_question": "With releases this frequent and notes this thin, what is the lightest version pinning and evaluation routine that keeps an unattended coding agent workflow both current and safe?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "ainews-trace-act-tracks-open-weights-downloads",
+      "title": "TRACE Act sets different rules for open weight uploaders and downloaders",
+      "lanes": [
+        "Best skills",
+        "Best processes",
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "Latent Space's AINews newsletter published an issue on December 12 headlined \"TRACE Act tracks Open Weights Downloads.\" The summary is dated December 10, 2026, and makes one concrete claim: the TRACE Act has different rules for the person who uploads model weights and the person who downloads them.\n\nThat is close to everything the feed gives us. The item does not explain what TRACE stands for, which legislature is involved, whether it is a bill or an enacted law, what the obligations are on each side, or when anything would take effect. The headline word \"tracks\" suggests some kind of record keeping or reporting tied to downloads of open weights, but the summary does not confirm that, and it would be a guess to describe the mechanism.\n\nThere are also signs to read carefully. The link slug looks like a template address rather than a descriptive one, which may simply be a publishing quirk but means you should check that the page carries the full issue. This is a single secondary source, a newsletter digest rather than the text of the legislation or a statement from lawmakers, so it should be treated as a pointer, not as a settled account.\n\nWhat is fair to say is that a widely read AI newsletter considered this the day's lead story, and that the central idea is a split in responsibility. Publishers of open weights and the people who obtain and use them would face different duties. The details that would matter to builders are not in the item.",
+      "why_it_matters": "Many builders depend on open weights: for local inference, for fine tuning, for agents that need to run without sending data to an outside API. Any rule that treats downloading differently from uploading could reach directly into that work, including your CI pipelines, model caches and internal mirrors.\n\nStart with a process step that is useful regardless of how this bill turns out: keep an inventory of which open weight models you use, where you got them, which version or hash, under what license, and where they run. Many teams cannot answer those questions today. If tracking or reporting requirements arrive, an inventory makes compliance a lookup instead of an audit. It also helps with security and reproducibility.\n\nSecond, watch whether obligations fall on individuals, on companies, or on hosting platforms. That decides whether pulling a model in an automated agent loop or a container build would count as a download that needs handling.\n\nFinally, read the primary text before changing anything. Policy coverage in digests is often compressed, and decisions about your model supply chain should rest on the bill itself and on legal advice, not a one line summary.",
+      "read_first": [
+        {
+          "title": "[AINews] TRACE Act tracks Open Weights Downloads",
+          "url": "https://latent.space/p/ainews-template-substack-style-02ee96225573512b/",
+          "source": "Latent Space",
+          "why": "It is the only source here, so read it for what the act actually requires of uploaders and downloaders and for a link to the primary text."
+        }
+      ],
+      "open_question": "If downloaders of open weights take on their own obligations, would automated pulls by CI systems and agents count, and who in an organization would be responsible for them?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 2.2
+      }
+    },
+    {
+      "id": "community-wisdom-feeling-underwater-after-a-promotion-to",
+      "title": "Lenny's community on new directors, research recruiting and layoff posts",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "Lenny's Newsletter published Community Wisdom issue 309 on December 12. The series collects threads from the newsletter's member community, mostly product managers, designers and growth people at technology companies, and summarizes the advice that came up.\n\nThe headline lists the main threads in this issue. One is about feeling underwater after a promotion to director, the shift from doing the work to running a group that does it. Another is about recruiting B2B research participants, which is a known hard problem because business users are busy, few in number and often protected by their companies. A third is about posting about a layoff on LinkedIn, meaning how to announce that you were let go and look for the next role. The title ends with \"and more,\" so there are other threads not named in the feed.\n\nThe feed summary itself says only \"Community Wisdom 309,\" so we do not have the actual advice, names or examples. Anything about what people recommended would be a guess. This is a single secondary source, a curated digest of community discussion, not research or data.\n\nThis topic is off lane for this briefing. It contains no item about AI models, agents or tools, as far as the headline shows. It is included to widen the view toward how people and teams cope with change at work, which is the setting where AI adoption actually happens.",
+      "why_it_matters": "Each of these threads connects to building with AI, even if none mentions it.\n\nThe new director problem is close to what happens when you start managing agents. Your output stops being your own work and becomes the work of others, and the skills shift to delegation, setting clear specs, reviewing and deciding what not to do. People who feel underwater after delegating to coding agents often face the same thing a new director does: too many parallel threads and too little structure for checking them. Advice for human managers on weekly priorities and review rhythms transfers surprisingly well.\n\nRecruiting B2B research participants matters if you build AI products for businesses. It is tempting to replace real interviews with synthetic users generated by a model. The community's tactics for reaching real buyers are a reminder that evals for business products need grounding in what real customers do, not only what a model imagines.\n\nThe layoff thread is a reminder that AI driven restructuring is real for many readers and colleagues. Thinking about how you communicate changes in roles, and how you talk about your own skills publicly, is part of working in this field now.",
+      "read_first": [
+        {
+          "title": "🧠 Community Wisdom: Feeling underwater after a promotion to director, recruiting B2B research participants, posting about a layoff on LinkedIn, and more",
+          "url": "https://www.lennysnewsletter.com/p/community-wisdom-feeling-underwater",
+          "source": "Lenny’s Newsletter (Substack)",
+          "why": "It is the only item, and the director thread in particular is worth reading as a guide to managing a team of agents as well as people."
+        }
+      ],
+      "open_question": "Which management habits that help a new director stop feeling underwater, such as clear specs and regular reviews, also make teams more effective when much of the work is done by AI agents?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}

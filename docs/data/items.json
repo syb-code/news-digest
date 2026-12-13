@@ -1,6 +1,54 @@
 {
-  "generated_at": "2026-12-12T20:00:17+00:00",
+  "generated_at": "2026-12-13T13:46:12+00:00",
   "items": [
+    {
+      "id": "c9bf666b5b4e7d56db937cc12faa5736",
+      "title": "A grounding conversation on what AI is not changing | Jeff Patton",
+      "url": "https://www.lennysnewsletter.com/p/a-grounding-conversation-on-what",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-13T13:31:59+00:00",
+      "first_seen": "2026-12-13T13:46:12+00:00",
+      "summary": "Listen now (77 mins) | Jeff Patton on ditching the user story template, “dancing bearware,” and the two things every great product team does",
+      "read_minutes": 4,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "highlight"
+    },
+    {
+      "id": "f19cf50e59d45d7b10579300cd5f93f1",
+      "title": "Credit Omen Flashes a Warning | George Robertson on AI Bankruptcy and Depression Risk",
+      "url": "https://www.youtube.com/watch?v=2p_f5eo8uv4",
+      "source": "@Monetary-Matters",
+      "source_type": "youtube",
+      "published": "2026-12-13T00:14:02+00:00",
+      "first_seen": "2026-12-13T13:46:12+00:00",
+      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ George Robertson was one of the most bullish voices of 2023, and he returns to Monetary Matters to...",
+      "read_minutes": 4,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
+    {
+      "id": "582b73270002a7def4f6c45915f3f3a5",
+      "title": "What I Got Right and Wrong About AI This Year",
+      "url": "https://www.youtube.com/watch?v=aFtdz7ZrzCI",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-12T20:32:09+00:00",
+      "first_seen": "2026-12-13T13:46:12+00:00",
+      "summary": "A year of AI predictions meets the scoreboard, with coding dominance, agent harnesses, and the Anthropic IPO reshaping what looked likely in December 2025. NLW breaks down his 47 predictions from last December, graded by three AI judges, across models, vibe coding...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "5e6ad992e166866996aa818f5a20edf0",
       "title": "🧠 Community Wisdom: Feeling underwater after a promotion to director, recruiting B2B research participants, posting about a layoff on LinkedIn, and more",
@@ -573,22 +621,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "ddc9eba956b0da78a63d88755fe472f5",
-      "title": "Jensen is Back as CEO After White House Advocacy",
-      "url": "https://www.youtube.com/watch?v=3m3nnfJfAxA",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-24T00:01:02+00:00",
-      "first_seen": "2026-11-24T13:46:05+00:00",
-      "summary": "Jensen Huang is back as Nvidia CEO, and the White House played a major role in the reversal. NLW traces the path from the scandal and resignation to the reinstatement, the market surge, and the questions about state power, private power, and a new kind of too big to fail. The...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "9f3581da8606ef2b87034591ab28d294",
       "title": "Gavin Baker: The Market's AI ROI Math Is Missing Something BIG (Here’s Why)",
       "url": "https://www.youtube.com/watch?v=2XhpxKX3d0M",
@@ -756,22 +788,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "6a3272d428ebdac4822e8a071cc94208",
-      "title": "🎙️ How I AI: Fable 5.2 Review + How I fight token fraud as a solo founder + Building a Claude Code family OS",
-      "url": "https://www.lennysnewsletter.com/p/how-i-ai-fable-52-review-how-i-fight",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-16T16:02:55+00:00",
-      "first_seen": "2026-11-16T20:00:19+00:00",
-      "summary": "Your weekly listens from How I AI, part of the Lenny's Podcast Network",
-      "read_minutes": 10,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "91f70b7d93b6562e47acaccdff7e1cec",
       "title": "The Bond Squeeze’s Consequences for Stocks, Gold, and AI | Jan van Eck",
       "url": "https://www.youtube.com/watch?v=X7Bw1_nzatI",
@@ -889,20 +905,6 @@
       "themes": [
         "AI/ML"
       ],
-      "bucket": "deeper"
-    },
-    {
-      "id": "8d9f893dabcc2c371495deda92f71d9c",
-      "title": "The End of Cheap Capital & What it Means for Markets | Russell Clark",
-      "url": "https://www.youtube.com/watch?v=eGK-0hidn8A",
-      "source": "@Monetary-Matters",
-      "source_type": "youtube",
-      "published": "2026-11-05T16:10:39+00:00",
-      "first_seen": "2026-11-05T16:10:39+00:00",
-      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Russell Clark, founder of Brumby, joins Other People’s Money to unpack the market fallout from the...",
-      "read_minutes": 3,
-      "duration_sec": null,
-      "themes": [],
       "bucket": "deeper"
     },
     {

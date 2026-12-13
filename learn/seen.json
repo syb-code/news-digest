@@ -4259,6 +4259,117 @@
         "Ollama releases"
       ],
       "primary": true
+    },
+    {
+      "id": "ainews-trace-act-tracks-open-weights-downloads",
+      "title": "TRACE Act sets different rules for open weight uploaders and downloaders",
+      "date": "2026-12-13",
+      "logged_at": "2026-12-13T13:47:50+00:00",
+      "terms": [
+        "act",
+        "downloads",
+        "trace",
+        "tracks",
+        "weights",
+        "ainews",
+        "open",
+        "december10",
+        "person",
+        "rules",
+        "uploads",
+        "december"
+      ],
+      "urls": [
+        "https://latent.space/p/ainews-template-substack-style-02ee96225573512b/"
+      ],
+      "sources": [
+        "Latent Space"
+      ],
+      "primary": false
+    },
+    {
+      "id": "community-wisdom-feeling-underwater-after-a-promotion-to",
+      "title": "Lenny's community on new directors, research recruiting and layoff posts",
+      "date": "2026-12-13",
+      "logged_at": "2026-12-13T13:47:50+00:00",
+      "terms": [
+        "b2b",
+        "feeling",
+        "layoff",
+        "participants",
+        "posting",
+        "promotion",
+        "recruiting",
+        "underwater",
+        "director",
+        "linkedin",
+        "community",
+        "wisdom"
+      ],
+      "urls": [
+        "https://www.lennysnewsletter.com/p/community-wisdom-feeling-underwater"
+      ],
+      "sources": [
+        "Lenny’s Newsletter (Substack)"
+      ],
+      "primary": false
+    },
+    {
+      "id": "llama-cpp-releases-b13209",
+      "title": "llama.cpp tightens its mobile GPU and NPU backends",
+      "date": "2026-12-13",
+      "logged_at": "2026-12-13T13:47:50+00:00",
+      "terms": [
+        "llama.cpp",
+        "releases",
+        "b13209",
+        "b13235",
+        "850",
+        "adreno",
+        "compiler",
+        "cvt.cl",
+        "drop",
+        "ggml",
+        "hexagon",
+        "host"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13209",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13235"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "openai-codex-releases-0-178-0-alpha-4",
+      "title": "OpenAI Codex ships three releases in one day with thin notes",
+      "date": "2026-12-13",
+      "logged_at": "2026-12-13T13:47:50+00:00",
+      "terms": [
+        "codex",
+        "releases",
+        "0.178.0",
+        "releases0.178.0",
+        "0.177.4",
+        "alpha.4",
+        "alpha.5",
+        "releases0.177.4",
+        "changelog",
+        "rust",
+        "v0.177.3",
+        "v0.177.4"
+      ],
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+        "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.4",
+        "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.5"
+      ],
+      "sources": [
+        "OpenAI Codex releases"
+      ],
+      "primary": true
     }
   ]
 }

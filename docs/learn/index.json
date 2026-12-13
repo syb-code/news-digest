@@ -1,6 +1,15 @@
 {
-  "latest": "2026-12-12",
+  "latest": "2026-12-13",
   "days": [
+    {
+      "date": "2026-12-13",
+      "topics": [
+        "llama.cpp tightens its mobile GPU and NPU backends",
+        "OpenAI Codex ships three releases in one day with thin notes",
+        "TRACE Act sets different rules for open weight uploaders and downloaders",
+        "Lenny's community on new directors, research recruiting and layoff posts"
+      ]
+    },
     {
       "date": "2026-12-12",
       "topics": [
