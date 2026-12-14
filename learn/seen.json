@@ -4370,6 +4370,121 @@
         "OpenAI Codex releases"
       ],
       "primary": true
+    },
+    {
+      "id": "b13256-opencl-reuse-the-xmem-gemm-scratch-across-calls-34509",
+      "title": "OpenCL fix shows host allocation costing more than GPU math",
+      "date": "2026-12-14",
+      "logged_at": "2026-12-14T13:47:47+00:00",
+      "terms": [
+        "34509",
+        "b13256",
+        "reuse",
+        "xmem",
+        "calls",
+        "gemm",
+        "scratch",
+        "opencl",
+        "across",
+        "allocating",
+        "e4b",
+        "gemma"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13256"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "b13267-cuda-use-q4-0-and-q8-0-k-v-in-the-tile-kernel-31234",
+      "title": "Quantized KV cache comes to the tile attention kernel on RDNA",
+      "date": "2026-12-14",
+      "logged_at": "2026-12-14T13:47:47+00:00",
+      "terms": [
+        "31234",
+        "b13267",
+        "q40",
+        "tile",
+        "cuda",
+        "kernel",
+        "q80",
+        "q4",
+        "q8",
+        "128",
+        "add7",
+        "attn"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13267"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "credit-omen-flashes-a-warning-george-robertson-on-ai",
+      "title": "A markets podcast warns of credit stress tied to AI",
+      "date": "2026-12-14",
+      "logged_at": "2026-12-14T13:47:47+00:00",
+      "terms": [
+        "bankruptcy",
+        "depression",
+        "flashes",
+        "george",
+        "omen",
+        "risk",
+        "robertson",
+        "warning",
+        "credit",
+        "bullish",
+        "returns",
+        "voices"
+      ],
+      "urls": [
+        "https://www.youtube.com/watch?v=2p_f5eo8uv4"
+      ],
+      "sources": [
+        "@Monetary-Matters"
+      ],
+      "primary": false
+    },
+    {
+      "id": "llama-cpp-releases-b13254",
+      "title": "llama.cpp ships a weekend of backend fixes across many GPUs",
+      "date": "2026-12-14",
+      "logged_at": "2026-12-14T13:47:47+00:00",
+      "terms": [
+        "llama.cpp",
+        "assisted",
+        "q8",
+        "b13254",
+        "b13255",
+        "b13257",
+        "b13258",
+        "b13259",
+        "b13263",
+        "b13264",
+        "b13265",
+        "adreno"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13254",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13255",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13257",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13258",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13259",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13263",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13264",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13265"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
     }
   ]
 }

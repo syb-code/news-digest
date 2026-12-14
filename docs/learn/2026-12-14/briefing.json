@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T13:46:28+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 4819,
+    "output_tokens": 6040,
+    "cost_usd": 0.140076
+  },
+  "email_summary": "Today: a busy weekend of llama.cpp releases touching OpenCL, Vulkan, SYCL, CUDA and Hexagon backends, an OpenCL fix where host allocation cost more than the GPU work, and quantized K/V cache support in the CUDA tile attention kernel for AMD RDNA cards. Off lane: a markets podcast warning about credit stress and AI.",
+  "topics": [
+    {
+      "id": "llama-cpp-releases-b13254",
+      "title": "llama.cpp ships a weekend of backend fixes across many GPUs",
+      "lanes": [
+        "Frontier models",
+        "Agents and loops",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "Between December 13 and 14, the llama.cpp project published a run of tagged builds, b13254 through b13265. Each is a small, focused change, and together they touch almost every hardware backend the project supports. The feed summaries are short and some are cut off, so the detail below is limited to what they show.\n\nOn OpenCL, b13254 restricts the fused q4_K gate and up GLU path to only the GLU operations the kernel actually implements, and b13255 drops unused Adreno weight-transpose buffers. On SYCL, used for Intel GPUs, b13257 builds the ESIMD grouped GEMM per dpas width, and b13258 fixes GROUP_NORM for batched inputs. On CUDA, b13259 writes the q8_1 rows of RMS_NORM times weight for the matmuls that read it, which reads like a fusion to avoid a separate quantization pass, though the summary is truncated.\n\nThe two most detailed notes are on Vulkan and Hexagon. b13263 disables the integer dot product on the Turnip driver for Adreno 6xx, because mixed-signedness integer dot gives wrong results there and breaks every q8_1 matmul path. It links a Mesa issue and reports the feature as off in GPU info. b13265 changes Vulkan to compile shaders on demand with Shaderc: GLSL sources are embedded, each variant is compiled on first use, and SPIR-V is cached across pipelines and devices, with a pinned Shaderc built from source. b13264 adds HVX optimizations for flash attention and matmul on Qualcomm Hexagon, including native INT8 vrmpy for Q8_0 K and grouped query attention handling.\n\nSeveral commits carry Assisted-by trailers naming Claude Code, Codex, Claude Opus 5.5 and Gemini.",
+      "why_it_matters": "If you run models locally on anything other than a recent NVIDIA card, this batch is a reminder that backend quality varies by driver and chip, and that it changes weekly. The Turnip fix is the sharpest example: a driver bug silently produced wrong matmul results on Adreno 6xx. That is not a crash, it is bad output. If you ship llama.cpp on Android or Linux phones with open Mesa drivers, pin a build at or after b13263 and add a small correctness check, such as comparing logits or a short perplexity run against a CPU reference, to your release process.\n\nThe Vulkan shader change matters for packaging. Compiling on first use should shrink binaries and startup work, but it can shift latency to the first request that hits a new shader variant. If you measure cold-start time, measure it again after updating, and consider a warm-up request.\n\nFor the agents lane, the Assisted-by trailers are worth noticing as a process pattern. A mature, performance-critical C++ project is accepting low-level kernel and driver workaround code written with coding agents, and labeling it openly in commit history. That is a concrete governance practice you could copy: record which tool helped, keep changes small and single-purpose, and require tests and linked issues, as these commits do.",
+      "read_first": [
+        {
+          "title": "llama.cpp releases: b13263",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13263",
+          "source": "llama.cpp releases",
+          "why": "It documents a silent correctness bug on Adreno 6xx and shows how the project scoped the workaround."
+        },
+        {
+          "title": "llama.cpp releases: b13265",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13265",
+          "source": "llama.cpp releases",
+          "why": "The on-demand Shaderc compilation changes how Vulkan builds are packaged and how cold starts behave."
+        },
+        {
+          "title": "llama.cpp releases: b13264",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13264",
+          "source": "llama.cpp releases",
+          "why": "It shows the depth of work going into running attention efficiently on Qualcomm NPUs."
+        }
+      ],
+      "open_question": "As agent-assisted commits become routine in projects like llama.cpp, what review and testing practices keep silent numerical bugs, like the Turnip one, from slipping through on hardware few maintainers own?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 9,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "b13256-opencl-reuse-the-xmem-gemm-scratch-across-calls-34509",
+      "title": "OpenCL fix shows host allocation costing more than GPU math",
+      "lanes": [
+        "Frontier models",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 13, llama.cpp tagged build b13256, from pull request 34509, titled \"opencl: reuse the xmem GEMM scratch across calls.\" The release note is one sentence long, so this is a thin item and most of what follows is reading that sentence carefully rather than adding to it.\n\nThe note says that the OpenCL backend was allocating a packed weight and two images on every call to a particular GEMM path, the one the title calls xmem. Doing that allocation each time cost more host time than the GEMM itself took to run on the GPU. The measurement cited is prefill for gemma-4-E4B on a device named X2-90. The note does not spell out what the X2-90 is, give timing numbers, or say how much faster prefill became after the change.\n\nThe fix, as the title states, is to keep that scratch memory around and reuse it across calls instead of creating it fresh each time. This sits alongside other OpenCL changes in the same weekend, including b13255, which dropped unused Adreno weight-transpose buffers, and b13254, which narrowed when a fused q4_K GLU path is used. Taken together, the OpenCL backend is getting attention focused on memory handling and correctness rather than new features.\n\nWhat is missing from the item: benchmark numbers, the size of the scratch buffers, whether memory use rises because the buffers now persist, and whether decode speed, not only prefill, is affected. Anyone wanting those details would need to open the linked pull request from the release page.",
+      "why_it_matters": "This is a small change with a lesson that applies far beyond OpenCL. When people speed up inference, they usually look at kernels: better matmuls, better attention, better quantization. This note says the GPU work was already fast enough that the bottleneck had moved to the host, specifically to allocating memory on every call. That pattern shows up everywhere in AI systems, from per-request tokenizer setup to creating HTTP clients or loading prompts from disk inside a hot loop.\n\nFor local inference on laptops and mobile chips running smaller models like gemma-4-E4B, overhead matters more, not less. Small models do little GPU work per call, so fixed host costs take a larger share of total time. Prefill on long prompts makes many such calls, which is why it showed up there.\n\nConcrete things to try: if you use the OpenCL backend, update past b13256 and rerun llama-bench for prompt processing on your device. In your own stacks, profile wall time on the host side, not only GPU kernel time, and look for allocations or setup that happen per request and could be cached. Watch memory too, since reusing scratch trades steady memory for speed, which matters on devices with shared RAM.",
+      "read_first": [
+        {
+          "title": "b13256: opencl: reuse the xmem GEMM scratch across calls (#34509)",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13256",
+          "source": "llama.cpp releases",
+          "why": "It is the only source here, and the release page links to the pull request with any benchmark detail behind the one-line note."
+        }
+      ],
+      "open_question": "How much of the remaining gap between small models on mobile GPUs and their theoretical speed is host overhead like this, rather than kernel quality, and how would you measure it on your own device?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 2,
+        "score": 3.3
+      }
+    },
+    {
+      "id": "b13267-cuda-use-q4-0-and-q8-0-k-v-in-the-tile-kernel-31234",
+      "title": "Quantized KV cache comes to the tile attention kernel on RDNA",
+      "lanes": [
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 14, llama.cpp tagged build b13267, from pull request 31234, titled \"CUDA: use q4_0 and q8_0 K/V in the tile kernel.\" The release note is fairly specific, though it is cut off near the end.\n\nThe change generates tile kernel instances for combinations of q4_0 and q8_0 keys and values, meaning a KV cache stored in those quantized formats. The approach is simple by design: each K and V block is dequantized inside flash_attn_load_tile_dequant into shared memory, and the tile math itself is left unchanged. So the kernel reads compact quantized data, expands it on chip, then computes attention as before.\n\nThe tile kernel is selected on AMD RDNA4 and RDNA3 GPUs, for tuned grouped query attention shapes with head sizes 64, 128 and 256, and only when the model has no logit softcap. Although the title says CUDA, the selection targets AMD cards, which llama.cpp's CUDA code also serves through its HIP build. Above 64 Q columns per KV head, which in practice means larger batches or prefill, K and V are converted to FP16 on the host instead.\n\nThe pull request also extends tests. It adds seven quantized KV cases to the FLASH_ATTN_EXT tests that were not already covered. The note is truncated after that, so the exact cases are not listed in the item.\n\nThe note does not give speed or memory numbers, and it does not say which specific RDNA cards were tested, so any performance claim would need a check against the pull request itself.",
+      "why_it_matters": "KV cache memory is often what limits context length on a single consumer GPU. Storing keys and values as q8_0 roughly halves cache memory compared with FP16, and q4_0 cuts it further, which can mean longer contexts or a bigger model on the same card. In llama.cpp this is controlled with the cache type options for K and V, and quantized V cache generally needs flash attention enabled. Until now, how well that path ran depended heavily on which attention kernel your GPU used.\n\nIf you run on an AMD RDNA3 or RDNA4 card, this is worth a direct test. Update to b13267 or later, then compare llama-bench results with FP16, q8_0 and q4_0 cache types at the context lengths you actually use. Check both prompt processing and generation, since the host FP16 conversion above 64 Q columns per KV head means prefill and decode may behave differently.\n\nDo not skip quality. q8_0 cache is usually close to lossless, but q4_0 can hurt, especially on long-context retrieval. Run a short perplexity comparison or your own eval set before switching defaults. Also note the exclusions: models with logit softcap or untuned head sizes will not take this path, so check which kernel is selected for your model.",
+      "read_first": [
+        {
+          "title": "b13267: CUDA: use q4_0 and q8_0 K/V in the tile kernel (#31234)",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13267",
+          "source": "llama.cpp releases",
+          "why": "It lists exactly which GPUs, head sizes and batch shapes use the new path, which tells you whether your setup benefits."
+        }
+      ],
+      "open_question": "With the tile math left unchanged and dequantization done in shared memory, how close does q4_0 KV get to FP16 speed on RDNA cards, and is the quality cost worth the extra context?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 2,
+        "score": 3.3
+      }
+    },
+    {
+      "id": "credit-omen-flashes-a-warning-george-robertson-on-ai",
+      "title": "A markets podcast warns of credit stress tied to AI",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "On December 13, the Monetary Matters YouTube channel published an episode titled \"Credit Omen Flashes a Warning | George Robertson on AI Bankruptcy and Depression Risk.\" This is a single, secondary source, and the feed summary is very thin, so it is important to be clear about what is and is not known from it.\n\nThe summary opens with a sponsor message for Sarmaya Partners and its LENS ETF. It then says George Robertson was one of the most bullish voices of 2023 and that he returns to the show. The summary is cut off at that point. It does not say what the credit signal is, which companies or markets he is discussing, what he means by AI bankruptcy, or what probability he puts on a depression.\n\nSo from the item alone, what can be said is this. A guest described as having been very bullish in 2023 is now, judging by the title, discussing warning signs in credit markets and linking them in some way to AI, with risks that the title frames as bankruptcy and depression. The episode is sponsored, and the source is a finance interview show, not a research report or primary data.\n\nNothing in the item supports specific claims about AI companies' finances, debt levels or failure rates. Anyone who wants the argument itself needs to watch the episode, and should weigh it as one investor's view. It is included here as an off-lane topic to widen the view beyond model and tooling news.",
+      "why_it_matters": "Builders rarely think about credit markets, but the AI tools they depend on are financed by them. Data center buildouts, GPU purchases and many model providers rely on large amounts of capital. If lenders and investors become more cautious, the effects reach builders indirectly: API prices can rise, free tiers and generous rate limits can shrink, smaller providers can be acquired or shut down, and roadmaps can slow.\n\nYou do not need to agree with any forecast in this episode to act on that risk sensibly. A few practical steps fit the processes and efficiencies lanes. Keep your application portable across at least two model providers, with an abstraction layer and evals you can rerun when you switch. Track your cost per task, so you know what a price increase would actually do to you. Keep a local fallback in mind, since the llama.cpp improvements in today's other topics show how much capability now runs on a single GPU or laptop. And for vendors that hold your data or workflows, check export options and contract terms.\n\nTreat this as a prompt to review dependency risk, not as a prediction. Thin, sponsored commentary is a weak basis for decisions, but a good reason to ask where your stack would break.",
+      "read_first": [
+        {
+          "title": "Credit Omen Flashes a Warning | George Robertson on AI Bankruptcy and Depression Risk",
+          "url": "https://www.youtube.com/watch?v=2p_f5eo8uv4",
+          "source": "@Monetary-Matters",
+          "why": "It is the only source, and the full argument behind the title is not in the feed summary."
+        }
+      ],
+      "open_question": "If financing for AI infrastructure tightened sharply, which parts of your current stack would become more expensive or disappear first, and do you have a tested alternative for each?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}

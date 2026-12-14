@@ -1,6 +1,15 @@
 {
-  "latest": "2026-12-13",
+  "latest": "2026-12-14",
   "days": [
+    {
+      "date": "2026-12-14",
+      "topics": [
+        "llama.cpp ships a weekend of backend fixes across many GPUs",
+        "OpenCL fix shows host allocation costing more than GPU math",
+        "Quantized KV cache comes to the tile attention kernel on RDNA",
+        "A markets podcast warns of credit stress tied to AI"
+      ]
+    },
     {
       "date": "2026-12-13",
       "topics": [
