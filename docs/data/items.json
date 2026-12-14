@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-13T13:46:12+00:00",
+  "generated_at": "2026-12-14T20:00:19+00:00",
   "items": [
+    {
+      "id": "51a819c4ee1398a640fd82511e8e564b",
+      "title": "🎙️ How I AI: GPT-6.3 Astra review + How Metaview hit 90% AI adoption company-wide",
+      "url": "https://www.lennysnewsletter.com/p/how-i-ai-gpt-63-astra-review-how",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-14T16:01:57+00:00",
+      "first_seen": "2026-12-14T20:00:19+00:00",
+      "summary": "Your weekly listens from How I AI, part of the Lenny’s Podcast Network",
+      "read_minutes": 6,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "c9bf666b5b4e7d56db937cc12faa5736",
       "title": "A grounding conversation on what AI is not changing | Jeff Patton",
@@ -19,7 +35,7 @@
     },
     {
       "id": "f19cf50e59d45d7b10579300cd5f93f1",
-      "title": "Credit Omen Flashes a Warning | George Robertson on AI Bankruptcy and Depression Risk",
+      "title": "Frontier AI Labs Will Go Bankrupt (And Depression Could Follow), Argues George Robertson",
       "url": "https://www.youtube.com/watch?v=2p_f5eo8uv4",
       "source": "@Monetary-Matters",
       "source_type": "youtube",
@@ -62,6 +78,22 @@
       "duration_sec": null,
       "themes": [],
       "bucket": "highlight"
+    },
+    {
+      "id": "f805dea56c5f41d38e0caf43363714fe",
+      "title": "An AI Pause is Getting More Likely",
+      "url": "https://www.youtube.com/watch?v=5VgrjHYNEqA",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-11T20:01:38+00:00",
+      "first_seen": "2026-12-14T20:00:19+00:00",
+      "summary": "Talk of pausing AI is moving from the margins to the center, with lab leaders now floating specific limits on the pace of the frontier. NLW breaks down Dario Amodei's pacing proposals, OpenAI's call for a stopping point based on perplexity, Microsoft's push for public sector...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
     },
     {
       "id": "40d996df4f627ed8d63703bae32922f7",
@@ -605,22 +637,6 @@
       "bucket": "highlight"
     },
     {
-      "id": "56f2f357977a5beb9e76423b1dda047b",
-      "title": "What Happens to AI Now",
-      "url": "https://www.youtube.com/watch?v=-olL-f4RGrw",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-24T23:36:35+00:00",
-      "first_seen": "2026-11-25T13:46:05+00:00",
-      "summary": "Jensen Huang's return to Nvidia and a reported AI proof of the Riemann hypothesis signal a new phase for AI. NLW breaks down the president's role in the reinstatement, the political fallout ahead, and the many lenses through which people read the story. In the headlines: the...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "9f3581da8606ef2b87034591ab28d294",
       "title": "Gavin Baker: The Market's AI ROI Math Is Missing Something BIG (Here’s Why)",
       "url": "https://www.youtube.com/watch?v=2XhpxKX3d0M",
@@ -755,20 +771,6 @@
       "first_seen": "2026-11-19T20:00:30+00:00",
       "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Jack Farley is joined by legendary resource investor Rick Rule to break down the impending $250 billion...",
       "read_minutes": 3,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "3b0ed9ae2a25d56b3b3d05ff82371050",
-      "title": "35 premium tools free for a year—now with OpenRouter, LangChain, Sentry, TextExpander, and Ploy 💥",
-      "url": "https://www.lennysnewsletter.com/p/35-premium-tools-free-for-a-yearnow",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-17T18:02:02+00:00",
-      "first_seen": "2026-11-17T20:00:19+00:00",
-      "summary": "Over $40,000 in value, exclusively for Lenny’s Newsletter subscribers",
-      "read_minutes": 9,
       "duration_sec": null,
       "themes": [],
       "bucket": "deeper"
