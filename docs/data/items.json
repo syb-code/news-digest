@@ -1,6 +1,54 @@
 {
-  "generated_at": "2026-12-15T13:46:05+00:00",
+  "generated_at": "2026-12-15T20:00:18+00:00",
   "items": [
+    {
+      "id": "3b162dc88edfe77d271323b944fd1bf1",
+      "title": "How OpenAI Astra 6.3 Changes AI Building",
+      "url": "https://www.youtube.com/watch?v=6pXrp2Kvqsw",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-15T19:00:09+00:00",
+      "first_seen": "2026-12-15T20:00:18+00:00",
+      "summary": "A cheaper and more capable OpenAI flagship shifts the conversation toward cost per outcome and native video and audio understanding. NLW explores GPT-6.3 Astra's benchmark results, the new persistent mode, and early reviews from Every, Matt Shumer, Theo, and Riley Brown...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
+    {
+      "id": "bc9a10c63728b289a09bb557f6b0fbe2",
+      "title": "Inside the Massive AI Debt Machine: Chipmakers, NeoClouds & Hyperscalers | Andrew West | Oaktree",
+      "url": "https://www.youtube.com/watch?v=rmGHL79-MsI",
+      "source": "@Monetary-Matters",
+      "source_type": "youtube",
+      "published": "2026-12-15T14:00:24+00:00",
+      "first_seen": "2026-12-15T20:00:18+00:00",
+      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Andrew West, Managing Director in Oaktree’s Value Opportunities strategy, breaks down the massive wave...",
+      "read_minutes": 4,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
+    {
+      "id": "f805dea56c5f41d38e0caf43363714fe",
+      "title": "An AI Pause is Getting More Likely",
+      "url": "https://www.youtube.com/watch?v=5VgrjHYNEqA",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-15T14:00:10+00:00",
+      "first_seen": "2026-12-14T20:00:19+00:00",
+      "summary": "Talk of pausing AI is moving from the margins to the center, with lab leaders now floating specific limits on the pace of the frontier. NLW breaks down Dario Amodei's pacing proposals, OpenAI's call for a stopping point based on perplexity, Microsoft's push for public sector...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "1d8a49f0943c1c1438a39ceb638dee7b",
       "title": "Google is cooking: Inside DeepMind’s non-stop push to win the frontier",
@@ -92,22 +140,6 @@
       "duration_sec": null,
       "themes": [],
       "bucket": "highlight"
-    },
-    {
-      "id": "f805dea56c5f41d38e0caf43363714fe",
-      "title": "An AI Pause is Getting More Likely",
-      "url": "https://www.youtube.com/watch?v=5VgrjHYNEqA",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-12-11T20:01:38+00:00",
-      "first_seen": "2026-12-14T20:00:19+00:00",
-      "summary": "Talk of pausing AI is moving from the margins to the center, with lab leaders now floating specific limits on the pace of the frontier. NLW breaks down Dario Amodei's pacing proposals, OpenAI's call for a stopping point based on perplexity, Microsoft's push for public sector...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
     },
     {
       "id": "40d996df4f627ed8d63703bae32922f7",
@@ -603,22 +635,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "1a62d3c01610320085085f7f5fce8e00",
-      "title": "How to Talk About AI at Thanksgiving",
-      "url": "https://www.youtube.com/watch?v=9DrvWVeBZEM",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-25T21:42:35+00:00",
-      "first_seen": "2026-11-26T13:46:10+00:00",
-      "summary": "Fifteen of the most likely AI questions to come up at the Thanksgiving table get a direct answer, from jobs and kids to bubbles and doom. NLW breaks down how to handle each one, with the case for inviting skeptics into the conversation instead of trying to win them over. Also...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "4e75ae978c38d487434378e7c9be0da1",
       "title": "Why Asian Investors Turned Bearish on AI Before Wall Street (And What They See Right Now)",
       "url": "https://www.youtube.com/watch?v=yj88iIHhcAo",
@@ -873,20 +889,6 @@
       "first_seen": "2026-11-09T22:00:34+00:00",
       "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Cem Karsan and Noel Smith, co-CIOs of Kai Asset Management, join OPM with Max Wiethe to dissect the...",
       "read_minutes": 3,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "324c4b3de93cfb7d3c7c27cbecd670d8",
-      "title": "Inside a Short Seller’s Private Credit Investigation | Laks Ganipathi",
-      "url": "https://www.youtube.com/watch?v=euG3B0hYoaM",
-      "source": "@Monetary-Matters",
-      "source_type": "youtube",
-      "published": "2026-11-08T18:22:11+00:00",
-      "first_seen": "2026-11-08T18:22:11+00:00",
-      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Laks Ganapathi, founder of Unicus Research and Minerva Investment Management, where Michael Burry...",
-      "read_minutes": 4,
       "duration_sec": null,
       "themes": [],
       "bucket": "deeper"
