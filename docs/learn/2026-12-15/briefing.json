@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T13:46:33+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 3892,
+    "output_tokens": 5432,
+    "cost_usd": 0.124208
+  },
+  "email_summary": "Today: three new arXiv papers on agents, covering ACTA for tuning controllers from plain-language feedback, AS1Bench for scoring the small fast decisions inside agent loops, and AtomHarness for calling the LLM less often in robot agents. Plus two llama.cpp releases: b13317 fixes an OpenCL exit crash and memory leaks, and b13318 retunes a quantized kernel for AMD RDNA2 cards.",
+  "topics": [
+    {
+      "id": "agentic-controller-design-from-quantitative-and-natural",
+      "title": "A coding agent tunes controllers from plain-language preferences",
+      "lanes": [
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "On 14 December 2026 a paper appeared on arXiv titled Agentic Controller Design from Quantitative and Natural-Language Feedback. It presents ACTA, short for Autonomous Controller Tuning Agent. The starting point is a familiar problem in control engineering. The behaviour people want from a closed-loop system is often easier to say in words than to write down as a single scalar cost function.\n\nThe authors give two examples. A driver may want a vehicle to overtake earlier, but without making the manoeuvre too aggressive. A drone operator may accept longer arrival times in exchange for smoother trajectories and more reliable settling. Both are trade-offs that a person can state in a sentence but that are awkward to turn into weights on a cost function.\n\nIn ACTA, a human expresses these preferences in natural language, and a coding agent works on the controller design. The title says the agent uses both quantitative feedback and natural-language feedback, which suggests it combines measured performance from runs with the human's verbal guidance. The feed summary is cut off right where it starts to describe the coding agent, so the details are missing here: which model it uses, how it changes the controller, what systems it was tested on, and how results were measured.\n\nThis is a single source, the paper itself, with no coverage or replication yet. Treat the claims as the authors' framing until you read the full text.",
+      "why_it_matters": "The pattern here travels well beyond control engineering. Many builders face the same gap: what a stakeholder wants is a sentence like make it smoother but not slower, while the system only optimizes a number. ACTA puts a coding agent in the loop between those two worlds. The agent reads the words, looks at the measured results, edits code, and runs again.\n\nThat is the same loop you can build for prompt tuning, retrieval settings, ranking weights or any parameter you tune by hand today. If you run agents that iterate on code, this paper is a worked example of pairing hard metrics with soft human feedback, rather than relying on either alone.\n\nThings to try: in your own agent loop, give the agent both a metrics report and a short plain-language preference after each run, and log how it trades them off. Watch for the classic failure where the agent satisfies the words while quietly breaking a metric nobody mentioned. In physical systems that matters a lot, since a controller that looks smoother may be less stable. Before adopting anything like this, check how the paper guards against unsafe controller changes and whether there are hard constraints the agent cannot cross. That guardrail design is the part most worth copying.",
+      "read_first": [
+        {
+          "title": "Agentic Controller Design from Quantitative and Natural-Language Feedback",
+          "url": "https://arxiv.org/abs/2612.22550v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the full paper is needed to see how the agent combines metrics with verbal feedback and what safety limits it uses."
+        }
+      ],
+      "open_question": "When a human's verbal preference conflicts with a measured safety or stability metric, who should win in the agent loop, and how should the agent make that conflict visible to the human?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "as1bench-evaluating-system-one-decisions-across-the-agent",
+      "title": "AS1Bench tests the quick small decisions agents make constantly",
+      "lanes": [
+        "Agents and loops",
+        "Best skills",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper posted to arXiv on 14 December 2026 introduces AS1Bench, a benchmark for what the authors call System-One decisions across the agent lifecycle. The term borrows from the fast, intuitive System One versus slow, deliberate System Two idea.\n\nThe authors point out that agentic systems make many local decisions while they run. Their examples are skill selection, memory relevance, rubric grading, response verification and safety checks. These are not the big planning steps. They are the small yes or no and pick one calls that happen many times per task.\n\nThe paper argues that System-One decision models, meaning models built to make such calls quickly, open opportunities for agents in both efficiency and effectiveness. But it says no agent-native benchmark covers the whole lifecycle of these decisions. AS1Bench is meant to fill that gap. It is organized around the agent lifecycle and uses a common interface across tasks. It contains 15,696 text items.\n\nThe feed summary stops there, so key details are missing: which models were tested, how the items are split across lifecycle stages, how fast decision models compare to large general models, and whether the dataset and code are released. This is a single primary source with no outside coverage yet.",
+      "why_it_matters": "If you build agents, much of your cost and many of your failures sit in these small decisions. Picking the wrong skill, pulling an irrelevant memory or passing a bad answer through a verification step can derail a run as surely as a bad plan. Yet most teams evaluate end-to-end task success and never measure these steps one at a time.\n\nAS1Bench offers a vocabulary and possibly a dataset for doing that. It also connects to efficiency. If a small fast model can handle skill routing or safety checks as well as your frontier model, you can cut latency and cost on every step of the loop.\n\nConcrete steps: list the local decisions your agent makes, such as tool choice, memory retrieval, grading and guardrail checks. For each one, log inputs and outcomes so you can build a small eval set. Then try a smaller model on just that decision and compare. The benchmark's lifecycle categories are a useful checklist even if you never run it. When the full paper is available, look at which decision types small models handle well and which still need a big model. That split tells you where to route.",
+      "read_first": [
+        {
+          "title": "AS1Bench: Evaluating System-One Decisions Across the Agent Lifecycle",
+          "url": "https://arxiv.org/abs/2612.22634v1",
+          "source": "arXiv agents",
+          "why": "It defines the decision categories and dataset, and the full text should show whether the data is released and how small models compare."
+        }
+      ],
+      "open_question": "Do strong scores on isolated decisions like skill selection or verification actually predict better end-to-end agent results, or do errors compound in ways a per-decision benchmark cannot see?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 5,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "atomharness-atomic-level-harnessing-for-efficient-agentic",
+      "title": "AtomHarness asks whether robot agents need the LLM every step",
+      "lanes": [
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "On 14 December 2026 an arXiv paper titled AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots was posted. It looks at a style of robot system the authors say has gained traction in manipulation.\n\nIn these agentic robots, an LLM agent perceives the scene through tools and controls the arm with analytic primitives. Often a frozen vision-language-action model, or VLA, is used as one more primitive. The authors say such systems are robust in situations where end-to-end policies are not.\n\nThe catch, according to the paper, is that this robustness comes from calling the LLM at every step. That makes the systems expensive and slow. The authors ask a direct question: is the LLM actually needed at every step?\n\nTo answer it, they split a task into smaller units. The title suggests these are atomic-level pieces, and the harness decides how each piece is handled. The feed summary ends at that point, so the method details, the tasks used, and any measured savings in cost, latency or success rate are not in the source text available here.\n\nAs with the other papers today, this is one primary source with no independent coverage, and the key results are cut off in the summary.",
+      "why_it_matters": "The question at the center of this paper applies to almost every agent loop, not just robots. Many agents call a large model at every turn because it is the simplest way to build them, not because every turn needs that much reasoning. If a task breaks into atomic steps, some of those steps may be routine enough to run as fixed code or a cheap primitive, with the LLM only stepping in at decision points or when something goes wrong.\n\nFor builders this is a practical efficiency lever. Look at traces from your own agents. Find steps where the model makes the same call nearly every time, such as a standard tool sequence after a known trigger. Those are candidates to replace with deterministic code or a cached plan, with a fallback to the model when the situation looks unusual.\n\nWatch the trade-off the authors flag: robustness came from the LLM watching every step. Removing it saves money but can lose the ability to notice and recover from surprises. The useful thing to learn from the full paper is how AtomHarness decides when to hand control back to the LLM. That handoff rule is the design you would reuse in a coding or browsing agent.",
+      "read_first": [
+        {
+          "title": "AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots",
+          "url": "https://arxiv.org/abs/2612.22959v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the full paper holds the task split method and the cost and success numbers the summary leaves out."
+        }
+      ],
+      "open_question": "What is a reliable signal for an agent to know a routine step has gone off script and the expensive model needs to take back control?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "b13317-opencl-fix-static-buf-crash-and-memory-leak-34628",
+      "title": "llama.cpp b13317 fixes OpenCL exit crash and Adreno memory leaks",
+      "lanes": [
+        "Frontier models",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "llama.cpp published release b13317 on 14 December 2026. It merges pull request 34628, which fixes two problems in the OpenCL backend.\n\nThe first is a crash at exit. The backend used a function-local static ggml_cl_buffer. In dynamic builds, the destructor for that static object runs when the process detaches, and it calls clReleaseMemObject after the OpenCL driver has already been unloaded. That causes crashes when the program exits. The fix uses local variables for the readback buffers instead. The cumsum and transpose scratch buffers are moved into the backend context, so the code does not allocate and free memory on every call.\n\nThe second problem is memory leaks in get_tensor. The release notes say the Adreno paths for iq4_nl, q4_K and q5_K mixture-of-experts weights create a temporary download buffer. The summary is cut off at that point, but the title and heading make clear the fix addresses temp buffer leaks there. Adreno is the GPU line in Qualcomm Snapdragon chips, so this mainly affects phones and Arm laptops running quantized MoE models.\n\nThe notes include the line Assisted-by: Claude Opus 5.5, meaning the contributor disclosed that the AI model helped with the change. The release text does not give numbers on how much memory was leaking or how often the crash occurred.",
+      "why_it_matters": "If you run llama.cpp through OpenCL, especially on Snapdragon devices, this release is worth updating to. A crash at exit may look harmless, but in an app that loads llama.cpp as a dynamic library it can show up as crash reports, corrupted state or failed shutdown. The leak in get_tensor matters more for long sessions or apps that read tensors back often, since memory on phones is tight.\n\nThe specific quant types named, iq4_nl, q4_K and q5_K, are popular choices for running MoE models small enough to fit on device. If you ship or test local MoE models on Arm hardware, rerun your memory profile after updating and see if usage now stays flat over time.\n\nThe Assisted-by line is also worth noticing for anyone thinking about AI in engineering processes. A widely used open source project is accepting AI-assisted fixes to low-level GPU driver interactions and labeling them openly. That is a simple governance practice you can copy: a commit trailer that records AI help, so reviewers know where to look harder. Bugs like a destructor running after driver unload are exactly the subtle lifecycle issues where careful human review still matters.",
+      "read_first": [
+        {
+          "title": "b13317: opencl: fix static buf crash and memory leak (#34628)",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13317",
+          "source": "llama.cpp releases",
+          "why": "The release page has the full notes, including the part of the Adreno leak fix that the feed summary cuts off."
+        }
+      ],
+      "open_question": "As more low-level backend fixes are AI-assisted, how should projects like llama.cpp adjust review to catch lifecycle and driver bugs that tests rarely trigger?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "b13318-hip-use-2-rows-per-block-in-mmvq-for-rdna2-at-2-8",
+      "title": "llama.cpp b13318 retunes a quantized kernel for AMD RDNA2",
+      "lanes": [
+        "Frontier models",
+        "Agents and loops",
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "llama.cpp released build b13318 on 14 December 2026, merging pull request 34732. It is a small, targeted change to the HIP backend, which is how llama.cpp runs on AMD GPUs.\n\nThe change gives RDNA2 its own entry in the MMVQ parameter table. MMVQ is the kernel that multiplies quantized weight matrices by a small number of input vectors. That is the core operation during token generation. With this change, on RDNA2 cards the kernel uses 2 rows per block when the input has 2 to 8 columns. RDNA2 is the architecture behind cards like the Radeon RX 6000 series.\n\nOther architectures are not changed. The notes say RDNA3.5 and RDNA4_M keep the default parameters. The release also includes an update to mmvq.cu, the source file holding the kernel.\n\nThe 2 to 8 column range matters because it covers cases where the model processes a few tokens at once rather than one. That happens, for example, when serving several requests in parallel or using speculative decoding, where several draft tokens are checked together.\n\nThe notes carry the line Assisted-by: Claude Code (Claude Opus 5.5). The release summary does not include benchmark numbers, so the size of any speedup is not stated in the source. Check the linked pull request for measurements before assuming a gain on your setup.",
+      "why_it_matters": "For anyone running local models on older AMD cards, this is the kind of quiet tuning that adds up. RDNA2 GPUs are common and cheap on the used market, and many come with 12 or 16 GB of memory, which makes them a popular budget choice for local inference. Kernel parameters tuned for newer chips are not always ideal for older ones, and a separate table entry lets RDNA2 get its own settings.\n\nThe 2 to 8 column case is where this matters most. If you use speculative decoding or serve a handful of parallel requests with llama-server on an RX 6000 card, update and measure tokens per second before and after with the same model and quant. If you only ever generate one token at a time for one user, you may see little change, since the single column path is outside this range.\n\nThe broader lesson for efficiency work is that per-architecture tuning still pays off. When you compare hardware or report benchmarks, note the exact llama.cpp build, since results can shift between releases a day apart. The Assisted-by line also shows coding agents now helping with GPU kernel tuning in a major project.",
+      "read_first": [
+        {
+          "title": "b13318: HIP: use 2 rows per block in MMVQ for RDNA2 at 2-8 columns (#34732)",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13318",
+          "source": "llama.cpp releases",
+          "why": "It is the release record and leads to pull request 34732, where any benchmark numbers behind the change would appear."
+        }
+      ],
+      "open_question": "Could coding agents systematically search kernel parameters per GPU architecture, and would that replace hand-tuned tables in projects like llama.cpp?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 3.7
+      }
+    }
+  ]
+}

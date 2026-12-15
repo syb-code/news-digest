@@ -4485,6 +4485,141 @@
         "llama.cpp releases"
       ],
       "primary": true
+    },
+    {
+      "id": "agentic-controller-design-from-quantitative-and-natural",
+      "title": "A coding agent tunes controllers from plain-language preferences",
+      "date": "2026-12-15",
+      "logged_at": "2026-12-15T13:47:50+00:00",
+      "terms": [
+        "controller",
+        "natural",
+        "quantitative",
+        "feedback",
+        "language",
+        "agentic",
+        "design",
+        "acta",
+        "aggressive",
+        "arrival",
+        "behaviours",
+        "describe"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.22550v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "as1bench-evaluating-system-one-decisions-across-the-agent",
+      "title": "AS1Bench tests the quick small decisions agents make constantly",
+      "date": "2026-12-15",
+      "logged_at": "2026-12-15T13:47:50+00:00",
+      "terms": [
+        "as1bench",
+        "lifecycle",
+        "system",
+        "decisions",
+        "evaluating",
+        "across",
+        "696",
+        "common",
+        "contains",
+        "contains15",
+        "effectiveness",
+        "entire"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.22634v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "atomharness-atomic-level-harnessing-for-efficient-agentic",
+      "title": "AtomHarness asks whether robot agents need the LLM every step",
+      "date": "2026-12-15",
+      "logged_at": "2026-12-15T13:47:50+00:00",
+      "terms": [
+        "atomharness",
+        "atomic",
+        "harnessing",
+        "robots",
+        "level",
+        "efficient",
+        "agentic",
+        "analytic",
+        "arm",
+        "ask",
+        "calling",
+        "comes"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.22959v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "b13317-opencl-fix-static-buf-crash-and-memory-leak-34628",
+      "title": "llama.cpp b13317 fixes OpenCL exit crash and Adreno memory leaks",
+      "date": "2026-12-15",
+      "logged_at": "2026-12-15T13:47:50+00:00",
+      "terms": [
+        "34628",
+        "b13317",
+        "buf",
+        "leak",
+        "static",
+        "crash",
+        "fix",
+        "opencl",
+        "memory",
+        "adreno",
+        "alloc",
+        "avoid"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13317"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "b13318-hip-use-2-rows-per-block-in-mmvq-for-rdna2-at-2-8",
+      "title": "llama.cpp b13318 retunes a quantized kernel for AMD RDNA2",
+      "date": "2026-12-15",
+      "logged_at": "2026-12-15T13:47:50+00:00",
+      "terms": [
+        "34732",
+        "b13318",
+        "hip",
+        "mmvq",
+        "rdna2",
+        "block",
+        "columns",
+        "per",
+        "rows",
+        "default",
+        "entry",
+        "mmvq.cu"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13318"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
     }
   ]
 }

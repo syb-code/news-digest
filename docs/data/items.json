@@ -1,6 +1,20 @@
 {
-  "generated_at": "2026-12-14T20:00:19+00:00",
+  "generated_at": "2026-12-15T13:46:05+00:00",
   "items": [
+    {
+      "id": "1d8a49f0943c1c1438a39ceb638dee7b",
+      "title": "Google is cooking: Inside DeepMind’s non-stop push to win the frontier",
+      "url": "https://www.lennysnewsletter.com/p/google-is-cooking",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-15T13:31:52+00:00",
+      "first_seen": "2026-12-15T13:46:05+00:00",
+      "summary": "Listen now | How Google went from “cooked” to releasing the model of the year with Neon",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [],
+      "bucket": "highlight"
+    },
     {
       "id": "51a819c4ee1398a640fd82511e8e564b",
       "title": "🎙️ How I AI: GPT-6.3 Astra review + How Metaview hit 90% AI adoption company-wide",
@@ -709,22 +723,6 @@
       "first_seen": "2026-11-22T13:46:05+00:00",
       "summary": "Sherif Mansour on why PMs are thriving in the AI era, the artist PM advantage, and why juniors are your secret weapon now",
       "read_minutes": 3,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "highlight"
-    },
-    {
-      "id": "b7d6acc247ce1a80b20b2bef238c74c6",
-      "title": "🧠 Community Wisdom: Handling context switching with multiple agents, giving feedback on AI-generated designs, getting AI to write less like AI, why PMs don’t share what they’re really working on",
-      "url": "https://www.lennysnewsletter.com/p/community-wisdom-handling-context",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-21T16:49:56+00:00",
-      "first_seen": "2026-11-21T20:00:16+00:00",
-      "summary": "Community Wisdom 306",
-      "read_minutes": 1,
       "duration_sec": null,
       "themes": [
         "AI/ML"

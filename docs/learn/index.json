@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-14",
+  "latest": "2026-12-15",
   "days": [
+    {
+      "date": "2026-12-15",
+      "topics": [
+        "A coding agent tunes controllers from plain-language preferences",
+        "AS1Bench tests the quick small decisions agents make constantly",
+        "AtomHarness asks whether robot agents need the LLM every step",
+        "llama.cpp b13317 fixes OpenCL exit crash and Adreno memory leaks",
+        "llama.cpp b13318 retunes a quantized kernel for AMD RDNA2"
+      ]
+    },
     {
       "date": "2026-12-14",
       "topics": [
