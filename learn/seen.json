@@ -4620,6 +4620,140 @@
         "llama.cpp releases"
       ],
       "primary": true
+    },
+    {
+      "id": "ai-use-is-accelerating-so-is-the-gap-between-companies",
+      "title": "OpenAI says enterprise AI use doubled, and leaders pulled ahead",
+      "date": "2026-12-16",
+      "logged_at": "2026-12-16T13:49:05+00:00",
+      "terms": [
+        "gap",
+        "accelerating",
+        "companies",
+        "doubled",
+        "firms",
+        "industries",
+        "prepare",
+        "spread",
+        "enterprise",
+        "enterprises",
+        "see",
+        "across"
+      ],
+      "urls": [
+        "https://openai.com/index/enterprise-ai-in-2027"
+      ],
+      "sources": [
+        "OpenAI news"
+      ],
+      "primary": true
+    },
+    {
+      "id": "ams-layoutbench-graded-physical-verification-and-mismatch",
+      "title": "A benchmark gives agents partial credit for analog circuit layout",
+      "date": "2026-12-16",
+      "logged_at": "2026-12-16T13:49:05+00:00",
+      "terms": [
+        "ams",
+        "analog",
+        "aware",
+        "circuit",
+        "layout",
+        "layoutbench",
+        "mismatch",
+        "signal",
+        "graded",
+        "mixed",
+        "evaluation",
+        "verification"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.24915v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "i-want-your-feedback",
+      "title": "A reader survey, and what it says about feedback loops",
+      "date": "2026-12-16",
+      "logged_at": "2026-12-16T13:49:05+00:00",
+      "terms": [
+        "want",
+        "feedback",
+        "await",
+        "prizes",
+        "readers",
+        "surveyfabulous",
+        "take"
+      ],
+      "urls": [
+        "https://www.lennysnewsletter.com/p/we-want-your-feedback"
+      ],
+      "sources": [
+        "Lenny’s Newsletter (Substack)"
+      ],
+      "primary": false
+    },
+    {
+      "id": "multi-agent-zero-trust-framework-for-cyber-attacks",
+      "title": "Agents that keep verifying trust after login, not just at it",
+      "date": "2026-12-16",
+      "logged_at": "2026-12-16T13:49:05+00:00",
+      "terms": [
+        "multi",
+        "framework",
+        "attacks",
+        "mitigation",
+        "rater",
+        "zero",
+        "detection",
+        "guidelines",
+        "martinibuster",
+        "query",
+        "trust",
+        "cyber"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.25038v1",
+        "https://www.searchenginejournal.com/google-updates-rater-guidelines-with-new-multi-part-query-framework/601642/"
+      ],
+      "sources": [
+        "Search Engine Journal",
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions",
+      "title": "NVIDIA Nemotron 3.5 Decision targets agent judgment calls, reaches Ollama",
+      "date": "2026-12-16",
+      "logged_at": "2026-12-16T13:49:05+00:00",
+      "terms": [
+        "3.5",
+        "nemotron3.5",
+        "nemotron",
+        "decision",
+        "20553",
+        "accurate",
+        "rc1",
+        "8b",
+        "brings",
+        "fast",
+        "mlx",
+        "v0.40.23"
+      ],
+      "urls": [
+        "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+        "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc1"
+      ],
+      "sources": [
+        "NVIDIA technical blog",
+        "Ollama releases"
+      ],
+      "primary": true
     }
   ]
 }

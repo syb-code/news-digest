@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-15",
+  "latest": "2026-12-16",
   "days": [
+    {
+      "date": "2026-12-16",
+      "topics": [
+        "Agents that keep verifying trust after login, not just at it",
+        "NVIDIA Nemotron 3.5 Decision targets agent judgment calls, reaches Ollama",
+        "OpenAI says enterprise AI use doubled, and leaders pulled ahead",
+        "A benchmark gives agents partial credit for analog circuit layout",
+        "A reader survey, and what it says about feedback loops"
+      ]
+    },
     {
       "date": "2026-12-15",
       "topics": [

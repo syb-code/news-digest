@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T13:47:04+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 4140,
+    "output_tokens": 5847,
+    "cost_usd": 0.1335
+  },
+  "email_summary": "Today: a multi-agent take on zero trust that keeps checking sessions after login, NVIDIA's Nemotron 3.5 Decision model for agent judgment calls (already landing in an Ollama release candidate), OpenAI's read on the widening enterprise AI gap, a graded benchmark for agents doing analog circuit layout, and a reader survey that is a small lesson in feedback loops.",
+  "topics": [
+    {
+      "id": "multi-agent-zero-trust-framework-for-cyber-attacks",
+      "title": "Agents that keep verifying trust after login, not just at it",
+      "lanes": [
+        "Agents and loops",
+        "AI in marketing"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 15, 2026, a paper on arXiv titled Multi-Agent Zero Trust Framework for Cyber Attacks Detection and Mitigation described an extension of the authors' earlier Agentic-ZTA framework. Zero Trust Architecture, or ZTA, is the security idea that no user, device or session is trusted by default. It calls for continuous verification and least-privilege access.\n\nThe paper's starting point is a gap in practice. Most access control systems check trust only once, at initial authorization. After that, an active session is largely taken at face value. The authors list post-authentication attacks that exploit this gap: device posture drift, where a device that passed checks later falls out of compliance; credential cloning; insider command injection; and fabricated sensor telemetry. Their response is a multi-agent system that keeps evaluating trust while the session runs, and works on detection and mitigation.\n\nThe feed summary is cut off before the method and results, so it does not say how the agents are split up, which models they use, how they were evaluated, or how well they performed. Read the paper itself before drawing conclusions.\n\nThe topic also bundles a second item that is not about security. Search Engine Journal reported the same day that Google updated its search quality rater guidelines with a new multi-part framework for understanding queries and judging relevance. The summary gives no detail on what the parts are. The two items share a date and an agents tag in the ranking program, but they are separate stories, and this briefing treats them that way.",
+      "why_it_matters": "If you build agents that call tools, you already have the problem this paper names. An agent gets credentials or a token at the start of a task and then runs many steps without anyone re-checking whether it should still be allowed to. Prompt injection, a poisoned retrieved document, or a tool returning fake data is the agent version of insider command injection and telemetry fabrication. Checking once at the door is not enough.\n\nThe practical takeaway is to treat trust as a running signal. Scope tokens narrowly and make them short-lived. Re-check permission before high-impact actions such as writes, payments or sending email, not only at session start. Log every tool call with enough context to replay it. A small checker model or rule layer that reviews each risky action is a cheap version of the continuous verification idea, and it pairs naturally with the decision models in the next topic.\n\nFor the marketing lane, the Google rater guideline change is worth a separate look. Rater guidelines shape how Google judges relevance, so a new way of breaking queries into parts may affect how content that answers complex questions is evaluated. Watch for follow-up analysis that spells out the framework before changing your content plans.",
+      "read_first": [
+        {
+          "title": "Multi-Agent Zero Trust Framework for Cyber Attacks Detection and Mitigation",
+          "url": "https://arxiv.org/abs/2612.25038v1",
+          "source": "arXiv agents",
+          "why": "It is the primary source, and the feed summary stops before the method and results you need to judge it."
+        },
+        {
+          "title": "Google Updates Rater Guidelines With New Multi-Part Query Framework via @sejournal, @martinibuster",
+          "url": "https://www.searchenginejournal.com/google-updates-rater-guidelines-with-new-multi-part-query-framework/601642/",
+          "source": "Search Engine Journal",
+          "why": "Read it if you work on search content, since it covers a separate change to how Google evaluates query relevance."
+        }
+      ],
+      "open_question": "How much latency and cost can continuous, per-action trust checks add to an agent loop before teams quietly switch them off?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 2,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 6,
+        "score": 5.7
+      }
+    },
+    {
+      "id": "nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions",
+      "title": "NVIDIA Nemotron 3.5 Decision targets agent judgment calls, reaches Ollama",
+      "lanes": [
+        "Local inference",
+        "Efficiencies",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 15, 2026, NVIDIA's technical blog announced Nemotron 3.5 Decision, a model aimed at the small judgment calls an AI agent makes at every step. The post's opening gives examples: which tool a step should use, whether an action is safe to run, and whether a retrieved passage is actually relevant. The feed summary is cut off after that, so the items do not give NVIDIA's benchmark numbers, model sizes beyond what Ollama names, or license terms.\n\nA day later, on December 16, Ollama published release candidate v0.40.23-rc1 with a change titled \"mlx: add Nemotron 3.5 Decision 8B support.\" That confirms at least an 8B version and support in Ollama's MLX path, which targets Apple silicon. The release notes give a technical picture of how the model works. It scores each \"System One question\" with a bidirectional read and uses the checkpoint's own label tokens, which suggests it works more like a classifier that outputs labels than a chat model that writes answers. The notes mention a Ministral read and reuse of Llama weights and MLP layers without changing causal Llama attention or its cache behavior. The items do not explain how those pieces fit together, so treat that as implementation detail, not a confirmed architecture.\n\nThe notes also say Ollama imports the decision metadata and trained template for BF16 and mixed NVFP4 checkpoints, and preserves scalar-scaled E4M3 weights as MXFP8 with unit group scales and the original per-tensor multiplier. In plain terms, Ollama is handling low-precision versions carefully rather than requantizing them. This is a release candidate, not a stable release.",
+      "why_it_matters": "Most agent loops spend a large model's tokens on decisions that are really classification: route this, allow that, keep or drop this passage. A small model built for those calls can cut cost and latency in every loop iteration, which is where agent bills add up. If it runs locally at 8B on a laptop through MLX, it also keeps those checks private and off the network.\n\nTo try it, pick one narrow decision in an existing agent, such as tool routing or a safety gate before a write action. Build a labeled set of a few hundred real examples from your logs. Run your current large model and the Decision model side by side and compare accuracy, latency and cost. Keep the large model as a fallback for low-confidence cases if the scores support that.\n\nWatch three things before relying on it. First, NVIDIA's own numbers and license, which the items do not show. Second, whether Ollama's stable release keeps the MLX support and adds other backends. Third, how the NVFP4 and MXFP8 variants compare with BF16 on your task, since quantized classifiers can shift their decision thresholds.",
+      "read_first": [
+        {
+          "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "source": "NVIDIA technical blog",
+          "why": "It is NVIDIA's own announcement and should hold the benchmarks, sizes and intended uses missing from the feed summary."
+        },
+        {
+          "title": "v0.40.23-rc1: mlx: add Nemotron 3.5 Decision 8B support (#20553)",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc1",
+          "source": "Ollama releases",
+          "why": "It shows how to run the 8B model locally and reveals how the model scores decisions with label tokens."
+        }
+      ],
+      "open_question": "Will small dedicated decision models beat simply prompting a frontier model for routing and safety calls once you count the cost of maintaining labeled eval sets for each decision?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 2,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 5,
+        "score": 5.7
+      }
+    },
+    {
+      "id": "ai-use-is-accelerating-so-is-the-gap-between-companies",
+      "title": "OpenAI says enterprise AI use doubled, and leaders pulled ahead",
+      "lanes": [
+        "Agents and loops",
+        "Best practices",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 15, 2026, OpenAI published a piece titled \"AI use is accelerating. So is the gap between companies.\" at a page labeled enterprise AI in 2027. According to the feed summary, it says enterprise AI use more than doubled in 2026 and that agents spread across industries. The piece describes how what it calls frontier firms work with AI, and offers guidance on preparing for agentic enterprises in 2027.\n\nThat is close to everything the item tells us. The summary does not say what data the doubling claim rests on, for example whether it counts seats, messages, API tokens or active companies, or whether it covers only OpenAI customers. It does not define a frontier firm, say how large the gap between leaders and others is, or list which industries saw the most agent adoption. It does not name specific practices that separate leading firms from the rest.\n\nThere is only one source here, and it is the vendor itself. OpenAI has a clear interest in showing that AI adoption is growing and that companies falling behind should invest more. That does not make the claims wrong, but it does mean they should be read as a vendor's view of its own market until an independent survey or dataset backs them up.\n\nThe headline claim is still worth noting: not just that adoption is rising, but that the distance between heavy users and light users is widening. If that is true, the advantage comes less from access to models, which most companies now have, and more from how companies organize work around them.",
+      "why_it_matters": "For a builder, the useful question is not whether AI use doubled but what the leading teams do differently. Access to strong models is no longer the bottleneck. The gap usually comes from process: shared prompts and context that live in a repo, evals that catch regressions before users do, review steps for agent output, and clear ownership of which workflows agents run.\n\nUse the report as a checklist prompt for your own team. Ask where agents already run unattended, where they still need a human, and whether you can measure their accuracy on each task. If you cannot name an eval for a workflow, that is the place to start. Pick one recurring task, write down what good output looks like, collect twenty real examples, and score your current setup against them. That small habit is what tends to separate teams that compound gains from teams that stall after the pilot.\n\nAlso watch the numbers critically. When you see adoption statistics from any vendor, look for the method. If the report defines its metric and the sample, it is more useful for planning. If it does not, treat it as direction rather than measurement, and lean on your own usage and quality data instead.",
+      "read_first": [
+        {
+          "title": "AI use is accelerating. So is the gap between companies.",
+          "url": "https://openai.com/index/enterprise-ai-in-2027",
+          "source": "OpenAI news",
+          "why": "It is the only source, and you need the full text to see how OpenAI measures the doubling and what it says frontier firms do."
+        }
+      ],
+      "open_question": "Is the widening gap really about how companies work with AI, or mostly about which companies had the budget and data access to start early?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "ams-layoutbench-graded-physical-verification-and-mismatch",
+      "title": "A benchmark gives agents partial credit for analog circuit layout",
+      "lanes": [
+        "Agents and loops",
+        "Best practices",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 15, 2026, a paper on arXiv introduced AMS-LayoutBench, a benchmark for language model agents doing layout for analog and mixed-signal circuits. Layout is the step where a circuit design, described as a netlist, is turned into physical shapes on a chip. The benchmark uses 18 fixed netlists in SKY130, an open source chip manufacturing process.\n\nThe authors start from two problems with how such work is usually checked. First, binary verification gives no credit for fixing one broken connection if another is still open, so an agent that makes real progress looks the same as one that does nothing. Second, nominal simulation, which assumes every device behaves exactly as specified, can miss failures that appear under device mismatch, the small random differences between components that matter a lot in analog circuits.\n\nTo address this, AMS-LayoutBench scores design rule compliance at individual locations rather than as a single pass or fail, and scores connectivity on the circuit graph extracted from the layout. The paper's name also signals mismatch-aware evaluation, though the feed summary is cut off before describing it.\n\nThe summary reports one controlled test: across all 18 netlists, reconnecting a gate raised the connectivity score in 98.6 percent of cases. That suggests the graded score moves in the right direction when an agent makes a real repair. The items do not give results for actual models or agents on the benchmark, so we do not yet know how current systems perform.",
+      "why_it_matters": "Even if you never touch chip design, this paper is a clean example of an evals lesson that applies to most agent work. Pass or fail scoring hides progress. An agent that fixes four of five failing tests, or three of four broken links, scores the same as one that fixed nothing. That makes it hard to compare agents, tune prompts or train models, because the signal is flat until everything works.\n\nThe practical move is to break your own success criteria into countable parts. For a coding agent, count passing tests and lint errors, not just whether the build is green. For a document agent, check each required field. Then do what these authors did: run a controlled test where you make a known good change and confirm the score goes up nearly every time. If your metric does not respond to real fixes, it is not measuring what you think.\n\nThe mismatch idea also carries over. Nominal tests on clean inputs miss failures that show up under variation. Test agents on noisy inputs, slightly different phrasings and edge cases, not just the happy path, since that is where real deployments break.",
+      "read_first": [
+        {
+          "title": "AMS-LayoutBench: Graded Physical Verification and Mismatch-Aware Evaluation of LLM Agents for Analog and Mixed-Signal Circuit Layout",
+          "url": "https://arxiv.org/abs/2612.24915v1",
+          "source": "arXiv agents",
+          "why": "It is the only source and the full paper should include agent results that the truncated summary leaves out."
+        }
+      ],
+      "open_question": "Can graded scores like these be gamed by agents that collect partial credit without ever producing a working circuit, and how should a benchmark guard against that?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "i-want-your-feedback",
+      "title": "A reader survey, and what it says about feedback loops",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "On December 15, 2026, Lenny's Newsletter, a widely read Substack about product management and growth, posted an item titled \"I want your feedback.\" The feed summary says it is the 2026 readers' survey and promises prizes for taking part. The link's own path reads \"we want your feedback,\" a small mismatch with the title that likely reflects an edit and does not change the substance.\n\nThat is the whole story in the items. The summary does not list the survey questions, the prizes, the deadline, or how the results will be used. There is no AI content in the item itself, and the ranking program flagged it as off lane, with no overlap with the reader's lanes. It is included to widen the view rather than because it reports news.\n\nWhat it does show is a familiar practice. A publisher with a large audience asks readers directly, once a year, what they value and what they want more of, and offers an incentive to raise the response rate. It is a simple, structured feedback loop, run on a regular schedule, with a clear owner.\n\nIf you read the newsletter, the survey is also a chance to shape what a well known product writer covers next, including how much attention goes to AI tools and agent workflows, which have become a common theme in product writing.",
+      "why_it_matters": "Builders spend a lot of effort on evals that score model output, and less on asking the people who use the product what actually helped them. A yearly survey is a blunt tool, but the habit behind it is the point: a regular, owned moment where you collect structured feedback and act on it.\n\nFor AI products and internal agent tools, try a lightweight version. Add a one tap rating and an optional comment after an agent finishes a task. Sample a handful of those each week and read them alongside your automated eval scores. Where users are unhappy but your evals pass, your evals are missing something. Where evals fail but users are happy, your criteria may be too strict or wrong.\n\nIncentives matter too. Response rates drop fast without a reason to answer, which skews feedback toward people with strong opinions. If you run internal surveys about AI rollout, keep them short, say how results will be used, and report back what changed. That closes the loop and keeps people answering next time.\n\nThis connects to the earlier topics: graded benchmarks and enterprise adoption claims both depend on good measurement, and human feedback is one of the measurements most teams underuse.",
+      "read_first": [
+        {
+          "title": "I want your feedback",
+          "url": "https://www.lennysnewsletter.com/p/we-want-your-feedback",
+          "source": "Lenny’s Newsletter (Substack)",
+          "why": "It is the only item, and it is a quick look at how a large publication structures an annual reader feedback request."
+        }
+      ],
+      "open_question": "How should a team weigh sparse, subjective user feedback against automated eval scores when the two disagree about whether an agent is doing a good job?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}
