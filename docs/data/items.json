@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-16T13:46:09+00:00",
+  "generated_at": "2026-12-16T20:00:18+00:00",
   "items": [
+    {
+      "id": "530ac4d98b904e90585a532e04ccfc90",
+      "title": "A Potentially Massive Shift in How We Use AI",
+      "url": "https://www.youtube.com/watch?v=nTwsphzog1I",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-16T13:57:50+00:00",
+      "first_seen": "2026-12-16T20:00:18+00:00",
+      "summary": "The way people direct AI agents is changing fast, and OpenAI's Skydive may be the fullest expression of that shift yet. NLW breaks down Skydive's speed gains, the split reactions from power users and skeptics, and Google's new Gemini Agent. In the headlines: Dario Amodei...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "bae919dc098d8c4c0265463d4ddd4b53",
       "title": "I want your feedback",
@@ -625,22 +641,6 @@
       "published": "2026-11-27T18:18:21+00:00",
       "first_seen": "2026-11-27T20:00:15+00:00",
       "summary": "AI has become so central to national security and the economy that Washington may not be able to let the industry fail, even as Democrats push for a no bailout pledge. NLW breaks down the Schiff resolution, the Jensen Huang saga, and why any rescue of AI companies would look...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
-      "id": "3bfef131fe4e3aad7033c61bfbfa2406",
-      "title": "When AI Labs Rival Nations",
-      "url": "https://www.youtube.com/watch?v=_KDnFZ3uuC8",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-26T13:40:00+00:00",
-      "first_seen": "2026-11-26T13:46:10+00:00",
-      "summary": "The AI Daily Brief helps you understand the most important news and discussions in AI. Subscribe to the podcast version of The AI Daily Brief wherever you listen: https://pod.link/1680633614 Get it ad free at http://patreon.com/aidailybrief Learn more about the show...",
       "read_minutes": 1,
       "duration_sec": null,
       "themes": [
