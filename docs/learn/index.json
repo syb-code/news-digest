@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-16",
+  "latest": "2026-12-17",
   "days": [
+    {
+      "date": "2026-12-17",
+      "topics": [
+        "Google DeepMind and AWS partners push AI agents into cyber defense",
+        "Google Ads podcast tackles lead volume versus lead quality",
+        "BrainTRACE v2 benchmarks AI agents on full brain MRI reading",
+        "AWS shows customer research agent workflow with MCP and Skills",
+        "Claude Code adds MCP event subscriptions and API docs plugin"
+      ]
+    },
     {
       "date": "2026-12-16",
       "topics": [

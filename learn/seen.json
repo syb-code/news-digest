@@ -4754,6 +4754,143 @@
         "Ollama releases"
       ],
       "primary": true
+    },
+    {
+      "id": "advancing-frontier-cyber-defense-with-gemini-titanium",
+      "title": "Google DeepMind and AWS partners push AI agents into cyber defense",
+      "date": "2026-12-17",
+      "logged_at": "2026-12-17T13:47:58+00:00",
+      "terms": [
+        "defense",
+        "cyber",
+        "bedrock",
+        "sevii",
+        "advancing",
+        "autonomous",
+        "titanium",
+        "amazon",
+        "builds",
+        "frontier",
+        "adr",
+        "architecture"
+      ],
+      "urls": [
+        "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/",
+        "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
+      ],
+      "sources": [
+        "AWS machine learning blog",
+        "Google DeepMind blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "balance-lead-volume-and-lead-quality-in-your-google-ads",
+      "title": "Google Ads podcast tackles lead volume versus lead quality",
+      "date": "2026-12-17",
+      "logged_at": "2026-12-17T13:47:58+00:00",
+      "terms": [
+        "balance",
+        "lead",
+        "volume",
+        "campaigns",
+        "quality",
+        "ads",
+        "decoded",
+        "generation",
+        "including",
+        "talk"
+      ],
+      "urls": [
+        "https://blog.google/products/ads-commerce/ads-decoded-podcast-lead-gen/"
+      ],
+      "sources": [
+        "Google Ads and Commerce blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "braintrace-v2-benchmarking-vision-language-models-and-tool",
+      "title": "BrainTRACE v2 benchmarks AI agents on full brain MRI reading",
+      "date": "2026-12-17",
+      "logged_at": "2026-12-17T13:47:58+00:00",
+      "terms": [
+        "brain",
+        "braintrace",
+        "disease",
+        "longitudinal",
+        "mri",
+        "vision",
+        "v2",
+        "benchmarking",
+        "language",
+        "multi",
+        "tool",
+        "models"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.27086v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "build-agentic-customer-research-workflows-with-aws-quick",
+      "title": "AWS shows customer research agent workflow with MCP and Skills",
+      "date": "2026-12-17",
+      "logged_at": "2026-12-17T13:47:58+00:00",
+      "terms": [
+        "aws",
+        "quick",
+        "customer",
+        "workflows",
+        "agentic",
+        "labs",
+        "listen",
+        "research",
+        "build",
+        "concept",
+        "finished",
+        "goal"
+      ],
+      "urls": [
+        "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/"
+      ],
+      "sources": [
+        "AWS machine learning blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "claude-code-releases-v2-1-349",
+      "title": "Claude Code adds MCP event subscriptions and API docs plugin",
+      "date": "2026-12-17",
+      "logged_at": "2026-12-17T13:47:58+00:00",
+      "terms": [
+        "code",
+        "v2.1.349",
+        "v2.1.350",
+        "v2.1.351",
+        "added",
+        "authentication",
+        "beta",
+        "claude.ai",
+        "docs",
+        "interactive",
+        "opt",
+        "pro"
+      ],
+      "urls": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.350",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.351"
+      ],
+      "sources": [
+        "Claude Code releases"
+      ],
+      "primary": true
     }
   ]
 }
