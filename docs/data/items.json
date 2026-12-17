@@ -1,6 +1,38 @@
 {
-  "generated_at": "2026-12-16T20:00:18+00:00",
+  "generated_at": "2026-12-17T20:00:18+00:00",
   "items": [
+    {
+      "id": "0ca0acb268e1368e4e1471ccd715a195",
+      "title": "The Two Great Fears Driving the AI Debate",
+      "url": "https://www.youtube.com/watch?v=EYxMsKTXoZ8",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-17T15:29:22+00:00",
+      "first_seen": "2026-12-17T20:00:18+00:00",
+      "summary": "Warnings of an imminent AI catastrophe are getting louder at the G20, and a growing camp now fears authoritarian control more than runaway AI. NLW breaks down the policy proposals on the table, from Mark Carney's Technology Stability Board to OpenAI's call for a federal AI...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
+    {
+      "id": "e396f497e792def45326a869b48f372f",
+      "title": "Michael Howell: AI Capex Is Draining Global Liquidity. It Bottoms in Q2 2027",
+      "url": "https://www.youtube.com/watch?v=kFrsFcflfrQ",
+      "source": "@Monetary-Matters",
+      "source_type": "youtube",
+      "published": "2026-12-17T15:29:11+00:00",
+      "first_seen": "2026-12-17T20:00:18+00:00",
+      "summary": "Monetary Matters listeners get 20% off Capital Wars until Christmas: https://capitalwars.substack.com/MonetaryMatters This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya's LENS ETF, their full data and comparison, including performance here...",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "530ac4d98b904e90585a532e04ccfc90",
       "title": "A Potentially Massive Shift in How We Use AI",
@@ -633,22 +665,6 @@
       "bucket": "highlight"
     },
     {
-      "id": "932dcd88a89f0e12bc6f9495d0bd5662",
-      "title": "AI is Too Big to Fail",
-      "url": "https://www.youtube.com/watch?v=jEVuZeU9yoA",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-27T18:18:21+00:00",
-      "first_seen": "2026-11-27T20:00:15+00:00",
-      "summary": "AI has become so central to national security and the economy that Washington may not be able to let the industry fail, even as Democrats push for a no bailout pledge. NLW breaks down the Schiff resolution, the Jensen Huang saga, and why any rescue of AI companies would look...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "4e75ae978c38d487434378e7c9be0da1",
       "title": "Why Asian Investors Turned Bearish on AI Before Wall Street (And What They See Right Now)",
       "url": "https://www.youtube.com/watch?v=yj88iIHhcAo",
@@ -875,20 +891,6 @@
       "themes": [
         "AI/ML"
       ],
-      "bucket": "deeper"
-    },
-    {
-      "id": "6ee7c05f3ed72e65ee97db61d0064304",
-      "title": "Why Market Fragility is Building into a Crisis in 2027 | Cem Karsan & Noel Smith",
-      "url": "https://www.youtube.com/watch?v=VUIv4gAsYqA",
-      "source": "@Monetary-Matters",
-      "source_type": "youtube",
-      "published": "2026-11-09T22:00:34+00:00",
-      "first_seen": "2026-11-09T22:00:34+00:00",
-      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Cem Karsan and Noel Smith, co-CIOs of Kai Asset Management, join OPM with Max Wiethe to dissect the...",
-      "read_minutes": 3,
-      "duration_sec": null,
-      "themes": [],
       "bucket": "deeper"
     },
     {
