@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-17",
+  "latest": "2026-12-18",
   "days": [
+    {
+      "date": "2026-12-18",
+      "topics": [
+        "Coding agents write CUDA kernels in Rust, then prove them correct",
+        "NVIDIA shows how to fine-tune Nemotron 3.5 Decision in PyTorch",
+        "vLLM gains segmentation and text-free pointing for Molmo 3",
+        "GS Caltex cuts model onboarding to hours with a Claude Code agent",
+        "Macro view: AI capex may be draining global liquidity"
+      ]
+    },
     {
       "date": "2026-12-17",
       "topics": [

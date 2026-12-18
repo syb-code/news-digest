@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T13:46:47+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 3971,
+    "output_tokens": 5615,
+    "cost_usd": 0.128184
+  },
+  "email_summary": "Today: CuVerFlo, an agent harness that produces formally verified Rust CUDA kernels, plus a Qwen4 LoRA adapter for agentic coding. Also NVIDIA's guide to fine-tuning Nemotron 3.5 Decision, Molmo 3 segmentation and pointing in vLLM, GS Caltex's agent-run MLOps with onboarding cut to 4.3 hours, and a macro view on AI capex and liquidity.",
+  "topics": [
+    {
+      "id": "cuverflo-an-agentic-harness-for-generating-formally",
+      "title": "Coding agents write CUDA kernels in Rust, then prove them correct",
+      "lanes": [
+        "Agents and loops",
+        "Local inference",
+        "Best skills"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 17, a paper titled CuVerFlo appeared on arXiv. It describes an agentic harness for generating Rust CUDA kernels that are formally verified. The abstract makes a simple case. Rust is increasingly used to write CUDA kernels, and writing those kernels takes a lot of engineering effort. That pushes teams toward large language model coding agents.\n\nThe problem the authors name is silent failure. A bug in an agent-generated kernel may not crash anything. It can quietly corrupt numerical results instead, which they call a serious risk in model training. Their answer is to formally verify that agent-generated kernels meet their specifications, using Verus, a verification tool for Rust. The abstract says Verus is a natural choice but that verifying these kernels needs extra modeling. The feed summary is cut off at that point. So the method details, the benchmarks and how many kernels the harness verified successfully are not in the material I have.\n\nA second item is grouped with this topic. It is a Hugging Face blog post from December 18 about Qwen4 harness adapters, described in its title as a single LoRA adapter for efficient agentic coding at every reasoning level. The feed gave no summary for it. I can't say how it works, which harnesses it targets or how it was evaluated. It sits here because both items are about coding agents working inside a harness, not because they cite each other.\n\nTreat both as early signals. One is a fresh preprint and the other is a post known only by its title.",
+      "why_it_matters": "The idea behind CuVerFlo applies to most agent work. Tests catch crashes and obvious mistakes. They are weak against code that runs and returns plausible but wrong numbers. Kernels, data transforms, pricing logic and metric pipelines all share that failure mode. If agents write more of this code, you need a check stronger than",
+      "read_first": [
+        {
+          "title": "CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels",
+          "url": "https://arxiv.org/abs/2612.29125v1",
+          "source": "arXiv agents",
+          "why": "This is the primary source, and its method, specifications and results are only partly visible in the feed summary."
+        },
+        {
+          "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "source": "Hugging Face blog",
+          "why": "Read it to see how one LoRA adapter claims to cover agentic coding across reasoning levels, a possible way to cut serving costs on local hardware."
+        }
+      ],
+      "open_question": "Who writes and checks the specifications? If an agent drafts both the kernel and the spec, formal verification only shows that the two agree, not that the spec is what you wanted.",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 2,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 7,
+        "score": 5.7
+      }
+    },
+    {
+      "id": "fine-tune-nvidia-nemotron-3-5-decision-with-pytorch",
+      "title": "NVIDIA shows how to fine-tune Nemotron 3.5 Decision in PyTorch",
+      "lanes": [
+        "Best practices",
+        "Best skills",
+        "Best processes"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 17, NVIDIA's technical blog published a tutorial on fine-tuning Nemotron 3.5 Decision with PyTorch. The feed summary is short and cut off. It frames the problem as domain-specific workflows that need decisions based on their own categories and criteria. Its example is financial news, where an article might describe an earnings surprise among other event types. That suggests the post is about adapting the model to classify or route inputs by a team's own labels, not by generic ones. Still, the summary does not show the training recipe, the data sizes, the hardware or any accuracy numbers. Those details are in the post itself and not in what I was given.\n\nA second NVIDIA item, posted on the Hugging Face blog on December 18, is about Arabic speech recognition with Nemotron 3.5 Transcribe. Its title says why the prompt language matters. The feed gave no summary, so I can't report what they found, which Arabic varieties they tested or how large the effect was. Read literally, the title claims that the language you write the prompt in changes transcription quality for Arabic audio.\n\nTogether the two items show NVIDIA's Nemotron 3.5 family expanding into specialized variants, at least one for decisions and one for transcription, with guides for adapting and prompting them. Both posts come from NVIDIA, so any performance claims are the vendor's own and have not been checked independently here.",
+      "why_it_matters": "Both posts fit a practical pattern. For many production tasks, a smaller model tuned to your own categories beats a general model prompted to guess them. If you run classification, triage or routing today with a long frontier-model prompt and a list of labels, this tutorial is a reasonable way to test whether a fine-tuned decision model is cheaper, faster and more consistent.\n\nThe process lesson matters more than the model. Fine-tuning forces you to write your categories down, gather labeled examples and hold out a test set. Many teams skip those steps when they rely on prompting alone. Even if you never ship the fine-tuned model, that labeled set becomes your eval set.\n\nThe Arabic transcription post points at a quieter best practice. Prompt settings that look neutral, like which language the instructions are in, can shift output quality. If you serve multilingual users, add prompt language as a variable in your evals rather than defaulting to English.\n\nTo try: take 200 to 500 labeled examples from a real decision task. Compare your current prompt against a fine-tuned small model on accuracy, latency and cost per thousand calls. For speech, run the same audio with prompts in two languages and compare word error rates.",
+      "read_first": [
+        {
+          "title": "Fine-Tune NVIDIA Nemotron 3.5 Decision with PyTorch",
+          "url": "https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch/",
+          "source": "NVIDIA technical blog",
+          "why": "This is the primary tutorial, and the recipe and results you would need to reproduce it are only in the full post."
+        },
+        {
+          "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+          "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+          "source": "Hugging Face blog",
+          "why": "It is a short case study in how a small prompt choice can change model quality, a lesson that likely applies beyond Arabic."
+        }
+      ],
+      "open_question": "At what volume and label stability does fine-tuning a decision model beat a well-prompted general model on total cost, once you count retraining as your categories change?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 2,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 6,
+        "score": 5.7
+      }
+    },
+    {
+      "id": "adding-segmentation-and-text-free-pointing-to-vllm-for",
+      "title": "vLLM gains segmentation and text-free pointing for Molmo 3",
+      "lanes": [
+        "Local inference",
+        "Best skills",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 17, the Allen Institute for AI posted on the Hugging Face blog about adding segmentation and text-free pointing to vLLM for Molmo 3. Molmo is Ai2's family of open vision-language models, and vLLM is a widely used open-source inference server.\n\nThat is about all the feed says. The item has no summary, so the facts here come from the title alone. The title says two capabilities were added to vLLM for Molmo 3. The first is segmentation, which usually means outputting masks or regions for objects in an image instead of only describing them. The second is text-free pointing. The name suggests the model can indicate locations in an image directly, perhaps without encoding coordinates as text tokens, but I can't confirm how it works, what the output format is or what changed inside vLLM from the material I have.\n\nThis is also a single-source topic, written by the model's makers. There is no independent coverage, no benchmark numbers in the feed and no information on hardware needs, quantization support or which vLLM release includes the change. The signals mark it as new this week and from a primary source, which is why it made the list.\n\nWhat can be said is that the work lands in the serving layer. These capabilities are being made available through vLLM, the same server many teams already run on their own GPUs, not only through a research codebase.",
+      "why_it_matters": "For builders running models on their own hardware, getting vision outputs beyond text into vLLM is the meaningful step. Grounded outputs like points and masks are what make a vision model useful for automation. Examples include clicking the right button in a screenshot, counting items on a shelf or cropping a region for a later step. Until now these often needed custom inference code next to your main server, which adds maintenance and makes batching harder.\n\nIf Molmo 3 pointing and segmentation run through standard vLLM, you can serve them with the same deployment, batching and monitoring you already use. That fits teams building computer-use agents or document and image pipelines who want to stay open and local.\n\nWhat to check before investing time: the output schema and how you parse it, whether OpenAI-compatible endpoints expose the new outputs or you need a custom client, memory and latency on a single GPU, and whether quantized weights still give accurate masks and points. Build a small eval of your own images with known target locations and measure hit rate. Generic benchmarks rarely match your screenshots or product photos.",
+      "read_first": [
+        {
+          "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "source": "Hugging Face blog",
+          "why": "It is the only source, and the feed carried no summary, so the post is the only way to learn the interface, setup steps and any reported results."
+        }
+      ],
+      "open_question": "Will serving frameworks settle on a standard API for grounded vision outputs like points and masks, or will each model family keep its own format that agents must handle separately?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai",
+      "title": "GS Caltex cuts model onboarding to hours with a Claude Code agent",
+      "lanes": [
+        "Agents and loops",
+        "Best processes",
+        "Efficiencies"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 17, the AWS machine learning blog published part 2 of a case study on GS Caltex, the energy company, and GS Neotek. According to the summary, the teams did two things.\n\nFirst, they standardized. They moved their existing machine learning models onto one standard template and a single Jenkins pipeline. Before, models presumably lived in a mix of structures. The summary does not describe the earlier state in detail.\n\nSecond, they built an agent on Claude Code and Amazon Bedrock to run many ML projects at once. The stack named in the post is Amazon SageMaker AI for the ML platform, Jenkins for CI/CD, Claude Code as the agent and Bedrock for model access.\n\nThe headline result is that onboarding a new model dropped from a week of work to a median of 4.3 hours. Using a median is a good sign. It suggests they measured across several onboardings rather than reporting their best run. The summary does not say how many models were onboarded, how much human review was still involved, what share of runs failed or needed rework, or what the agent cost to run.\n\nThis is part 2, so part 1 presumably covered earlier groundwork. It is not among today's items. It is also a vendor blog describing a customer deployment, with no independent confirmation in the feed.",
+      "why_it_matters": "The order of events here is the lesson. The team standardized first, onto one template and one pipeline, and only then pointed an agent at the work. Agents struggle in messy, one-off environments and do well in predictable ones. Much of the drop from a week to 4.3 hours probably comes from that standardization, with the agent supplying speed and parallelism on top.\n\nFor teams thinking about agent-driven operations, a playbook follows. Pick a repetitive workflow such as model onboarding, service setup or data pipeline creation. Shrink it to one template and one pipeline. Write down the steps an engineer takes. Then let a coding agent like Claude Code run those steps, with the CI pipeline acting as a gate that catches mistakes.\n\nThe efficiency angle is real but needs measuring. Track median and worst-case time, human review minutes per run, failed runs and token spend. A median of 4.3 hours can hide a long tail. Running many projects at once also raises governance questions. Decide which credentials the agent holds, what it may deploy without approval and how you audit its changes.\n\nIf you have ML or platform work that repeats, this is a concrete pattern to copy at small scale this quarter.",
+      "read_first": [
+        {
+          "title": "Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2",
+          "url": "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/",
+          "source": "AWS machine learning blog",
+          "why": "It is a rare production case with a measured result, and the full post should show the template, pipeline and agent setup you would need to copy it."
+        }
+      ],
+      "open_question": "How much of the week-to-hours gain came from standardization alone, and would a team get most of it by fixing templates and pipelines before adding any agent?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 5,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "michael-howell-ai-capex-is-draining-global-liquidity-it",
+      "title": "Macro view: AI capex may be draining global liquidity",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "On December 17, the Monetary Matters YouTube channel published an episode with Michael Howell, a commentator known for analysis of global liquidity, under the title AI Capex Is Draining Global Liquidity. It Bottoms in Q2 2027.\n\nThe feed summary for this item holds no content about the argument. It contains only sponsor messages, a discount offer for Howell's newsletter and an ad for an ETF. I have left those aside. So the only substantive claims available are the two in the title. First, heavy capital spending on AI, presumably on data centers, chips and power, is pulling money out of the broader financial system. Second, this drain or the liquidity cycle linked to it will reach its low point in the second quarter of 2027.\n\nI can't report the reasoning, the data Howell uses, how he defines liquidity or how confident he is about the timing. This is one source, not a primary one, and it is a forecast from a market commentator, not a reported fact. Treat the title as a hypothesis to weigh, not a finding.\n\nThis topic is off your usual lanes on purpose. It is here to widen the view from models and tools to the money that pays for them.",
+      "why_it_matters": "Most of what you build depends on decisions made far from your code. These include how much labs and cloud providers spend on compute, how they price access, and whether investors keep funding AI startups, including your vendors and perhaps your own company. If the claim is roughly right and AI capex is big enough to tighten financial conditions, that pressure shows up in practical ways. Watch for price changes on APIs and GPUs, shifts in free tiers and rate limits, vendor consolidation and funding for the tools you rely on.\n\nYou don't need to accept Howell's timing to act sensibly. Build some resilience into your stack. Keep your model layer swappable so a price hike or a vendor exit doesn't strand you. Track your cost per useful task, not only per token, so you can tell when cheaper models or local inference become worth the switch. If you rely on a small startup's tool, know what you would move to.\n\nIt also helps to hold two views at once. The model news in this briefing is about capability. This piece is about the capital that makes capability possible, and the two cycles do not always move together.",
+      "read_first": [
+        {
+          "title": "Michael Howell: AI Capex Is Draining Global Liquidity. It Bottoms in Q2 2027",
+          "url": "https://www.youtube.com/watch?v=kFrsFcflfrQ",
+          "source": "@Monetary-Matters",
+          "why": "It is the only source, and the argument behind the headline is only in the episode, since the feed summary contained only sponsor text."
+        }
+      ],
+      "open_question": "If financing for AI infrastructure tightens, will it lead to higher prices for builders, or to more efficient models and cheaper local inference as labs work harder for returns?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}

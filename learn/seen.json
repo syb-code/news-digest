@@ -4891,6 +4891,141 @@
         "Claude Code releases"
       ],
       "primary": true
+    },
+    {
+      "id": "adding-segmentation-and-text-free-pointing-to-vllm-for",
+      "title": "vLLM gains segmentation and text-free pointing for Molmo 3",
+      "date": "2026-12-18",
+      "logged_at": "2026-12-18T13:48:08+00:00",
+      "terms": [
+        "molmo",
+        "molmo3",
+        "pointing",
+        "segmentation",
+        "adding",
+        "vllm",
+        "free",
+        "text"
+      ],
+      "urls": [
+        "https://huggingface.co/blog/allenai/molmo3-vllm"
+      ],
+      "sources": [
+        "Hugging Face blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai",
+      "title": "GS Caltex cuts model onboarding to hours with a Claude Code agent",
+      "date": "2026-12-18",
+      "logged_at": "2026-12-18T13:48:08+00:00",
+      "terms": [
+        "caltex",
+        "driven",
+        "mlops",
+        "sagemaker",
+        "amazon",
+        "4.3",
+        "bedrock",
+        "dropped",
+        "jenkins",
+        "median",
+        "moved",
+        "neotek"
+      ],
+      "urls": [
+        "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/"
+      ],
+      "sources": [
+        "AWS machine learning blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "cuverflo-an-agentic-harness-for-generating-formally",
+      "title": "Coding agents write CUDA kernels in Rust, then prove them correct",
+      "date": "2026-12-18",
+      "logged_at": "2026-12-18T13:48:08+00:00",
+      "terms": [
+        "harness",
+        "agentic",
+        "coding",
+        "adapter",
+        "adapters",
+        "cuverflo",
+        "finest",
+        "formally",
+        "lora",
+        "generating",
+        "qwen4",
+        "cuda"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.29125v1",
+        "https://huggingface.co/blog/qwen4-harness-adapters"
+      ],
+      "sources": [
+        "Hugging Face blog",
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "fine-tune-nvidia-nemotron-3-5-decision-with-pytorch",
+      "title": "NVIDIA shows how to fine-tune Nemotron 3.5 Decision in PyTorch",
+      "date": "2026-12-18",
+      "logged_at": "2026-12-18T13:48:08+00:00",
+      "terms": [
+        "3.5",
+        "nemotron3.5",
+        "nemotron",
+        "nvidia",
+        "arabic",
+        "asr",
+        "pytorch",
+        "transcribe",
+        "tune",
+        "fine",
+        "matters",
+        "decision"
+      ],
+      "urls": [
+        "https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch/",
+        "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts"
+      ],
+      "sources": [
+        "Hugging Face blog",
+        "NVIDIA technical blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "michael-howell-ai-capex-is-draining-global-liquidity-it",
+      "title": "Macro view: AI capex may be draining global liquidity",
+      "date": "2026-12-18",
+      "logged_at": "2026-12-18T13:48:08+00:00",
+      "terms": [
+        "bottoms",
+        "capex",
+        "draining",
+        "howell",
+        "michael",
+        "q2",
+        "liquidity",
+        "global",
+        "christmas",
+        "listeners",
+        "wars",
+        "monetary"
+      ],
+      "urls": [
+        "https://www.youtube.com/watch?v=kFrsFcflfrQ"
+      ],
+      "sources": [
+        "@Monetary-Matters"
+      ],
+      "primary": false
     }
   ]
 }
