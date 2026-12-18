@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-17T20:00:18+00:00",
+  "generated_at": "2026-12-18T20:00:48+00:00",
   "items": [
+    {
+      "id": "812a5c578534bcb5a443ab2bdd0c77e5",
+      "title": "Deep Learning Weekly: Issue 486",
+      "url": "https://www.deeplearningweekly.com/p/deep-learning-weekly-issue-486",
+      "source": "Deep Learning Weekly",
+      "source_type": "rss",
+      "published": "2026-12-18T16:31:06+00:00",
+      "first_seen": "2026-12-18T20:00:48+00:00",
+      "summary": "GPT-6.3 Astra, the political economy of multi-agent governance, a paper on Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation, and many more!",
+      "read_minutes": 6,
+      "duration_sec": null,
+      "themes": [],
+      "bucket": "deeper"
+    },
+    {
+      "id": "4ada7bc6d63099229e473e9db2453085",
+      "title": "Why AI Anxiety is Worse than AI Unemployment For Now",
+      "url": "https://www.youtube.com/watch?v=c0C39cPLWZw",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-18T15:05:00+00:00",
+      "first_seen": "2026-12-18T20:00:48+00:00",
+      "summary": "AI job anxiety is running far ahead of what the unemployment numbers show, and the latest data points to productivity gains without a visible hit to jobs or pay. NLW breaks down the new Anthropic Economic Index report, the debate over a silent hiring freeze, and what long...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "0ca0acb268e1368e4e1471ccd715a195",
       "title": "The Two Great Fears Driving the AI Debate",
@@ -124,6 +154,22 @@
       "duration_sec": null,
       "themes": [],
       "bucket": "highlight"
+    },
+    {
+      "id": "08ef802e19e88b37d757373de1015255",
+      "title": "Why AI is Leaving Some Behind And How to Fix It",
+      "url": "https://www.youtube.com/watch?v=-mInMlAqM8M",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-14T21:55:36+00:00",
+      "first_seen": "2026-12-18T20:00:48+00:00",
+      "summary": "Frontier organizations keep pulling ahead with AI while average organizations watch the value flatten under new problems the technology created. NLW breaks down Satya Nadella's essay on the two frontiers of intelligence and why a cost-to-outcome approach matters more than...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
     },
     {
       "id": "51a819c4ee1398a640fd82511e8e564b",
@@ -514,22 +560,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "566a449e496321f00955afaab7c63bca",
-      "title": "People Must Remain in Control of the Future",
-      "url": "https://www.youtube.com/watch?v=ZwmxdMyfEkU",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-12-02T01:05:36+00:00",
-      "first_seen": "2026-12-02T13:46:06+00:00",
-      "summary": "Sam Altman and OpenAI answered Dario Amodei's pacing essay with their own call for people to remain in control of the future. NLW breaks down the OpenAI post on limits for superintelligence, the reactions to both labs, and the UK push for global AI guardrails. In the...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "75d9f00565f925bca2a59fe37f19b848",
       "title": "Be brief. Be brilliant. Be gone.",
       "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
@@ -557,22 +587,6 @@
       "themes": [
         "AI/ML",
         "Crypto"
-      ],
-      "bucket": "deeper"
-    },
-    {
-      "id": "b47894d26ecdfb613d92aa8bc55a8267",
-      "title": "AI Acceleration Controversies",
-      "url": "https://www.youtube.com/watch?v=iRljOWmhrMg",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-11-30T21:13:10+00:00",
-      "first_seen": "2026-12-01T13:46:11+00:00",
-      "summary": "AI social media spent the holiday weekend arguing over handoverism, rumors of broken encryption, and claims of Claude sabotage. NLW breaks down the Dario Amodei response on handoverism, the RSA cracking rumors, and the accusations aimed at Claude. Also covered are Anthropic's...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
       ],
       "bucket": "deeper"
     },
@@ -1296,22 +1310,6 @@
       "duration_sec": null,
       "themes": [],
       "bucket": "highlight"
-    },
-    {
-      "id": "62590f17eb1b8cfa547cff6c3cc7c70b",
-      "title": "Deep Learning Weekly: Issue 466",
-      "url": "https://www.deeplearningweekly.com/p/deep-learning-weekly-issue-466",
-      "source": "Deep Learning Weekly",
-      "source_type": "rss",
-      "published": "2026-07-30T15:02:13+00:00",
-      "first_seen": "2026-07-30T15:02:13+00:00",
-      "summary": "Claude Opus 5, How Digibee Builds Prompts with Opik to Power Their AI-Native Integration Platform, a paper on Progress Reward Modeling for Robotic Learning, and many more!",
-      "read_minutes": 6,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
     },
     {
       "id": "48c908fd9755c1d3da3f56c495d70104",
