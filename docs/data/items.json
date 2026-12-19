@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-18T20:00:48+00:00",
+  "generated_at": "2026-12-19T13:46:10+00:00",
   "items": [
+    {
+      "id": "08ef802e19e88b37d757373de1015255",
+      "title": "Why AI is Leaving Some Behind And How to Fix It",
+      "url": "https://www.youtube.com/watch?v=-mInMlAqM8M",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-18T22:00:06+00:00",
+      "first_seen": "2026-12-18T20:00:48+00:00",
+      "summary": "Frontier organizations keep pulling ahead with AI while average organizations watch the value flatten under new problems the technology created. NLW breaks down Satya Nadella's essay on the two frontiers of intelligence and why a cost-to-outcome approach matters more than...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "812a5c578534bcb5a443ab2bdd0c77e5",
       "title": "Deep Learning Weekly: Issue 486",
@@ -154,22 +170,6 @@
       "duration_sec": null,
       "themes": [],
       "bucket": "highlight"
-    },
-    {
-      "id": "08ef802e19e88b37d757373de1015255",
-      "title": "Why AI is Leaving Some Behind And How to Fix It",
-      "url": "https://www.youtube.com/watch?v=-mInMlAqM8M",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-12-14T21:55:36+00:00",
-      "first_seen": "2026-12-18T20:00:48+00:00",
-      "summary": "Frontier organizations keep pulling ahead with AI while average organizations watch the value flatten under new problems the technology created. NLW breaks down Satya Nadella's essay on the two frontiers of intelligence and why a cost-to-outcome approach matters more than...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
     },
     {
       "id": "51a819c4ee1398a640fd82511e8e564b",

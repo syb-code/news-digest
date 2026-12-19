@@ -5026,6 +5026,143 @@
         "@Monetary-Matters"
       ],
       "primary": false
+    },
+    {
+      "id": "claude-code-releases-v2-1-353",
+      "title": "Claude Code v2.1.353 makes skills from MCP servers generally available",
+      "date": "2026-12-19",
+      "logged_at": "2026-12-19T13:48:36+00:00",
+      "terms": [
+        "v2.1.353",
+        "code",
+        "added",
+        "address",
+        "another",
+        "answers",
+        "background",
+        "blocked",
+        "click",
+        "command",
+        "ctrl",
+        "deny"
+      ],
+      "urls": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+      ],
+      "sources": [
+        "Claude Code releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "how-we-built-intelligent-ui-in-chatgpt",
+      "title": "OpenAI explains the architecture behind Intelligent UI in ChatGPT",
+      "date": "2026-12-19",
+      "logged_at": "2026-12-19T13:48:36+00:00",
+      "terms": [
+        "intelligent",
+        "chatgpt",
+        "built",
+        "client",
+        "renderers",
+        "response",
+        "server",
+        "compiler",
+        "format",
+        "side",
+        "native",
+        "platform"
+      ],
+      "urls": [
+        "https://openai.com/index/how-we-built-intelligent-ui"
+      ],
+      "sources": [
+        "OpenAI news"
+      ],
+      "primary": true
+    },
+    {
+      "id": "introducing-gpt-live-1-2-with-full-duplex-video",
+      "title": "OpenAI ships GPT-Live-1.2 with full-duplex video in ChatGPT and API",
+      "date": "2026-12-19",
+      "logged_at": "2026-12-19T13:48:36+00:00",
+      "terms": [
+        "duplex",
+        "live",
+        "1.2",
+        "live1.2",
+        "machines",
+        "minimum",
+        "plus",
+        "pod",
+        "wage",
+        "ainews",
+        "atlassian",
+        "thinking"
+      ],
+      "urls": [
+        "https://latent.space/p/ainews-gpt-live-1-2/",
+        "https://openai.com/index/introducing-gpt-live-1-2"
+      ],
+      "sources": [
+        "Latent Space",
+        "OpenAI news"
+      ],
+      "primary": true
+    },
+    {
+      "id": "mlx-releases-v0-33-0",
+      "title": "MLX v0.33.0 adds compiler fusion, checkpointing and int8 quantized matmul",
+      "date": "2026-12-19",
+      "logged_at": "2026-12-19T13:48:36+00:00",
+      "terms": [
+        "mlx",
+        "v0.33.0",
+        "22.04",
+        "3.10",
+        "4390",
+        "4802",
+        "4953",
+        "4968",
+        "4972",
+        "4991",
+        "always",
+        "automatic"
+      ],
+      "urls": [
+        "https://github.com/ml-explore/mlx/releases/tag/v0.33.0"
+      ],
+      "sources": [
+        "MLX releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "why-ai-is-leaving-some-behind-and-how-to-fix-it",
+      "title": "Why some organizations pull ahead with AI while others stall",
+      "date": "2026-12-19",
+      "logged_at": "2026-12-19T13:48:36+00:00",
+      "terms": [
+        "leaving",
+        "fix",
+        "approach",
+        "average",
+        "essay",
+        "flatten",
+        "frontiers",
+        "nadella",
+        "organizations",
+        "pulling",
+        "satya",
+        "ahead"
+      ],
+      "urls": [
+        "https://www.youtube.com/watch?v=-mInMlAqM8M"
+      ],
+      "sources": [
+        "@AIDailyBrief"
+      ],
+      "primary": false
     }
   ]
 }

@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-18",
+  "latest": "2026-12-19",
   "days": [
+    {
+      "date": "2026-12-19",
+      "topics": [
+        "OpenAI ships GPT-Live-1.2 with full-duplex video in ChatGPT and API",
+        "Claude Code v2.1.353 makes skills from MCP servers generally available",
+        "OpenAI explains the architecture behind Intelligent UI in ChatGPT",
+        "MLX v0.33.0 adds compiler fusion, checkpointing and int8 quantized matmul",
+        "Why some organizations pull ahead with AI while others stall"
+      ]
+    },
     {
       "date": "2026-12-18",
       "topics": [
