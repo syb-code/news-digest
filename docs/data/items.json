@@ -1,6 +1,38 @@
 {
-  "generated_at": "2026-12-19T13:46:10+00:00",
+  "generated_at": "2026-12-19T20:00:22+00:00",
   "items": [
+    {
+      "id": "7a576a67496c00c691f6e0b4f55a6541",
+      "title": "How AI Acceleration Heals the World",
+      "url": "https://www.youtube.com/watch?v=36pzvQzuV1k",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-19T16:12:31+00:00",
+      "first_seen": "2026-12-19T20:00:22+00:00",
+      "summary": "The case for AI acceleration is getting a boost from biology, where Anthropic's agents are now surfacing research ideas that scientists can test in the lab. NLW breaks down Claude Conjectures, the $100 million grant program behind it, and the debate over verification...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
+    {
+      "id": "b5b030a06c12e56675aba2e8091805ae",
+      "title": "🧠 Community Wisdom: Taming AI-generated sprawl, dealing with AI career anxiety, breaking into PM from a non-PM role, drawing the line on business-built tools, and more",
+      "url": "https://www.lennysnewsletter.com/p/community-wisdom-taming-ai-generated",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-19T16:10:03+00:00",
+      "first_seen": "2026-12-19T20:00:22+00:00",
+      "summary": "Community Wisdom 310",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "highlight"
+    },
     {
       "id": "08ef802e19e88b37d757373de1015255",
       "title": "Why AI is Leaving Some Behind And How to Fix It",
@@ -544,22 +576,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "47ec2dac6f26916f5e50ad5dc1c9e155",
-      "title": "Bezos is Back with America's Best Open AI Model",
-      "url": "https://www.youtube.com/watch?v=GtCCv2s5TD4",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-12-02T20:52:47+00:00",
-      "first_seen": "2026-12-03T13:46:04+00:00",
-      "summary": "Amazon has entered the open model race with Ergo, announced by Jeff Bezos and billed as the strongest US open weight model yet. NLW breaks down the benchmarks, the early reviews, and why enterprises wanting control over costs and data could make this release matter far beyond...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "75d9f00565f925bca2a59fe37f19b848",
       "title": "Be brief. Be brilliant. Be gone.",
       "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
@@ -741,20 +757,6 @@
       "themes": [
         "AI/ML"
       ],
-      "bucket": "highlight"
-    },
-    {
-      "id": "7539044b1be47321321b40858ae2e815",
-      "title": "OpenClaw for executives: Automate every 1% annoyance | Ankit Maheshwari (Innovaccer)",
-      "url": "https://www.lennysnewsletter.com/p/openclaw-for-executives-automate",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-23T13:04:43+00:00",
-      "first_seen": "2026-11-23T13:46:15+00:00",
-      "summary": "Watch now (31 mins) | 🎙️ Ankit Maheshwari (CTO, Innovaccer) walks me through the OpenClaw Jarvis he runs on a Mac Mini to clear every 1% annoyance in his life",
-      "read_minutes": 2,
-      "duration_sec": null,
-      "themes": [],
       "bucket": "highlight"
     },
     {
