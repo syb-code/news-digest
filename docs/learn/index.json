@@ -1,6 +1,15 @@
 {
-  "latest": "2026-12-19",
+  "latest": "2026-12-20",
   "days": [
+    {
+      "date": "2026-12-20",
+      "topics": [
+        "Ollama v0.40.25 adds Mistral 5 on MLX and tightens tokenization",
+        "Ollama release candidate adds Muse Glimmer 1.5 on MLX",
+        "llama.cpp re-quantizes IQ2_XS weights to Q8_0 on CUDA load",
+        "Lenny's community discusses AI sprawl and AI career anxiety"
+      ]
+    },
     {
       "date": "2026-12-19",
       "topics": [

@@ -5163,6 +5163,114 @@
         "@AIDailyBrief"
       ],
       "primary": false
+    },
+    {
+      "id": "b13548-cuda-mmq-re-quant-iq2-xs-to-q8-0-on-load-35243",
+      "title": "llama.cpp re-quantizes IQ2_XS weights to Q8_0 on CUDA load",
+      "date": "2026-12-20",
+      "logged_at": "2026-12-20T13:47:47+00:00",
+      "terms": [
+        "35243",
+        "b13548",
+        "iq2",
+        "load",
+        "mmq",
+        "q8",
+        "q80",
+        "quant",
+        "cuda",
+        "byte",
+        "c2",
+        "document"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13548"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "community-wisdom-taming-ai-generated-sprawl-dealing-with-ai",
+      "title": "Lenny's community discusses AI sprawl and AI career anxiety",
+      "date": "2026-12-20",
+      "logged_at": "2026-12-20T13:47:47+00:00",
+      "terms": [
+        "breaking",
+        "business",
+        "dealing",
+        "generated",
+        "line",
+        "sprawl",
+        "taming",
+        "anxiety",
+        "career",
+        "drawing",
+        "tools",
+        "non"
+      ],
+      "urls": [
+        "https://www.lennysnewsletter.com/p/community-wisdom-taming-ai-generated"
+      ],
+      "sources": [
+        "Lenny’s Newsletter (Substack)"
+      ],
+      "primary": false
+    },
+    {
+      "id": "ollama-releases-v0-40-25",
+      "title": "Ollama v0.40.25 adds Mistral 5 on MLX and tightens tokenization",
+      "date": "2026-12-20",
+      "logged_at": "2026-12-20T13:47:47+00:00",
+      "terms": [
+        "ollama",
+        "v0.40.25",
+        "20590",
+        "20649",
+        "20661",
+        "20662",
+        "20676",
+        "b13494",
+        "browser",
+        "brucemacd",
+        "bump",
+        "changelog"
+      ],
+      "urls": [
+        "https://github.com/ollama/ollama/releases/tag/v0.40.25"
+      ],
+      "sources": [
+        "Ollama releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "v0-40-25-rc0-add-muse-glimmer-1-5-20680",
+      "title": "Ollama release candidate adds Muse Glimmer 1.5 on MLX",
+      "date": "2026-12-20",
+      "logged_at": "2026-12-20T13:47:47+00:00",
+      "terms": [
+        "1.5",
+        "20680",
+        "glimmer1.5",
+        "rc0",
+        "v0.40.25",
+        "glimmer",
+        "muse",
+        "add",
+        "budgets",
+        "checkpoint",
+        "compare",
+        "cover"
+      ],
+      "urls": [
+        "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0"
+      ],
+      "sources": [
+        "Ollama releases"
+      ],
+      "primary": true
     }
   ]
 }

@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T13:46:37+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 3352,
+    "output_tokens": 4717,
+    "cost_usd": 0.107748
+  },
+  "email_summary": "Today: Ollama v0.40.25 adds MLX support for NemoChonk (Mistral 5) and Muse Glimmer 1.5, plus a control token tokenization fix. llama.cpp b13548 re-quantizes IQ2_XS weights to Q8_0 on load for its CUDA matrix path. Off lane, Lenny's community thread covers AI-generated sprawl and AI career anxiety.",
+  "topics": [
+    {
+      "id": "ollama-releases-v0-40-25",
+      "title": "Ollama v0.40.25 adds Mistral 5 on MLX and tightens tokenization",
+      "lanes": [
+        "Local inference",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "Ollama published release v0.40.25 on December 19, 2026. The release notes are a short changelog of merged pull requests, so the detail here is limited to their titles.\n\nMost of the changes land in mlxrunner, the part of Ollama that runs models through Apple's MLX framework on Apple silicon. Contributor jaingaurav merged three of them. The first, #20590, lets the runner draft the next block behind a lone verification. That wording points to speculative decoding: the runner proposes the next tokens while the previous draft is still being checked, which should cut idle time. The notes do not include benchmarks. The second, #20649, adds a model called NemoChonk, labeled Mistral 5, with quantized trunk import. That suggests the main body of the model can be brought in already quantized rather than converted after download. The third, #20661, changes the tokenizer so that message text which happens to spell a control token is tokenized as plain text.\n\nOutside MLX, BruceMacD's #20662 stops Ollama from trying to open a browser for sign-in on headless Linux. pdevine bumped the bundled llama.cpp to build b13494 in #20676 and added a model called muse-glimmer-1.5 in #20680, which has its own release candidate covered in the next topic.\n\nThe changelog link compares v0.40.24 with v0.40.25-rc0. That suggests the final release matches its release candidate, but the notes do not say so directly. There is only one source, the release page, and no outside testing yet.",
+      "why_it_matters": "If you run local models on a Mac, this release is the one to update to. Pipelined drafting in mlxrunner is the kind of change that shows up as more tokens per second without a new model or new hardware. Measure it yourself. Run the same prompt set before and after the update and record tokens per second and time to first token, because the notes give no numbers.\n\nThe control token fix matters more than it looks. If user text or retrieved documents contain strings like special start or end markers and those get tokenized as real control tokens, an attacker can break a conversation's structure. Treating them as text closes that kind of injection at the tokenizer level. If you pipe untrusted content such as web pages, emails or tickets into a local model, upgrade and add a test case that pastes control token strings into a user message and confirms the model treats them as text.\n\nNemoChonk (Mistral 5) with quantized import is worth watching for the frontier models lane. It brings a new Mistral generation into the local toolchain, and if quantized import works it could lower the disk and memory cost of trying it. The headless sign-in fix is a small but real gain if you run Ollama on servers or in CI.",
+      "read_first": [
+        {
+          "title": "Ollama releases: v0.40.25",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+          "source": "Ollama releases",
+          "why": "It is the primary changelog and links each pull request, so you can open #20590 and #20661 to see exactly what changed."
+        }
+      ],
+      "open_question": "How large is the real speedup from pipelined drafting on common Apple silicon machines, and does it hold for long outputs and tool calling, not only short completions?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 6,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "v0-40-25-rc0-add-muse-glimmer-1-5-20680",
+      "title": "Ollama release candidate adds Muse Glimmer 1.5 on MLX",
+      "lanes": [
+        "Local inference",
+        "Best practices"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 19, 2026, Ollama tagged v0.40.25-rc0, a release candidate whose headline change is pull request #20680, Add muse-glimmer-1.5. The same change appears in the final v0.40.25 notes. The release candidate notes are short, but they say more about how the model was wired in than about the model itself.\n\nAccording to the notes, mlxrunner, Ollama's runner for Apple's MLX framework, now supports Muse Glimmer 1.5. The integration does several things. It normalizes Hugging Face embeddings after lookup. It uses split-half RoPE, a variant of rotary position encoding, for both text and vision. That means the model takes images as well as text. It respects the checkpoint's vision position indexing flag while keeping the original flat checkpoint layout, so the published weights are used as they are rather than reorganized.\n\nOn the prompt side, Ollama selects a dedicated Glimmer 1.5 renderer when requests use numeric reasoning budgets and tool history. That suggests the model accepts a numeric limit on how much it reasons and supports tool calling across turns. Finally, the change adds tests that cover both checkpoint layouts and compare Ollama's rendered prompts against the publisher's own template.\n\nThe items say nothing about who publishes Muse Glimmer 1.5, its size, its license or its benchmark results. There is one source, the release page, and no independent evaluation. Treat any claims about quality as unknown for now.",
+      "why_it_matters": "The most useful lesson here is in the testing, not the model. Comparing rendered prompts with the publisher's template is a practice every team running open weights should copy. Many quiet quality drops in local models come from chat templates that differ slightly from what the model was trained on: a missing system marker, tool results in the wrong place, or reasoning settings ignored. The model still answers, just worse, and nobody notices.\n\nIf you serve open models through Ollama, llama.cpp, vLLM or your own stack, add a check that renders a few fixed conversations through your pipeline and through the model's official template, then diffs the output. Include a tool call turn and a reasoning budget setting, since those are where templates usually diverge.\n\nFor the local inference lane, a multimodal model with numeric reasoning budgets and tool history support is a candidate for local agent experiments, where you want to cap thinking time per step. Before relying on it, pull it once the final release is out and run your own small eval on the tasks you care about, because the notes give no quality data at all.",
+      "read_first": [
+        {
+          "title": "v0.40.25-rc0: Add muse-glimmer-1.5 (#20680)",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0",
+          "source": "Ollama releases",
+          "why": "It holds the detailed integration notes for Muse Glimmer 1.5, including the template comparison approach worth copying."
+        }
+      ],
+      "open_question": "How does Muse Glimmer 1.5 behave under tight numeric reasoning budgets, and does quality fall off sharply or gradually as the budget shrinks?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "b13548-cuda-mmq-re-quant-iq2-xs-to-q8-0-on-load-35243",
+      "title": "llama.cpp re-quantizes IQ2_XS weights to Q8_0 on CUDA load",
+      "lanes": [
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "llama.cpp published build b13548 on December 20, 2026, from pull request #35243. The change affects the CUDA backend and models stored in IQ2_XS, one of llama.cpp's very low bit quantization formats, which uses roughly two bits per weight.\n\nThe release notes list three pieces. First, on CUDA, IQ2_XS weights are now re-quantized to Q8_0 when the model loads, for the MMQ MMA path. MMQ is llama.cpp's quantized matrix multiplication code, and the MMA path uses the tensor core instructions on newer NVIDIA GPUs. Second, the pull request documents the byte permutation data layout of IQ2_XS inside MMQ. Third, the Q8_0 repacking uses c=2, described as the exact maximum per sub-block, which appears to be a choice about how scales are computed so the conversion loses as little precision as possible.\n\nThe notes do not give performance numbers, memory figures or accuracy comparisons. They do not say which GPU generations take the MMA path. Read plainly, the trade is clear. The file on disk stays small, at two bits per weight, but the GPU copy is expanded to eight bit, which costs more VRAM and likely speeds up the matrix multiplications. Confirm that in the pull request before relying on it.\n\nOne link to the Ollama topics: Ollama v0.40.25 bumped its bundled llama.cpp to b13494, which comes before b13548. So this change is probably not in current Ollama yet.",
+      "why_it_matters": "IQ2_XS is what people use to squeeze a large model onto a GPU that would not otherwise hold it. If this change trades VRAM for speed, it could change that math. A model that just fit in IQ2_XS might no longer fit after expansion, or it might run noticeably faster if you have headroom. Either way, your old assumptions about fit and speed need a fresh check.\n\nIf you run IQ2_XS models on NVIDIA hardware, test b13548 directly. Record VRAM use after load, prompt processing speed and generation speed, and compare with an earlier build. Use llama-bench for repeatable numbers. Also check output quality on a few fixed prompts, since re-quantizing from two bit to eight bit should not add error but the conversion is new code.\n\nIf you mainly use Ollama, note that its bundled llama.cpp lags upstream. When the next Ollama release bumps past b13548, watch for changes in memory use on low bit models. For the efficiency lane, the pattern is worth knowing on its own: store weights compactly and expand them on load to a format the fast kernels handle well.",
+      "read_first": [
+        {
+          "title": "b13548: CUDA: MMQ re-quant iq2_xs to q8_0 on load (#35243)",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13548",
+          "source": "llama.cpp releases",
+          "why": "It is the only source and links to pull request #35243, where any benchmarks and memory tradeoffs should be discussed."
+        }
+      ],
+      "open_question": "Will llama.cpp make the re-quantize on load path optional, so users short on VRAM can keep the compact IQ2_XS layout at the cost of speed?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 1,
+        "score": 2.9
+      }
+    },
+    {
+      "id": "community-wisdom-taming-ai-generated-sprawl-dealing-with-ai",
+      "title": "Lenny's community discusses AI sprawl and AI career anxiety",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "Lenny's Newsletter published issue 310 of its Community Wisdom series on December 19, 2026. The series collects discussions from the newsletter's member community, mostly product managers and people who build products.\n\nThe only information in the feed is the title and the label Community Wisdom 310. The title lists the themes covered. Taming AI-generated sprawl. Dealing with AI career anxiety. Breaking into product management from a non-PM role. Drawing the line on business-built tools. It also says there is more.\n\nThe feed summary contains no quotes, advice or conclusions, so this briefing cannot say what the community recommended on any of these points. Anything more would be guessing. What the title does show is which problems practitioners are raising right now. On the first theme, AI-generated sprawl, the title alone does not say whether it means code, documents, internal apps or something else; all are plausible. Business-built tools likely refers to software built by people outside engineering, often with AI help, and the question of where a company should draw the line on what they ship. The career anxiety thread reflects ongoing worry about how AI changes product and engineering roles.\n\nThis is a single, non-primary source. It is off the reader's usual lanes and was included to widen the view rather than to report a release or a result.",
+      "why_it_matters": "Even with thin detail, the themes touch your work as a builder. Sprawl is the hidden cost of cheap generation. When agents and assistants make it easy to produce code, docs, dashboards and small internal tools, the bottleneck moves to review, ownership and deletion. If your team uses coding agents, it is worth checking now how much generated output nobody owns: scripts that run once, duplicated helpers, prompts copied between repositories, internal apps with no maintainer.\n\nA practical step is to set a simple rule for anything AI-built that others depend on. It needs a named owner, a short note on what it does, and a date to review or retire it. The same idea answers the business-built tools question. Let non-engineers build freely for personal use, but require review once a tool touches customer data, money or other teams.\n\nThe career anxiety thread is a reminder that rollout is also a people problem. Teams adopt AI tools faster when people see how their own judgment still matters. Read the post for how peers are handling these lines in practice.",
+      "read_first": [
+        {
+          "title": "🧠 Community Wisdom: Taming AI-generated sprawl, dealing with AI career anxiety, breaking into PM from a non-PM role, drawing the line on business-built tools, and more",
+          "url": "https://www.lennysnewsletter.com/p/community-wisdom-taming-ai-generated",
+          "source": "Lenny’s Newsletter (Substack)",
+          "why": "The feed gives only the title, so the post itself is the only way to see what practitioners actually recommend."
+        }
+      ],
+      "open_question": "As AI makes building cheap, who in a team should own deciding what gets deleted, and how do you make retiring generated work as easy as creating it?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}

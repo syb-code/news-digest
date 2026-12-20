@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T20:00:22+00:00",
+  "generated_at": "2026-12-20T13:46:06+00:00",
   "items": [
     {
       "id": "7a576a67496c00c691f6e0b4f55a6541",
@@ -784,12 +784,12 @@
       "published": "2026-11-21T08:41:43+00:00",
       "first_seen": "2026-11-21T13:46:04+00:00",
       "summary": "Anthropic's $81B IPO, AI stocks enter a correction, Huang resigns from Nvidia, Trump and Xi agree on military AI",
-      "read_minutes": 14,
+      "read_minutes": 1,
       "duration_sec": null,
       "themes": [
         "AI/ML"
       ],
-      "bucket": "deeper"
+      "bucket": "highlight"
     },
     {
       "id": "3ccaf51caf44ac97f35e0ee73468ae16",
