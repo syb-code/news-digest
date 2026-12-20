@@ -1,6 +1,23 @@
 {
-  "generated_at": "2026-12-20T13:46:06+00:00",
+  "generated_at": "2026-12-20T20:00:25+00:00",
   "items": [
+    {
+      "id": "a9e071d90e5d1753560edc48b72d71c6",
+      "title": "Can AI Hack Bitcoin? Delphi's Head of Research Is Worried",
+      "url": "https://www.youtube.com/watch?v=kLhGZeJR6B0",
+      "source": "@Monetary-Matters",
+      "source_type": "youtube",
+      "published": "2026-12-20T17:30:19+00:00",
+      "first_seen": "2026-12-20T20:00:25+00:00",
+      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya's LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Delphi Digital's market strategists Scott Freeman and Will Clemente and head of research Ceteris join...",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML",
+        "Crypto"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "7a576a67496c00c691f6e0b4f55a6541",
       "title": "How AI Acceleration Heals the World",
@@ -892,22 +909,6 @@
         "AI/ML"
       ],
       "bucket": "highlight"
-    },
-    {
-      "id": "310c75583506cf6bd152bbbad0ca4c65",
-      "title": "AI is Heading for a Massive Oversupply: Top Hedge Fund Manager’s Prediction | David Orr",
-      "url": "https://www.youtube.com/watch?v=w7Lc5Iyg-To",
-      "source": "@Monetary-Matters",
-      "source_type": "youtube",
-      "published": "2026-11-11T13:13:08+00:00",
-      "first_seen": "2026-11-11T13:13:08+00:00",
-      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ In this episode of Other People's Money, Max Wiethe sits down with Militia Capital founder David Orr to...",
-      "read_minutes": 3,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
     },
     {
       "id": "a2ea674d5f48cb218c1adfb86c0417bb",
