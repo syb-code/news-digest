@@ -5271,6 +5271,96 @@
         "Ollama releases"
       ],
       "primary": true
+    },
+    {
+      "id": "credit-is-flashing-2018-is-bitcoin-cooked-delphi-digital",
+      "title": "Delphi Digital asks if credit signals echo 2018 for Bitcoin",
+      "date": "2026-12-21",
+      "logged_at": "2026-12-21T13:48:14+00:00",
+      "terms": [
+        "bitcoin",
+        "credit",
+        "delphi",
+        "digital",
+        "flashing",
+        "cooked",
+        "ceteris",
+        "clemente",
+        "freeman",
+        "join",
+        "scott",
+        "strategists"
+      ],
+      "urls": [
+        "https://www.youtube.com/watch?v=kLhGZeJR6B0"
+      ],
+      "sources": [
+        "@Monetary-Matters"
+      ],
+      "primary": false
+    },
+    {
+      "id": "openai-codex-releases-0-180-0-alpha-12",
+      "title": "Codex ships five alpha builds of version 0.180.0 in two days",
+      "date": "2026-12-21",
+      "logged_at": "2026-12-21T13:48:14+00:00",
+      "terms": [
+        "0.180.0",
+        "releases0.180.0",
+        "codex",
+        "alpha.12",
+        "alpha.13",
+        "alpha.14",
+        "alpha.15",
+        "alpha.16"
+      ],
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.12",
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.13",
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.14",
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.15",
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.16"
+      ],
+      "sources": [
+        "OpenAI Codex releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "rust-v0-180-0-alpha-11",
+      "title": "Codex 0.180.0-alpha.11 opens the latest burst of prerelease builds",
+      "date": "2026-12-21",
+      "logged_at": "2026-12-21T13:48:14+00:00",
+      "terms": [
+        "alpha.11",
+        "rust",
+        "v0.180.0"
+      ],
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.11"
+      ],
+      "sources": [
+        "OpenAI Codex releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "rust-v0-180-0-alpha-17",
+      "title": "Codex 0.180.0-alpha.17 is the newest build in a fast series",
+      "date": "2026-12-21",
+      "logged_at": "2026-12-21T13:48:14+00:00",
+      "terms": [
+        "alpha.17",
+        "rust",
+        "v0.180.0"
+      ],
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.17"
+      ],
+      "sources": [
+        "OpenAI Codex releases"
+      ],
+      "primary": true
     }
   ]
 }

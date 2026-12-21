@@ -1,6 +1,15 @@
 {
-  "latest": "2026-12-20",
+  "latest": "2026-12-21",
   "days": [
+    {
+      "date": "2026-12-21",
+      "topics": [
+        "Codex ships five alpha builds of version 0.180.0 in two days",
+        "Codex 0.180.0-alpha.11 opens the latest burst of prerelease builds",
+        "Codex 0.180.0-alpha.17 is the newest build in a fast series",
+        "Delphi Digital asks if credit signals echo 2018 for Bitcoin"
+      ]
+    },
     {
       "date": "2026-12-20",
       "topics": [
