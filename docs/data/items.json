@@ -1,6 +1,38 @@
 {
-  "generated_at": "2026-12-22T13:46:09+00:00",
+  "generated_at": "2026-12-22T20:00:23+00:00",
   "items": [
+    {
+      "id": "fb04caf62d65a6387ecdc3a9e65c4e22",
+      "title": "The AI Biotech Bubble Is Forming (Here’s What’s Actually Real) | Dr. Jay Rao | Integral Health",
+      "url": "https://www.youtube.com/watch?v=J03WRERMX5g",
+      "source": "@Monetary-Matters",
+      "source_type": "youtube",
+      "published": "2026-12-22T14:00:14+00:00",
+      "first_seen": "2026-12-22T20:00:23+00:00",
+      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Dr. Jay Rao, CIO and founder of the $1.8 billion healthcare-focused investment manager Integral Health...",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
+    {
+      "id": "27d29afdc6a7bfc69def2a28919b7771",
+      "title": "Outrage at Anthropic's Newest Policy",
+      "url": "https://www.youtube.com/watch?v=0zBgjItYKOI",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-22T13:35:04+00:00",
+      "first_seen": "2026-12-22T20:00:23+00:00",
+      "summary": "The AI Daily Brief helps you understand the most important news and discussions in AI. Subscribe to the podcast version of The AI Daily Brief wherever you listen: https://pod.link/1680633614 Get it ad free at http://patreon.com/aidailybrief Learn more about the show...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "31711687e9c641c6159ca4074667bc35",
       "title": "Why AI is creating a boom of new artists | Inside the next creator economy",
@@ -46,6 +78,22 @@
       "duration_sec": null,
       "themes": [],
       "bucket": "highlight"
+    },
+    {
+      "id": "7867c2f5746b395659704a38ddd46872",
+      "title": "12 Ways Real People Are Using AI",
+      "url": "https://www.youtube.com/watch?v=37IV_gAraek",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-21T19:30:08+00:00",
+      "first_seen": "2026-12-22T20:00:23+00:00",
+      "summary": "Real people across schools, trades, hospitals, and small studios are building their own AI tools, and the mistakes made along the way carry the most useful lessons. NLW breaks down 12 case studies from the AIDB community, from a school superintendent's behavior app to a...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
     },
     {
       "id": "a9e071d90e5d1753560edc48b72d71c6",
@@ -592,38 +640,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "f1105f6dbf7cb4f9b56391c57e1e7e45",
-      "title": "Why OpenAI and Anthropic Must Release Their Secret Models",
-      "url": "https://www.youtube.com/watch?v=n9X9Lbudu9M",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-12-03T21:06:15+00:00",
-      "first_seen": "2026-12-04T13:46:03+00:00",
-      "summary": "The AI Daily Brief helps you understand the most important news and discussions in AI. Subscribe to the podcast version of The AI Daily Brief wherever you listen: https://pod.link/1680633614 Get it ad free at http://patreon.com/aidailybrief Learn more about the show...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
-      "id": "294109a938ee21c25c88797f8a7ec8c9",
-      "title": "How People Are Using AI to Build Personal Software",
-      "url": "https://www.youtube.com/watch?v=Ibq4998Mujs",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-12-03T13:30:11+00:00",
-      "first_seen": "2026-12-03T13:46:04+00:00",
-      "summary": "People are using AI to build software that fits the way they work, from a CRM that updates itself from emails and meetings to a studio built around a single podcast. Drawing on 14 real-world examples, NLW explains how to spot a recurring task worth building a tool around and...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "20582dfa6a488dc716701550de79d0f6",
       "title": "How This Hedge Fund Manager Who’s Crushed the Market is Navigating Insane Factor Volatility",
       "url": "https://www.youtube.com/watch?v=uY6kvL-lU0Y",
@@ -863,20 +879,6 @@
       "themes": [
         "AI/ML"
       ],
-      "bucket": "deeper"
-    },
-    {
-      "id": "c9ef94e73692db9ee84ff054754b2b51",
-      "title": "OTC Markets CEO: “Capital Formation Is Broken” | Cromwell Coulson",
-      "url": "https://www.youtube.com/watch?v=8dmI6LkStH0",
-      "source": "@Monetary-Matters",
-      "source_type": "youtube",
-      "published": "2026-11-14T16:45:41+00:00",
-      "first_seen": "2026-11-14T20:00:16+00:00",
-      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Cromwell Coulson, CEO of OTC Markets Group (OTCM), joins Jack to explain how the over-the-counter...",
-      "read_minutes": 3,
-      "duration_sec": null,
-      "themes": [],
       "bucket": "deeper"
     },
     {
