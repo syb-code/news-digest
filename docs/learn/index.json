@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-21",
+  "latest": "2026-12-22",
   "days": [
+    {
+      "date": "2026-12-22",
+      "topics": [
+        "Claude Opus 5.6 and Sonnet 5.6 ship, with a usage controversy",
+        "Verified agent output can still fail; calibrate against human experts",
+        "Prompting a small robot from simulation to Jetson hardware",
+        "One GPT-6.3 Astra agent controls humanoids and wheeled robots",
+        "Suno's product chief on AI and a new wave of artists"
+      ]
+    },
     {
       "date": "2026-12-21",
       "topics": [

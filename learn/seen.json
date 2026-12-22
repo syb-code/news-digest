@@ -5361,6 +5361,152 @@
         "OpenAI Codex releases"
       ],
       "primary": true
+    },
+    {
+      "id": "a-cross-embodiment-agent-for-humanoid-loco-manipulation",
+      "title": "One GPT-6.3 Astra agent controls humanoids and wheeled robots",
+      "date": "2026-12-22",
+      "logged_at": "2026-12-22T13:48:19+00:00",
+      "terms": [
+        "embodiment",
+        "loco",
+        "humanoid",
+        "cross",
+        "manipulation",
+        "145",
+        "49.66",
+        "across10",
+        "bipedal",
+        "budgets",
+        "coordinates",
+        "differ"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.35138v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "beyonddrc-stress-testing-llm-agents-against-human-experts",
+      "title": "Verified agent output can still fail; calibrate against human experts",
+      "date": "2026-12-22",
+      "logged_at": "2026-12-22T13:48:19+00:00",
+      "terms": [
+        "experts",
+        "human",
+        "llm",
+        "analog",
+        "beyonddrc",
+        "calibrate",
+        "evaluation",
+        "stress",
+        "agentcore",
+        "dataset",
+        "judges",
+        "layout"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.35410v1",
+        "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/"
+      ],
+      "sources": [
+        "AWS machine learning blog",
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "from-prompt-to-action-agentic-control-of-microduck-in-isaac",
+      "title": "Prompting a small robot from simulation to Jetson hardware",
+      "date": "2026-12-22",
+      "logged_at": "2026-12-22T13:48:19+00:00",
+      "terms": [
+        "action",
+        "agentic",
+        "cognitive",
+        "datadriven",
+        "governed",
+        "isaac",
+        "jetson",
+        "microduck",
+        "microservice",
+        "orin",
+        "sim",
+        "twins"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.35342v1",
+        "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
+      ],
+      "sources": [
+        "Hugging Face blog",
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws",
+      "title": "Claude Opus 5.6 and Sonnet 5.6 ship, with a usage controversy",
+      "date": "2026-12-22",
+      "logged_at": "2026-12-22T13:48:19+00:00",
+      "terms": [
+        "sonnet",
+        "5.6",
+        "opus",
+        "opus5.6",
+        "sonnet5.6",
+        "review",
+        "taste",
+        "great",
+        "work",
+        "anthropic",
+        "ainews",
+        "claude5.6"
+      ],
+      "urls": [
+        "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+        "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+        "https://www.lennysnewsletter.com/p/how-i-ai-opus-56-and-sonnet-56-review",
+        "https://www.lennysnewsletter.com/p/opus-56-sonnet-great-code-bad-ideas",
+        "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+      ],
+      "sources": [
+        "AWS machine learning blog",
+        "Latent Space",
+        "Lenny’s Newsletter (Substack)",
+        "Simon Willison"
+      ],
+      "primary": true
+    },
+    {
+      "id": "why-ai-is-creating-a-boom-of-new-artists-inside-the-next",
+      "title": "Suno's product chief on AI and a new wave of artists",
+      "date": "2026-12-22",
+      "logged_at": "2026-12-22T13:48:19+00:00",
+      "terms": [
+        "artists",
+        "creating",
+        "creator",
+        "boom",
+        "economy",
+        "brody",
+        "compounds",
+        "cpo",
+        "demand",
+        "flywheel",
+        "music",
+        "retention"
+      ],
+      "urls": [
+        "https://www.lennysnewsletter.com/p/why-ai-is-creating-a-boom-of-new"
+      ],
+      "sources": [
+        "Lenny’s Newsletter (Substack)"
+      ],
+      "primary": false
     }
   ]
 }
