@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-23T13:46:08+00:00",
+  "generated_at": "2026-12-23T20:00:27+00:00",
   "items": [
+    {
+      "id": "f5f1240a71dd3a732fb4152b589b4ef5",
+      "title": "The Fed Isn't Close to Done Hiking Rates (60+ Years of Evidence) | Aahan Menon",
+      "url": "https://www.youtube.com/watch?v=rbdwaIhLT8k",
+      "source": "@Monetary-Matters",
+      "source_type": "youtube",
+      "published": "2026-12-23T18:30:01+00:00",
+      "first_seen": "2026-12-23T20:00:27+00:00",
+      "summary": "20% discounted access on annual subscriptions to Prometheus Macro Substack through end of year: https://www.prometheus-macro.com/7cb0d4fc This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya's LENS ETF, their full data and comparison, including...",
+      "read_minutes": 4,
+      "duration_sec": null,
+      "themes": [
+        "Macro/Fed"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "4902ef063eed3b73b2266792cded54c0",
       "title": "How Microsoft fixed Copilot, and why context beats smarter models | Jacob Andreou (Microsoft)",
@@ -863,22 +879,6 @@
       "read_minutes": 3,
       "duration_sec": null,
       "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "91f70b7d93b6562e47acaccdff7e1cec",
-      "title": "The Bond Squeeze’s Consequences for Stocks, Gold, and AI | Jan van Eck",
-      "url": "https://www.youtube.com/watch?v=X7Bw1_nzatI",
-      "source": "@Monetary-Matters",
-      "source_type": "youtube",
-      "published": "2026-11-15T19:27:32+00:00",
-      "first_seen": "2026-11-15T20:00:26+00:00",
-      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ VanEck CEO Jan van Eck joins Monetary Matters to walk through his firm’s Q4 outlook, “The Bond...",
-      "read_minutes": 4,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
       "bucket": "deeper"
     },
     {
