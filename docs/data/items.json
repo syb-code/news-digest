@@ -1,6 +1,52 @@
 {
-  "generated_at": "2026-12-22T20:00:23+00:00",
+  "generated_at": "2026-12-23T13:46:08+00:00",
   "items": [
+    {
+      "id": "4902ef063eed3b73b2266792cded54c0",
+      "title": "How Microsoft fixed Copilot, and why context beats smarter models | Jacob Andreou (Microsoft)",
+      "url": "https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-23T13:02:43+00:00",
+      "first_seen": "2026-12-23T13:46:08+00:00",
+      "summary": "Watch now (20 mins) | 🎙️ Jacob Andreou (Microsoft) shows how his team turned Copilot around and why context, not smarter models, makes AI useful at work",
+      "read_minutes": 2,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "highlight"
+    },
+    {
+      "id": "bc506ece326b6eaa1f2c221cd2a01900",
+      "title": "Opus 5.6's Powerful Mixed-Bag",
+      "url": "https://www.youtube.com/watch?v=lUzcXzdtUBE",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-23T12:44:23+00:00",
+      "first_seen": "2026-12-23T13:46:08+00:00",
+      "summary": "Claude Opus 5.6 tops every major benchmark, yet the first reactions are split between one-shot brilliance and frustration over slow runs, flat writing, and tighter guardrails. NLW breaks down the benchmark results, early reviews from Every, Claire Vo, Matthew Berman, and Matt...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [],
+      "bucket": "deeper"
+    },
+    {
+      "id": "7867c2f5746b395659704a38ddd46872",
+      "title": "12 Ways Real People Are Using AI",
+      "url": "https://www.youtube.com/watch?v=37IV_gAraek",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-22T20:30:10+00:00",
+      "first_seen": "2026-12-22T20:00:23+00:00",
+      "summary": "Real people across schools, trades, hospitals, and small studios are building their own AI tools, and the mistakes made along the way carry the most useful lessons. NLW breaks down 12 case studies from the AIDB community, from a school superintendent's behavior app to a...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "fb04caf62d65a6387ecdc3a9e65c4e22",
       "title": "The AI Biotech Bubble Is Forming (Here’s What’s Actually Real) | Dr. Jay Rao | Integral Health",
@@ -78,22 +124,6 @@
       "duration_sec": null,
       "themes": [],
       "bucket": "highlight"
-    },
-    {
-      "id": "7867c2f5746b395659704a38ddd46872",
-      "title": "12 Ways Real People Are Using AI",
-      "url": "https://www.youtube.com/watch?v=37IV_gAraek",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-12-21T19:30:08+00:00",
-      "first_seen": "2026-12-22T20:00:23+00:00",
-      "summary": "Real people across schools, trades, hospitals, and small studios are building their own AI tools, and the mistakes made along the way carry the most useful lessons. NLW breaks down 12 case studies from the AIDB community, from a school superintendent's behavior app to a...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
     },
     {
       "id": "a9e071d90e5d1753560edc48b72d71c6",
@@ -610,22 +640,6 @@
       "bucket": "highlight"
     },
     {
-      "id": "8b1979b8fb807b85110514ebb53f393e",
-      "title": "AI Cryptography Threat",
-      "url": "https://www.youtube.com/watch?v=hYZuc-i-7Js",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-12-05T00:34:50+00:00",
-      "first_seen": "2026-12-05T13:46:05+00:00",
-      "summary": "The AI Daily Brief helps you understand the most important news and discussions in AI. Subscribe to the podcast version of The AI Daily Brief wherever you listen: https://pod.link/1680633614 Get it ad free at http://patreon.com/aidailybrief Learn more about the show...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "39ad0f26d7f03f91eedd00465c305445",
       "title": "Deep Learning Weekly: Issue 484",
       "url": "https://www.deeplearningweekly.com/p/deep-learning-weekly-issue-484",
@@ -743,20 +757,6 @@
       "duration_sec": null,
       "themes": [],
       "bucket": "deeper"
-    },
-    {
-      "id": "943a9a7c7a458968e0507cf35e840a65",
-      "title": "Coding is solved—now what do we do? | Simon Willison",
-      "url": "https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-29T13:31:32+00:00",
-      "first_seen": "2026-11-29T13:46:03+00:00",
-      "summary": "Listen now (74 mins) | Simon Willison on what it feels like to be a working engineer at the end of 2026",
-      "read_minutes": 3,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "highlight"
     },
     {
       "id": "4e75ae978c38d487434378e7c9be0da1",

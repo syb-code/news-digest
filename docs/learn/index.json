@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-22",
+  "latest": "2026-12-23",
   "days": [
+    {
+      "date": "2026-12-23",
+      "topics": [
+        "Claude Opus 5.6 and Sonnet 5.6 lead benchmarks, draw mixed reviews",
+        "Keeping agent improvement loops honest, from CUDA kernels to production traces",
+        "OpenAI explains how safety cases gate its training runs",
+        "AttuneKV tackles reusing cached work when agents pass messages",
+        "Twelve case studies of non-specialists building their own AI tools"
+      ]
+    },
     {
       "date": "2026-12-22",
       "topics": [

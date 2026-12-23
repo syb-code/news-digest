@@ -5507,6 +5507,148 @@
         "Lenny’s Newsletter (Substack)"
       ],
       "primary": false
+    },
+    {
+      "id": "12-ways-real-people-are-using-ai",
+      "title": "Twelve case studies of non-specialists building their own AI tools",
+      "date": "2026-12-23",
+      "logged_at": "2026-12-23T13:48:02+00:00",
+      "terms": [
+        "real",
+        "aidb",
+        "carry",
+        "hospitals",
+        "school",
+        "schools",
+        "small",
+        "studies",
+        "studios",
+        "superintendent",
+        "trades",
+        "along"
+      ],
+      "urls": [
+        "https://www.youtube.com/watch?v=37IV_gAraek"
+      ],
+      "sources": [
+        "@AIDailyBrief"
+      ],
+      "primary": false
+    },
+    {
+      "id": "ainews-claude-opus-5-6-and-sonnet-5-6-deliver-sota-llm-and",
+      "title": "Claude Opus 5.6 and Sonnet 5.6 lead benchmarks, draw mixed reviews",
+      "date": "2026-12-23",
+      "logged_at": "2026-12-23T13:48:02+00:00",
+      "terms": [
+        "opus5.6",
+        "5.6",
+        "opus",
+        "sonnet5.6",
+        "sonnet",
+        "review",
+        "taste",
+        "great",
+        "10x",
+        "bag",
+        "controversy",
+        "declaude"
+      ],
+      "urls": [
+        "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+        "https://www.lennysnewsletter.com/p/how-i-ai-opus-56-and-sonnet-56-review",
+        "https://www.lennysnewsletter.com/p/opus-56-sonnet-great-code-bad-ideas",
+        "https://www.youtube.com/watch?v=lUzcXzdtUBE"
+      ],
+      "sources": [
+        "@AIDailyBrief",
+        "Latent Space",
+        "Lenny’s Newsletter (Substack)"
+      ],
+      "primary": false
+    },
+    {
+      "id": "an-update-on-openais-approach-to-safety-cases",
+      "title": "OpenAI explains how safety cases gate its training runs",
+      "date": "2026-12-23",
+      "logged_at": "2026-12-23T13:48:02+00:00",
+      "terms": [
+        "approach",
+        "cases",
+        "safety",
+        "containment",
+        "explain",
+        "monitoring",
+        "start",
+        "assess",
+        "decide",
+        "pause",
+        "run",
+        "teams"
+      ],
+      "urls": [
+        "https://openai.com/index/openai-safety-cases-update"
+      ],
+      "sources": [
+        "OpenAI news"
+      ],
+      "primary": true
+    },
+    {
+      "id": "attunekv-receiver-aware-kv-cache-handoff-for-efficient",
+      "title": "AttuneKV tackles reusing cached work when agents pass messages",
+      "date": "2026-12-23",
+      "logged_at": "2026-12-23T13:48:02+00:00",
+      "terms": [
+        "attunekv",
+        "handoff",
+        "receiver",
+        "aware",
+        "cache",
+        "inference",
+        "efficient",
+        "multi",
+        "dependent",
+        "entries",
+        "frequently",
+        "imported"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.37607v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "lightspeed-trustworthy-feedback-for-agentic-improvement",
+      "title": "Keeping agent improvement loops honest, from CUDA kernels to production traces",
+      "date": "2026-12-23",
+      "logged_at": "2026-12-23T13:48:02+00:00",
+      "terms": [
+        "optimization",
+        "agentic",
+        "loop",
+        "closes",
+        "kernel",
+        "lightspeed",
+        "loops",
+        "sagemaker",
+        "trustworthy",
+        "zuora",
+        "feedback",
+        "production"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.37458v1",
+        "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/"
+      ],
+      "sources": [
+        "AWS machine learning blog",
+        "arXiv agents"
+      ],
+      "primary": true
     }
   ]
 }
