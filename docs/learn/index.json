@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-23",
+  "latest": "2026-12-24",
   "days": [
+    {
+      "date": "2026-12-24",
+      "topics": [
+        "Agent-Venus aims for compact agents that are capable and safe",
+        "ArgueSpark uses an LLM agent to scale student argumentation",
+        "New benchmark tests whether agents pick the right tool among twins",
+        "Amazon Bedrock AgentCore now accepts third-party guardrails",
+        "A macro podcast argues the Fed is not done hiking rates"
+      ]
+    },
     {
       "date": "2026-12-23",
       "topics": [

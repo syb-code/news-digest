@@ -5649,6 +5649,141 @@
         "arXiv agents"
       ],
       "primary": true
+    },
+    {
+      "id": "agent-venus-advancing-the-capability-safety-frontier-in",
+      "title": "Agent-Venus aims for compact agents that are capable and safe",
+      "date": "2026-12-24",
+      "logged_at": "2026-12-24T13:48:00+00:00",
+      "terms": [
+        "advancing",
+        "capability",
+        "venus",
+        "intelligence",
+        "safety",
+        "efficient",
+        "agentic",
+        "frontier",
+        "125ba6b",
+        "35ba3b",
+        "alongside",
+        "challenging"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.39625v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "arguing-with-a-peer-or-an-ai-designing-an-llm-driven",
+      "title": "ArgueSpark uses an LLM agent to scale student argumentation",
+      "date": "2026-12-24",
+      "logged_at": "2026-12-24T13:48:00+00:00",
+      "terms": [
+        "arguing",
+        "argumentation",
+        "driven",
+        "foster",
+        "peer",
+        "designing",
+        "critical",
+        "thinking",
+        "llm",
+        "argue",
+        "arguespark",
+        "argumentative"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.39477v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "benchmarking-tool-grounded-intent-classification-of",
+      "title": "New benchmark tests whether agents pick the right tool among twins",
+      "date": "2026-12-24",
+      "logged_at": "2026-12-24T13:48:00+00:00",
+      "terms": [
+        "classification",
+        "everyday",
+        "intent",
+        "twin",
+        "benchmarking",
+        "grounded",
+        "multimodal",
+        "requests",
+        "tool",
+        "tools",
+        "answer",
+        "attached"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.39366v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "bring-third-party-guardrails-to-your-ai-agents-in-amazon",
+      "title": "Amazon Bedrock AgentCore now accepts third-party guardrails",
+      "date": "2026-12-24",
+      "logged_at": "2026-12-24T13:48:00+00:00",
+      "terms": [
+        "agentcore",
+        "bedrock",
+        "bring",
+        "party",
+        "third",
+        "amazon",
+        "guardrails",
+        "allow",
+        "apply",
+        "checks",
+        "deny",
+        "final"
+      ],
+      "urls": [
+        "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/"
+      ],
+      "sources": [
+        "AWS machine learning blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "the-fed-isn-t-close-to-done-hiking-rates-60-years-of",
+      "title": "A macro podcast argues the Fed is not done hiking rates",
+      "date": "2026-12-24",
+      "logged_at": "2026-12-24T13:48:00+00:00",
+      "terms": [
+        "aahan",
+        "close",
+        "done",
+        "fed",
+        "hiking",
+        "menon",
+        "rates60",
+        "isnt",
+        "rates",
+        "evidence",
+        "access",
+        "annual"
+      ],
+      "urls": [
+        "https://www.youtube.com/watch?v=rbdwaIhLT8k"
+      ],
+      "sources": [
+        "@Monetary-Matters"
+      ],
+      "primary": false
     }
   ]
 }

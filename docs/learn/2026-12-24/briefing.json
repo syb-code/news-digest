@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T13:46:41+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 3895,
+    "output_tokens": 5701,
+    "cost_usd": 0.1296
+  },
+  "email_summary": "Today's briefing covers Agent-Venus, a compact safety-focused MoE agent family; ArgueSpark, an argumentation agent for students; a benchmark for tool-grounded intent classification with near-identical twin tools; and third-party guardrails in Amazon Bedrock AgentCore. The off-lane pick is a macro podcast on whether the Fed is done hiking rates.",
+  "topics": [
+    {
+      "id": "agent-venus-advancing-the-capability-safety-frontier-in",
+      "title": "Agent-Venus aims for compact agents that are capable and safe",
+      "lanes": [
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 23, 2026, a paper titled Agent-Venus appeared on arXiv. It introduces a family of Mixture-of-Experts agent models that the authors call intrinsically safe. Two models are named: Agent-Venus-125BA6B and Agent-Venus-35BA3B.\n\nThe abstract does not spell out the naming. By common convention it would mean 125 billion total parameters with about 6 billion active per token, and 35 billion total with about 3 billion active. Treat that as a reading of the name, not a confirmed fact.\n\nThe paper frames its problem plainly. LLM agents now take on long-horizon tasks in real environments, and pushing both capability and safety forward at compact model sizes is hard. Two failure modes are named. First, a more competent agent is not automatically a safe one. Second, safety alignment often brings a safety tax: over-refusal, where the model declines harmless requests, plus regressions in capability. The models are said to span diverse agentic domains.\n\nThe feed summary is cut off mid-sentence, right after the phrase alongside corresponding. So we do not know what else ships with the models. It could be benchmarks, datasets or a training recipe. The summary also gives no benchmark numbers, no comparisons to other models, no word on whether weights are released and no license terms.\n\nThere is only one source, the paper itself, and it is new this week. No independent coverage or replication exists yet. Any claim of a better capability-safety trade-off should be read as the authors' claim until the full paper and outside tests are checked.",
+      "why_it_matters": "If you run agents in production, the safety tax is a cost you already pay, even if you have not named it. Over-refusal shows up as tasks that stall, users who rephrase three times and support tickets. Capability regressions show up when a safety-tuned model quietly gets worse at tool calls. A model family that claims to cut both at small active-parameter counts targets a real pain.\n\nThe efficiency angle matters too. If the names do mean about 3B or 6B active parameters, these MoE models could be cheaper to serve per token than dense models of similar quality. You would still need memory for all the weights.\n\nWhat to do now. Read the full paper for three things: the benchmarks used for capability and for safety, how over-refusal was measured, and whether weights are available. If they are, consider a small bake-off against your current agent model. Use your own task traces, not only the paper's benchmarks.\n\nIt is also worth adding an over-refusal check to your own evals regardless of this paper. Collect a set of benign but borderline requests from your domain and track the refusal rate alongside task success. Many teams only measure whether the agent did something harmful. They miss the cost of the agent doing nothing at all.",
+      "read_first": [
+        {
+          "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+          "url": "https://arxiv.org/abs/2612.39625v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the full paper should show the benchmarks, the safety method and whether the models are released."
+        }
+      ],
+      "open_question": "Can safety that is trained into a compact agent hold up on long-horizon tasks in your own environment, or will you still need external guardrails to catch what the model misses?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "arguing-with-a-peer-or-an-ai-designing-an-llm-driven",
+      "title": "ArgueSpark uses an LLM agent to scale student argumentation",
+      "lanes": [
+        "Agents and loops",
+        "Best skills"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 23, 2026, researchers posted a paper on arXiv describing ArgueSpark, an LLM-powered agent built to support peer-argumentation exercises in education.\n\nThe starting point is a teaching problem. Arguing a position can build higher-order thinking skills such as critical thinking. Educators, though, have trouble running argumentation exercises at scale, especially in large classes. The paper names three reasons: limited class time, the difficulty of matching students with suitable peers, and students' reluctance to genuinely disagree with each other.\n\nArgueSpark is meant to fill that gap. According to the abstract, it engages students in structured argumentative dialogue. The feed summary is cut off right after the word presenting, so we do not know exactly what the agent presents, what structure the dialogue follows, or how the agent decides when to push back.\n\nThe title, Arguing with a Peer or an AI?, suggests the work compares arguing with another student against arguing with the agent. The truncated summary does not confirm the study design, the number of participants or any results. We cannot say from the feed whether students learned more, less or about the same with the AI partner.\n\nThis is a single primary source with no outside coverage yet. It sits in the agents lane because ArgueSpark is a conversational agent with a defined role and goal. It touches the skills lane because it is about building a human capability, critical thinking, rather than finishing a task for someone.",
+      "why_it_matters": "Most agents builders ship are designed to agree with the user and get the job done. ArgueSpark is designed to disagree on purpose, in a structured way. That is a different design target, and it is useful well beyond classrooms.\n\nThink about where productive disagreement helps in your own work. Design reviews, product spec critiques, code review, and pressure-testing a launch plan all benefit from a partner who will argue the other side. Teams often struggle there for the same reasons the paper names: no time, no suitable sparring partner, and social reluctance to push back.\n\nA practical thing to try: write a devil's advocate agent prompt for one recurring decision your team makes. Give it a clear role, a structure to follow, such as stating the claim, raising the strongest counterargument and asking for evidence, and a rule against caving the moment the user objects. Sycophancy is the main failure mode here, and you should test for it directly.\n\nFor anyone building learning tools or internal training, the paper is worth reading for its dialogue structure and its comparison with human peers. Watch for its findings on whether AI disagreement feels as engaging, or as credible, as disagreement from a person.",
+      "read_first": [
+        {
+          "title": "Arguing with a Peer or an AI? Designing an LLM-driven Argumentation Agent to Foster Critical Thinking",
+          "url": "https://arxiv.org/abs/2612.39477v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the full paper should describe the dialogue structure and what the peer versus AI comparison actually found."
+        }
+      ],
+      "open_question": "Does arguing with an AI build the same critical thinking as arguing with a person, or do people learn to discount a machine's disagreement because it carries no social stakes?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "benchmarking-tool-grounded-intent-classification-of",
+      "title": "New benchmark tests whether agents pick the right tool among twins",
+      "lanes": [
+        "Agents and loops",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper posted to arXiv on December 23, 2026 introduces a benchmark for what the authors call tool-grounded intent classification in multimodal agents.\n\nThe idea starts from a simple observation. Users rarely name the tool they need. They write take the hat off my cat, not run object removal. An agent in a real service has to map that kind of everyday request to an action from a long tool list.\n\nThe paper frames the agent's choice as one of four outcomes. It can call the right tool, ask a clarifying question, say it cannot help, or answer directly. A direct answer might come from an attached image, video or audio file, which is what makes the setting multimodal.\n\nThe authors say real tool lists make this hard for two reasons. They are long, and they contain twins: tools that differ in only one property. The summary gives object removal as the start of an example, then cuts off, so the exact twin pairs and the property that separates them are not visible in the feed.\n\nThe summary does not report which models were tested, how they scored, how many tools or requests are in the benchmark, or whether it is publicly released. So we cannot yet say which frontier models handle twins well or badly.\n\nThis is a single primary source, new this week, with no outside coverage. It fits the agents lane directly and the frontier models lane because benchmarks like this are how model tool-use gets compared.",
+      "why_it_matters": "If you have built an agent with more than a dozen tools, you have probably seen this failure. The model calls a tool that is almost right. It uses the image tool when the request was about video, or the bulk delete when the user meant one item. Twin tools are a common source of quiet, plausible-looking errors.\n\nThe four-way framing is also worth adopting. Many tool-use evals only check whether the right tool was called. In production, asking a question, declining, or answering directly from context are often the correct moves. An agent that always calls some tool is overconfident.\n\nThings to try this week. Audit your tool list for twins: tools whose names or descriptions differ in one property. Make that property explicit in the name and the first line of the description, or merge the tools behind one parameter. Then build a small eval set of plain-language requests, written the way users actually talk, with the expected outcome labeled as call, clarify, decline or answer. Include near-miss cases on purpose.\n\nWhen the paper's results are out, watch how accuracy drops as tool lists get longer. That number should shape how many tools you expose at once and whether you need a routing step first.",
+      "read_first": [
+        {
+          "title": "Benchmarking Tool-Grounded Intent Classification of Multimodal Agents with Everyday Requests and Twin Tools",
+          "url": "https://arxiv.org/abs/2612.39366v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the full paper should list the models tested, the twin tool examples and whether the benchmark is available to run."
+        }
+      ],
+      "open_question": "Is it better to fix twin-tool confusion with sharper tool descriptions, by merging twins into fewer parameterized tools, or with a separate routing model before the agent acts?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "bring-third-party-guardrails-to-your-ai-agents-in-amazon",
+      "title": "Amazon Bedrock AgentCore now accepts third-party guardrails",
+      "lanes": [
+        "Best practices",
+        "Efficiencies",
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 24, 2026, AWS published a post on its machine learning blog announcing that Amazon Bedrock AgentCore now supports third-party guardrails.\n\nAccording to the summary, this means you can apply security checks from providers you already use to three points in an agent's flow: the prompts going in, the model's responses coming out, and the agent's tool interactions. Covering tool calls is notable because that is where agents take real actions, not just produce text.\n\nThe second key detail is where the decision is made. AgentCore policy makes the final allow or deny decision, and it does so outside the agent's own code. In practice, the guardrail verdict is enforced by the platform rather than by logic the agent developer writes into the agent itself.\n\nThe summary is short and leaves a lot out. It does not name which third-party guardrail providers are supported. It does not say how a provider is connected, what latency or cost the checks add, how conflicts between multiple checks are resolved, or which regions and pricing apply. Those details may be in the full post.\n\nThis is a single vendor source, and it is a primary one. There is no independent coverage or hands-on testing in the items yet. Treat it as an announcement of a capability, with the real-world behavior still to be checked.",
+      "why_it_matters": "Separating policy enforcement from agent code is a sound pattern. If the check lives inside the agent, a prompt injection, a bug or a hurried code change can route around it. If the platform makes the final allow or deny call, the agent cannot simply skip the step. This is the same reason teams put authorization in a gateway rather than in each service.\n\nThe third-party angle matters for teams that already pay for a guardrail or security vendor. Instead of rebuilding the same checks in AWS's native tooling, you may be able to reuse rules your security team already maintains. That could cut duplicate work and keep policies consistent across agents and platforms.\n\nWhat to do. If you run agents on AgentCore, read the post for the supported providers and the integration steps. Then test it the way you would test any guardrail: write a small red-team set covering prompt injection, data leakage in responses and unsafe tool calls, and measure both catches and false blocks.\n\nAlso measure the cost in time. Every check on a prompt, response and tool call adds latency, and agents make many calls per task. Log how much each layer adds before you turn everything on in production.",
+      "read_first": [
+        {
+          "title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+          "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+          "source": "AWS machine learning blog",
+          "why": "It is the primary announcement and should list the supported providers, how to wire them in and how the policy decision works."
+        }
+      ],
+      "open_question": "When a guardrail sits outside the agent and checks every prompt, response and tool call, how much latency and false blocking will teams accept before they start switching checks off?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "the-fed-isn-t-close-to-done-hiking-rates-60-years-of",
+      "title": "A macro podcast argues the Fed is not done hiking rates",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "On December 23, 2026, the Monetary Matters YouTube channel posted an episode with Aahan Menon titled The Fed Isn't Close to Done Hiking Rates (60+ Years of Evidence).\n\nThat title is most of what the items tell us. The feed summary does not describe the argument at all. It consists of sponsor material: a year-end subscription discount for the Prometheus Macro Substack, and a note that the episode is brought to you by Sarmaya Partners, with a mention of their LENS ETF. We will not pass on the promotional link in that text.\n\nFrom the title alone, the claim seems to be that the Federal Reserve has more rate increases ahead, backed by evidence covering more than 60 years of history. We cannot say from the items which data the guest uses, which historical periods he compares, what time frame he has in mind, or how confident he is. We also cannot confirm what the Fed has actually done recently, since no item reports it.\n\nThis is a single source, not a primary one, and it is a commentary show with sponsors rather than a data release or an official statement. It is off lane for this briefing. It is included to widen the view, not because it carries news about AI. Treat the title as one commentator's thesis, not as an established fact.",
+      "why_it_matters": "Interest rates are not an AI topic, but they shape the conditions AI builders work in. The cost of capital affects how freely companies fund new projects, how long startups can run before they need revenue, and how hard finance teams push on cloud and model spending. When money is more expensive, pilots that cannot show a clear return tend to get cut first.\n\nFor a builder, the practical takeaway is to make the value of your AI work legible in plain numbers. Track hours saved, error rates reduced, or cost per completed task alongside model spend. That is the efficiency lane in practice. Projects with that evidence survive budget reviews in any rate environment.\n\nThere is a second, quieter lesson in how the item reached us. The summary was all sponsorship and no substance, which is a good reminder of what feeds actually deliver. If you build tools that summarize or rank content, this is a useful test case. A good pipeline should notice when a summary contains promotion instead of the argument and say so, rather than inventing a thesis from the title.\n\nIf macro matters to your planning, listen to the episode with that frame, and compare its claims against primary data before acting on them.",
+      "read_first": [
+        {
+          "title": "The Fed Isn't Close to Done Hiking Rates (60+ Years of Evidence) | Aahan Menon",
+          "url": "https://www.youtube.com/watch?v=rbdwaIhLT8k",
+          "source": "@Monetary-Matters",
+          "why": "It is the only item, and the episode itself is the only way to learn what the 60 years of evidence actually is."
+        }
+      ],
+      "open_question": "If borrowing costs stay high for longer, which AI projects in your organization would still clearly pay for themselves, and which are running on optimism about cheap money?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}
