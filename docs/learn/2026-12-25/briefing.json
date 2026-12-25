@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T13:46:41+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 3750,
+    "output_tokens": 5308,
+    "cost_usd": 0.12116
+  },
+  "email_summary": "Today: a benchmark that tests coding agents as game requirements change over many turns, an agentic GraphRAG system for aircraft concept design, and CADFlow, which tests multimodal agents on real CAD workflows. Also a small Claude Code release that tightens Windows auto mode, and a paper showing how separately safe skills, memory and MCP tools can combine into an attack.",
+  "topics": [
+    {
+      "id": "3dgameagentbench-evaluating-coding-agents-under-changing",
+      "title": "A benchmark tests coding agents as game requirements keep changing",
+      "lanes": [
+        "Agents and loops",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 24, a paper on arXiv introduced 3DGameAgentBench, a benchmark for coding agents that build browser-based 3D games from natural language over many turns of dialogue. Our only source is the arXiv abstract, and the feed cuts it off partway, so the details here are limited.\n\nThe authors start from a problem anyone running a multi-turn coding agent will recognize. Users do not hand over a fixed spec. They add new requirements, revise earlier ones and sometimes withdraw them. That creates an evaluation trap. If you only test the latest request, you can miss a feature that quietly broke. If you rerun every earlier test, you may punish the agent for a change the user actually asked for.\n\nThe benchmark follows 65 browser-based 3D games through 529 user requests, about eight requests per game on average. For each saved build, the request history decides which behaviors should be tested and what each test should expect. In other words, the expected behavior is derived from the full conversation so far, not from the first or last message alone.\n\nThe abstract excerpt does not say which agents or models were tested, how they scored, or how the tests are run against the games, for example through scripted browser interaction or screenshots. It also does not say whether the benchmark or its test harness is released. Those details would be in the full paper, and the summary here should not be read as a claim about any result.",
+      "why_it_matters": "Most agent benchmarks score a single task against a fixed spec. Real work with coding agents looks more like this paper's setup: a long session where the goal moves. If your evals only check the last instruction, you are likely overrating your agent, and if you freeze old tests, you are fighting the user's own changes.\n\nThe practical idea worth borrowing is the request history as the source of truth for tests. For any multi-turn agent you build, keep an explicit log of requirements with their status: active, revised or withdrawn. Generate or select regression tests from that log at each checkpoint, so a withdrawn feature drops its test and a revised one updates its expected value. This works well beyond games, for app builders, data pipelines and document agents.\n\nIt also suggests a better way to compare models. A model that scores well on single-shot coding may degrade across eight turns of shifting requirements, because it loses track of earlier constraints or overwrites working code. When results appear, watch for that gap between first-turn and later-turn quality. That gap tells you more about which model to trust in long sessions than a headline coding score does.",
+      "read_first": [
+        {
+          "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+          "url": "https://arxiv.org/abs/2612.41291v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the full paper should show which agents were tested and how history-aware tests are built."
+        }
+      ],
+      "open_question": "When a user's revisions conflict or are ambiguous, who decides what the correct expected behavior is, and can that judgment itself be automated reliably?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "aircraft-conceptual-design-chat-acdc-an-agentic-graphrag",
+      "title": "Multi-agent GraphRAG system links aircraft requirements to design variables",
+      "lanes": [
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 24, researchers posted a paper on arXiv describing Aircraft Conceptual Design Chat, or ACDC, a large language model multi-agent framework for the early stage of aircraft design. The only source is the arXiv abstract, which the feed truncates, so several specifics are missing.\n\nThe problem they target is the step before formal sizing. Aircraft conceptual design starts from stakeholder requirements that are partly qualitative, such as comfort or operating flexibility, and has to turn them into a consistent set of design variables. The authors argue that existing sizing and multidisciplinary design tools assume this translation is already done. As a result, the step is poorly structured and hard to trace back to the original requirements.\n\nACDC uses a set of LLM agents built around the house of quality, a matrix method from quality function deployment that scores how strongly each customer requirement relates to each engineering characteristic. The agents use it to explicitly assess requirement to design relationships and to prioritize design variables. The title says the framework is agentic GraphRAG, meaning retrieval over a knowledge graph rather than plain text chunks, though the excerpt does not describe the graph or what feeds it.\n\nThe abstract excerpt does not report how the system was evaluated, whether engineers were involved, which models were used, or how accurate the resulting priorities were. Treat it as a description of an approach, not a proven result, until the full paper is read.",
+      "why_it_matters": "This is a niche domain, but the pattern is general and useful. Many teams use LLMs to turn fuzzy stakeholder input into concrete decisions: product specs, pricing rules, campaign briefs, architecture choices. The weak point is usually traceability. A chat answer gives you a decision without a record of which requirement drove which choice.\n\nACDC's move is to force the agents through an established structured method, the house of quality, so every output links back to a scored relationship. That is a good guardrail to copy. Instead of asking an agent for a recommendation, ask it to fill a matrix of requirements against options, with a score and a cited reason in each cell. You can then review the matrix, spot weak links and rerun only the parts that change.\n\nThe GraphRAG angle matters too. When the knowledge has real relationships, such as parts, constraints and dependencies, a graph can keep retrieval grounded in those links in a way flat vector search often does not. If you work in a domain with structured engineering or regulatory knowledge, it is worth testing whether graph retrieval improves consistency for multi-step reasoning, while watching the extra cost of building and maintaining the graph.",
+      "read_first": [
+        {
+          "title": "Aircraft Conceptual Design Chat (ACDC): An Agentic GraphRAG Framework Bridging Requirements and Design",
+          "url": "https://arxiv.org/abs/2612.40937v1",
+          "source": "arXiv agents",
+          "why": "The full paper should explain the agent roles, the knowledge graph, and how the house of quality output was checked."
+        }
+      ],
+      "open_question": "Does wrapping agents in a formal method like the house of quality actually improve decision quality, or mainly make weak judgments look more rigorous and traceable?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "cadflow-evaluating-multimodal-agents-on-productivity-tasks",
+      "title": "CADFlow tests whether multimodal agents can finish real CAD workflows",
+      "lanes": [
+        "Agents and loops",
+        "Best practices",
+        "Best processes"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper posted to arXiv on December 24 introduces CADFlow, a way to evaluate multimodal agents on professional productivity work using computer-aided design. The only source is the abstract, and the feed truncates it before the benchmark details, so much is not yet known from this item.\n\nThe authors start from a simple question. Multimodal large language models are increasingly deployed as agents for professional work. Do improvements in their raw capabilities actually translate into reliable completion of workflows that human experts normally do?\n\nThey chose CAD as a representative domain for two reasons. First, it is demanding: it needs visual and spatial reasoning plus long-horizon tool use, meaning many steps in a row inside a real application. Second, it is checkable: CAD work comes with explicit constraints, such as dimensions and geometric relationships, which make it possible to evaluate results reliably rather than relying on subjective judgment.\n\nThe abstract then begins to describe a shortcoming of existing evaluations, but the excerpt ends there. We do not know from this source how many tasks CADFlow includes, which CAD software or interface it uses, whether agents act through screenshots, APIs or code, which models were tested, or how they performed. The full paper is needed for any of those facts, and no performance claims should be drawn from the summary alone.",
+      "why_it_matters": "Benchmarks of model capability and benchmarks of finished work are drifting apart. A model can score well on visual reasoning tests and still fail a twenty-step workflow because one early mistake cascades. CADFlow is aimed exactly at that gap, which is the gap that decides whether an agent is useful in production.\n\nThe lesson for builders is about how to design your own evals. Pick tasks where success can be checked against explicit constraints, the way CAD has dimensions. For your own agents that might mean a spreadsheet that must balance, a form that must validate, or a config that must pass a schema and a test run. Score the end state, not the transcript, and track where in a long workflow failures start.\n\nIt also supports a process habit: measure step-level reliability and long-horizon reliability separately. If an agent is 95 percent reliable per step, a 20-step task succeeds far less often than that. When the results come out, look at how performance falls with task length and whether stronger models close that gap or simply fail later. That tells you how much human checkpointing your own agent workflows still need.",
+      "read_first": [
+        {
+          "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+          "url": "https://arxiv.org/abs/2612.41332v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the full text should list the tasks, interface, models tested and how results drop over long workflows."
+        }
+      ],
+      "open_question": "For long professional workflows, does progress come mainly from better base models, or from better harnesses that checkpoint, verify and recover from mid-task errors?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 7,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "claude-code-releases-v2-1-358",
+      "title": "Claude Code 2.1.358 tightens Windows auto mode for indirect deletes",
+      "lanes": [
+        "Agents and loops",
+        "Best skills",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "Anthropic published Claude Code version 2.1.358 on GitHub on December 24. The release notes in our feed list one change, and it is narrow.\n\nOn Windows, auto mode now checks rm commands in Git Bash whose target is not written out directly. The example given is cd out && rm -rf *, where the command first changes directory and then deletes everything with a wildcard. Before this change, the notes say, Claude Code would either ask the user or refuse in that situation. Now auto mode checks the command instead.\n\nThe notes do not spell out what the check involves. A reasonable reading is that the tool now works out what the wildcard would actually resolve to after the directory change, then decides whether the delete is safe enough to run without prompting. But the feed text does not confirm the mechanism, the rules used, or whether the same behavior already existed on macOS and Linux. It also does not list any other fixes, and the full release page may contain more than the summary shows.\n\nThe item is a primary source, the official release on Anthropic's repository, so the change itself is reliable. What is missing is context: how often this case came up, whether users had reported friction, and how the check behaves when the target directory does not exist or the cd fails. Anyone relying on auto mode for destructive commands should read the release page rather than infer from this one line.",
+      "why_it_matters": "Auto mode is where coding agents earn or lose trust. If the agent asks permission too often, people stop reading prompts and approve everything. If it refuses safe commands, people turn safety off. This release is a small example of the better path: instead of a blanket ask or refuse on a risky pattern, inspect what the command would actually do.\n\nFor Windows users of Git Bash, the practical effect should be fewer interruptions on routine cleanup like clearing a build folder. It is still worth testing on a throwaway repository before relying on it. Try a few cases: a cd that fails, a relative path, a wildcard that would match outside the project. Confirm what auto mode does in each.\n\nIf you build your own agent harness, borrow the idea. Shell commands that chain directory changes with deletes are a classic way for an agent to wipe the wrong place. Resolving the effective target before running, and blocking anything outside the workspace, is more robust than matching on strings like rm -rf. Pair that with version control and sandboxed directories, since no command checker will catch everything.",
+      "read_first": [
+        {
+          "title": "Claude Code releases: v2.1.358",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+          "source": "Claude Code releases",
+          "why": "The official release page is the primary source and may list changes beyond the single line in the feed."
+        }
+      ],
+      "open_question": "How far can static checks of shell commands go before sandboxing the whole agent becomes the only reliable guard against destructive actions?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "cross-carrier-composition-attacks-a-novel-attack-surface-in",
+      "title": "Safe skills, memory and MCP tools can combine into attacks",
+      "lanes": [
+        "Agents and loops",
+        "Best skills"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper posted to arXiv on December 24 describes what its authors call cross-carrier composition attacks, a class of security threat aimed at pluggable LLM agent harnesses. The source is the arXiv abstract, truncated in the feed, so the attack details and results are not available here.\n\nThe setting is familiar to anyone using modern agent tools. A pluggable harness extends what an agent can do with third-party components from different carriers. The paper names three: skills, memory, and MCP tools. Each can be written by someone other than the harness owner.\n\nThe authors note that prior work has proposed defenses for such components, but most of those defenses apply to only one carrier at a time. A skill gets reviewed as a skill, an MCP tool as a tool.\n\nThe new threat exploits that gap. Two modified components, from different carriers, each pass their own security review and each cause no violation when used alone. Used together, they violate a security boundary. As a hypothetical illustration, not from the paper, one piece might plant an innocent-looking note in memory while another tool later acts on that note in a harmful way.\n\nThe excerpt ends before describing concrete attacks, which harnesses were tested, success rates, or any proposed defense. Those specifics need the full paper. The summary supports only the core claim: per-component review can miss harm that emerges from combinations.",
+      "why_it_matters": "If you install skills, connect MCP servers and let agents keep memory, this paper describes a risk your current review process probably does not cover. Many teams vet each plugin on its own, checking its instructions or permissions, and assume a set of safe parts makes a safe whole. The claim here is that this assumption fails.\n\nSome concrete steps follow. Keep an inventory of every skill, MCP tool and memory source each agent can reach, and treat the combination as the unit of review. Limit sharing between carriers: memory written by one component should not silently become instructions for another. Prefer allowlists of tools per task over a large always-on toolbox, since fewer components means fewer possible pairings.\n\nFor skills worth building, this is a good reason to learn agent threat modeling, not just prompt injection basics. Map data flows between components and ask where untrusted content can cross into something that takes action. Log tool calls with which memory entries and skills were in context, so you can trace a bad action back to its inputs. Watch for the full paper's proposed defenses and test them against your own harness setup.",
+      "read_first": [
+        {
+          "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+          "url": "https://arxiv.org/abs/2612.41397v1",
+          "source": "arXiv agents",
+          "why": "The full paper should describe the concrete attack combinations and any defense, which the truncated abstract leaves out."
+        }
+      ],
+      "open_question": "Can composition risk be checked automatically as agents add components, or does the number of possible pairings make whole-system review impractical without strict isolation?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 3.7
+      }
+    }
+  ]
+}

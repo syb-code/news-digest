@@ -5784,6 +5784,141 @@
         "@Monetary-Matters"
       ],
       "primary": false
+    },
+    {
+      "id": "3dgameagentbench-evaluating-coding-agents-under-changing",
+      "title": "A benchmark tests coding agents as game requirements keep changing",
+      "date": "2026-12-25",
+      "logged_at": "2026-12-25T13:47:55+00:00",
+      "terms": [
+        "3dgameagentbench",
+        "game",
+        "requirements",
+        "changing",
+        "coding",
+        "evaluating",
+        "529",
+        "behaviors",
+        "broken",
+        "browser",
+        "descriptions",
+        "determines"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.41291v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "aircraft-conceptual-design-chat-acdc-an-agentic-graphrag",
+      "title": "Multi-agent GraphRAG system links aircraft requirements to design variables",
+      "date": "2026-12-25",
+      "logged_at": "2026-12-25T13:47:55+00:00",
+      "terms": [
+        "acdc",
+        "aircraft",
+        "bridging",
+        "conceptual",
+        "graphrag",
+        "chat",
+        "requirements",
+        "agentic",
+        "framework",
+        "design",
+        "assume",
+        "consistent"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.40937v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "cadflow-evaluating-multimodal-agents-on-productivity-tasks",
+      "title": "CADFlow tests whether multimodal agents can finish real CAD workflows",
+      "date": "2026-12-25",
+      "logged_at": "2026-12-25T13:47:55+00:00",
+      "terms": [
+        "cad",
+        "cadflow",
+        "professional",
+        "productivity",
+        "multimodal",
+        "tasks",
+        "workflows",
+        "evaluating",
+        "aided",
+        "carried",
+        "completion",
+        "constraints"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.41332v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "claude-code-releases-v2-1-358",
+      "title": "Claude Code 2.1.358 tightens Windows auto mode for indirect deletes",
+      "date": "2026-12-25",
+      "logged_at": "2026-12-25T13:47:55+00:00",
+      "terms": [
+        "v2.1.358",
+        "code",
+        "asking",
+        "auto",
+        "bash",
+        "check",
+        "git",
+        "refusing",
+        "windows",
+        "written",
+        "improved",
+        "instead"
+      ],
+      "urls": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.358"
+      ],
+      "sources": [
+        "Claude Code releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "cross-carrier-composition-attacks-a-novel-attack-surface-in",
+      "title": "Safe skills, memory and MCP tools can combine into attacks",
+      "date": "2026-12-25",
+      "logged_at": "2026-12-25T13:47:55+00:00",
+      "terms": [
+        "attack",
+        "attacks",
+        "carrier",
+        "composition",
+        "novel",
+        "pluggable",
+        "surface",
+        "cross",
+        "harnesses",
+        "llm",
+        "apply",
+        "boundary"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.41397v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
     }
   ]
 }

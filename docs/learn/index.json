@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-24",
+  "latest": "2026-12-25",
   "days": [
+    {
+      "date": "2026-12-25",
+      "topics": [
+        "A benchmark tests coding agents as game requirements keep changing",
+        "Multi-agent GraphRAG system links aircraft requirements to design variables",
+        "CADFlow tests whether multimodal agents can finish real CAD workflows",
+        "Claude Code 2.1.358 tightens Windows auto mode for indirect deletes",
+        "Safe skills, memory and MCP tools can combine into attacks"
+      ]
+    },
     {
       "date": "2026-12-24",
       "topics": [
