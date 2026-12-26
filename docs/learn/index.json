@@ -1,6 +1,14 @@
 {
-  "latest": "2026-12-25",
+  "latest": "2026-12-26",
   "days": [
+    {
+      "date": "2026-12-26",
+      "topics": [
+        "llama.cpp ships eight builds focused on Intel and OpenCL backends",
+        "vLLM v0.36.0 adds Qwen4 MoE and broader multi-vendor support",
+        "OpenAI Codex pushes three more 0.181.0 alpha builds without notes"
+      ]
+    },
     {
       "date": "2026-12-25",
       "topics": [

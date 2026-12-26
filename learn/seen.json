@@ -5919,6 +5919,92 @@
         "arXiv agents"
       ],
       "primary": true
+    },
+    {
+      "id": "llama-cpp-releases-b13712",
+      "title": "llama.cpp ships eight builds focused on Intel and OpenCL backends",
+      "date": "2026-12-26",
+      "logged_at": "2026-12-26T13:47:46+00:00",
+      "terms": [
+        "llama.cpp",
+        "cuda",
+        "cuda12",
+        "12.8",
+        "cuda12.8",
+        "opencl",
+        "b13712",
+        "b13713",
+        "b13714",
+        "b13715",
+        "b13716",
+        "b13717"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13712",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13713",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13714",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13715",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13716",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13717",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13718",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13719",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13720",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13721"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "openai-codex-releases-0-181-0-alpha-21",
+      "title": "OpenAI Codex pushes three more 0.181.0 alpha builds without notes",
+      "date": "2026-12-26",
+      "logged_at": "2026-12-26T13:47:46+00:00",
+      "terms": [
+        "0.181.0",
+        "releases0.181.0",
+        "codex",
+        "alpha.21",
+        "alpha.22",
+        "alpha.23"
+      ],
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.21",
+        "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22",
+        "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23"
+      ],
+      "sources": [
+        "OpenAI Codex releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "vllm-releases-v0-36-0",
+      "title": "vLLM v0.36.0 adds Qwen4 MoE and broader multi-vendor support",
+      "date": "2026-12-26",
+      "logged_at": "2026-12-26T13:47:46+00:00",
+      "terms": [
+        "v0.36.0",
+        "vllm",
+        "055",
+        "107",
+        "2.0",
+        "427",
+        "60650",
+        "71117",
+        "71232",
+        "71659",
+        "71866",
+        "72370"
+      ],
+      "urls": [
+        "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+      ],
+      "sources": [
+        "vLLM releases"
+      ],
+      "primary": true
     }
   ]
 }

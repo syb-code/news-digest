@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T13:46:43+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 5347,
+    "output_tokens": 4391,
+    "cost_usd": 0.109208
+  },
+  "email_summary": "Today covers three primary-source releases. llama.cpp shipped eight builds over the holiday, mostly Intel SYCL and OpenCL backend work. vLLM v0.36.0 adds Qwen4 MoE, Amazon-FMR Ergo and Molmo3 support across several GPU vendors. OpenAI Codex pushed three more 0.181.0 alpha builds with no public notes.",
+  "topics": [
+    {
+      "id": "llama-cpp-releases-b13712",
+      "title": "llama.cpp ships eight builds focused on Intel and OpenCL backends",
+      "lanes": [
+        "Local inference",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "Between December 25 and December 26, the llama.cpp project published eight tagged builds, b13712 through b13721 (b13713 and b13714 are not in the feed). Each release is tied to a single merged change, which is how llama.cpp normally ships. The common thread is backend work, not new model support.\n\nTwo builds touch the OpenCL backend. b13712 uses GPU subgroups for 128-wide max pooling (#35794), and its notes say the change was assisted by an OpenAI tool listed as \"OpenAI Dot (Rui)\". b13715 adds F32 support for the POOL_1D operation (#35878).\n\nThe other six target SYCL, the path llama.cpp uses for Intel GPUs. b13716 packs short rows into one work-group for contiguous CONCAT along dimension 0 (#35253). b13717 is labeled \"XMX enablement 4/4\", dense enablement for on-line dequantization (#32750), which reads as the last part of a four-part series to use Intel's XMX matrix units. b13718 adds kv_rows support for the flash attention operation on SYCL (#33487). b13719 fixes how the sequence index wraps in the flash attention mask scan for shared masks. b13720 removes a buffer reset hook (#35122). b13721 enables XMX ESIMD kernels on Panther Lake and Wildcat Lake (#35073), which are recent Intel client chips.\n\nThe release notes also list the prebuilt binaries: macOS Apple Silicon, including a KleidiAI-enabled build, Ubuntu CPU builds for x64, arm64 and s390x (including a zDNN build), Vulkan builds, and CUDA 12 builds with 12.8 libraries. The iOS XCFramework entry appears next to the word DISABLED in the truncated text, so it may not be shipping right now, but the summaries are cut off and that reading is uncertain. The notes do not include benchmarks, so the size of any speedup is not stated.",
+      "why_it_matters": "For local inference, the backend you run on matters as much as the model. Most llama.cpp attention goes to CUDA and Apple Silicon, so a concentrated run of SYCL work is a signal that Intel GPUs and newer Intel laptop chips are becoming more practical targets. The XMX series finishing with on-line dequant, plus flash attention improvements, points at the two things that dominate local speed: running quantized weights on matrix hardware and handling long contexts efficiently.\n\nIf you have a recent Intel laptop or an Arc GPU, this is a good week to build b13721 or later with the SYCL backend and measure tokens per second on a quantized model you already use, against your current CPU or Vulkan setup. Use llama-bench with fixed prompt and generation lengths so your numbers are comparable across builds. If you ship llama.cpp inside a product, note that these builds change attention code paths, so rerun your output regression checks before upgrading.\n\nThe \"Assisted-by\" line is also worth noticing as a process signal. A major open source project is recording AI assistance in commit metadata, a lightweight governance practice your own team could copy. The published attestations give you a way to verify prebuilt binaries before you deploy them.",
+      "read_first": [
+        {
+          "title": "llama.cpp releases: b13721",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13721",
+          "source": "llama.cpp releases",
+          "why": "It is the latest build and turns on XMX kernels for new Intel chips, so it is the one to test."
+        },
+        {
+          "title": "llama.cpp releases: b13717",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13717",
+          "source": "llama.cpp releases",
+          "why": "It closes the four-part XMX series and explains the dequantization work behind the Intel push."
+        },
+        {
+          "title": "llama.cpp releases: b13712",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13712",
+          "source": "llama.cpp releases",
+          "why": "It shows the OpenCL pooling change and the AI-assistance attribution in the commit notes."
+        }
+      ],
+      "open_question": "How close do Intel GPUs now get to CUDA or Apple Silicon on llama.cpp for common quantized models, and will anyone publish reproducible numbers?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 5,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "vllm-releases-v0-36-0",
+      "title": "vLLM v0.36.0 adds Qwen4 MoE and broader multi-vendor support",
+      "lanes": [
+        "Local inference",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 25, the vLLM project released v0.36.0. The release notes say it contains 1,055 commits from 427 contributors, 107 of them new to the project. That is a large release by any measure, and the feed summary is truncated, so only the first part of the highlights is visible here.\n\nThe visible highlights are about new models and hardware coverage. vLLM now supports Qwen4 MoE across NVIDIA, AMD ROCm and Intel XPU, with RedHat NVFP4 quantized weights and recipes for NVIDIA's DGX Spark (#71659, #71866, #60650, #74366). It adds Amazon-FMR Ergo on NVIDIA and on AMD MI350X and MI355X accelerators. For Ergo, the notes mention a mixed quantization scheme on Hopper described as MXFP4xBlockFP8, a fused kernel that combines QK normalization, RoPE and KV cache insertion, and a specialized decode path (#71117, #71232, #72370, #72928, #72980, #73069). The release also adds Molmo3, a multimodal model (#73788), and Cohere Transcribe 2.0, where the summary cuts off.\n\nThe items do not describe Qwen4 or Ergo themselves, such as their size, benchmarks or licenses, so those details need to come from the model publishers. They also do not show any performance numbers, breaking changes or deprecations, which usually appear further down vLLM release notes. Anyone upgrading should read the full notes rather than rely on this summary.",
+      "why_it_matters": "vLLM is the default way many teams serve open models on their own GPUs, so its model list largely decides which new open models are practical to run in production. Day-one support for Qwen4 MoE on three GPU vendors, with ready-made NVFP4 weights, lowers the cost of trying a new frontier-class open model without writing custom kernels.\n\nThe quantization details are where the efficiency gains sit. NVFP4 and MXFP4 are 4-bit formats designed for newer hardware, and the fused QK-norm, RoPE and KV-insert kernel removes memory round trips during decode. If you serve an MoE model today, try the Qwen4 NVFP4 recipe on a staging box and compare throughput, latency and output quality against your current FP8 or BF16 setup. Keep an eval set on hand, because 4-bit formats can shift behavior on edge cases.\n\nThe DGX Spark recipes matter for the local inference lane: they suggest a single desk-side machine can serve a sizable MoE model. If you have been waiting for a reason to test AMD MI350-class or Intel XPU hardware, this release reduces the software gap. Before upgrading a production cluster, pin versions and check the full notes for API or config changes.",
+      "read_first": [
+        {
+          "title": "vLLM releases: v0.36.0",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+          "source": "vLLM releases",
+          "why": "It is the only item and the full notes contain the performance, breaking change and deprecation sections the feed summary cut off."
+        }
+      ],
+      "open_question": "How much quality do NVFP4 and MXFP4 versions of Qwen4 MoE give up compared to higher precision, and on which tasks does the gap show up first?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "openai-codex-releases-0-181-0-alpha-21",
+      "title": "OpenAI Codex pushes three more 0.181.0 alpha builds without notes",
+      "lanes": [
+        "Agents and loops",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "OpenAI published three prerelease builds of the Codex command line agent over December 25 and 26: 0.181.0-alpha.21 and alpha.22 on December 25, and alpha.23 on December 26. All three are tagged in the openai/codex repository under the rust-v prefix, which matches the Rust rewrite of the Codex CLI.\n\nThat is close to everything the items say. Each feed summary contains only the line \"Release 0.181.0-alpha.N\", with no changelog, no feature list and no fixes described. The ranking program also flagged this topic as not new since last week, which fits a steady stream of alpha builds on the same version line rather than a fresh announcement.\n\nA few things can be read from the pattern without guessing at content. Reaching alpha.23 means the 0.181.0 line has gone through many iterations, and shipping three builds across a holiday suggests active, frequent work on the codebase. Alphas are prereleases, so they are not meant as the default install for most users. What changed between these builds, whether it affects tool use, sandboxing, model selection or the agent loop, cannot be determined from the feed. The release pages on GitHub may list commits or assets, but nothing in the provided summaries confirms what they contain.",
+      "why_it_matters": "Coding agents like Codex sit squarely in the agents and loops lane, and the CLI is where many builders actually run agent workflows against real repositories. A fast alpha cadence means behavior can change week to week, which is both an opportunity and a risk.\n\nThe practical lesson is about process. If you or your team rely on Codex in scripts, CI jobs or shared workflows, pin a stable version and treat alphas as something to test in a separate environment. When you do try an alpha, run it against a small fixed set of tasks you know well, such as a bug fix, a refactor and a test-writing job, and compare results, cost and approval prompts against your pinned version. That turns an unannounced change into something you can measure.\n\nThe lack of release notes is itself worth noting. For tools that act on your code with some autonomy, changelogs are part of the safety story: they tell you when permissions, sandbox rules or defaults change. Watch the stable 0.181.0 release for proper notes, and check the commit history between tags if you need to know sooner. If a change matters to your workflow, it will likely show up there before it shows up in an announcement.",
+      "read_first": [
+        {
+          "title": "OpenAI Codex releases: 0.181.0-alpha.23",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
+          "source": "OpenAI Codex releases",
+          "why": "It is the newest build, so its release page is the best place to see current assets and any linked commits."
+        },
+        {
+          "title": "OpenAI Codex releases: 0.181.0-alpha.21",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.21",
+          "source": "OpenAI Codex releases",
+          "why": "Comparing it with alpha.23 shows how much changed across the holiday builds."
+        }
+      ],
+      "open_question": "What is OpenAI working toward in the long 0.181.0 alpha series, and will the stable release change defaults that affect how autonomous the agent is?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": false,
+        "lane_hits": 3,
+        "score": 2.7
+      }
+    }
+  ]
+}
