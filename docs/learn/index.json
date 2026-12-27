@@ -1,6 +1,14 @@
 {
-  "latest": "2026-12-26",
+  "latest": "2026-12-27",
   "days": [
+    {
+      "date": "2026-12-27",
+      "topics": [
+        "llama.cpp ships a run of backend fixes across Vulkan, SYCL, CUDA",
+        "llama.cpp adds CUDA kernels for skinny matrices at small batches",
+        "OpenAI Codex publishes another alpha build with no release notes"
+      ]
+    },
     {
       "date": "2026-12-26",
       "topics": [

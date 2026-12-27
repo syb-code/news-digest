@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T13:46:34+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 5429,
+    "output_tokens": 4798,
+    "cost_usd": 0.117676
+  },
+  "email_summary": "Today: a busy run of llama.cpp builds (b13723 to b13731) with Vulkan, SYCL, OpenCL and CUDA kernel work plus a MoE cache fix; a new CUDA kernel set in b13732 for skinny matrices at small batch sizes; and a new OpenAI Codex alpha, rust-v0.181.0-alpha.30, published with no release notes in the feed.",
+  "topics": [
+    {
+      "id": "llama-cpp-releases-b13723",
+      "title": "llama.cpp ships a run of backend fixes across Vulkan, SYCL, CUDA",
+      "lanes": [
+        "Frontier models",
+        "Local inference",
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "Between December 26 and 27, the llama.cpp project published a string of numbered builds, b13723 through b13731. No b13724 appears in the items. Each build is a small change, and most touch a single GPU backend.\n\nOn Vulkan, b13723 reworks the GATED_DELTA_NET shader. It now combines the per-token sums into one vec3 subgroup reduction instead of reducing them one after another. The notes say this also avoids a performance issue in the NVIDIA compiler. The coopmat shaders are unchanged because they do not support KDA, and the note about Kimi-Linear is cut off in the feed. In b13729, Vulkan gains mmvq support for iq2_xxs, iq2_xs, iq2_s, iq3_xxs, iq3_s and iq4_nl quantizations. The same change keeps single-token IQ2 and IQ3 mat-vec on the older dequant path on AMD. The reason given is a regression with the Qwen3.8-27B UD-IQ3_XXS quant on an RX 6800 XT (RDNA2, RADV). MMVQ stays on for batches. That commit credits Claude Opus 5.5 and OpenAI Codex (GPT-6) as assistants.\n\nIntel's SYCL backend got three changes. b13727 decodes IQ4_NL and IQ4_XS with bit logic instead of a lookup table. b13728 copies same-device tensors with a plain memcpy. b13730 overlaps K/V staging with compute in the DPAS decode flash attention kernel.\n\nOn CUDA, b13731 uses cublasGemmStridedBatchedEx for batched MUL_MAT that broadcasts across dim 3. Before, the unaligned case ran one cublasGemmEx per matrix. The notes say a qwen4exp PLE conv in BF16 hits this path. b13726 changes a buffer call in the OpenCL Conv3D path. b13725 fixes --moe-cache-fit giving up early.\n\nThe items do not include benchmark numbers for most of these changes.",
+      "why_it_matters": "If you run models on your own hardware, gains like these usually arrive as many small backend fixes rather than one headline release. Which ones matter depends on your stack.\n\nOn AMD or other Vulkan setups with low-bit IQ2 or IQ3 quants, update and measure both single-stream decode and batched throughput. The AMD exception in b13729 shows a kernel that helps one matrix shape can hurt another, so check your own model on your own card. Do not assume a release is faster everywhere.\n\nOn Intel Arc or other SYCL hardware, three changes in one day point to active decode work. Re-test tokens per second on long contexts, where K/V staging and flash attention matter most.\n\nIf you offload mixture-of-experts models with --moe-cache-fit, b13725 is a direct fix. Check whether the tool now fits more of the cache than it did before.\n\nFor anyone building agents on local models, this pace is an argument for pinning a llama.cpp build in production and keeping a short benchmark script. Run that script on each candidate build before you upgrade. Also worth noting: contributors now credit frontier coding agents in low-level kernel commits, and those changes still went through review and a documented regression check.",
+      "read_first": [
+        {
+          "title": "llama.cpp releases: b13729",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13729",
+          "source": "llama.cpp releases",
+          "why": "It shows the Vulkan quant work and the AMD regression that shaped it, a clear case of per-hardware tuning."
+        },
+        {
+          "title": "llama.cpp releases: b13725",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13725",
+          "source": "llama.cpp releases",
+          "why": "If you run MoE models with partial offload, this fix may change how much fits on your GPU."
+        },
+        {
+          "title": "llama.cpp releases: b13723",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13723",
+          "source": "llama.cpp releases",
+          "why": "It explains the math behind the GATED_DELTA_NET change, useful if you follow linear attention models."
+        }
+      ],
+      "open_question": "As backends diverge in which kernels they use per quant and per GPU, how should local users pick a quant when the fastest choice depends on both the card and the batch size?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 10,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "b13732-cuda-add-mul-mat-kernels-for-skinny-matrices-at-few",
+      "title": "llama.cpp adds CUDA kernels for skinny matrices at small batches",
+      "lanes": [
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 27, llama.cpp released build b13732 with new CUDA matrix multiply kernels for skinny BF16, F16 and F32 weight matrices when only a few columns are being processed. The change is tracked as pull request 36014.\n\nThe release notes describe the problem with the existing MMVF kernel. It reads 4 bytes per thread per step and assigns one block per weight row. For matrices with few rows or short rows, that leaves too few bytes in flight to keep the GPU busy. For matrices with fewer rows than the GPU has streaming multiprocessors (SMs), it also launches too few blocks to fill the chip.\n\nThe build adds two paths. The first, gemv16, handles one src1 column, meaning a single token, with BF16 weights. It uses 16-byte loads and assigns between 1 and 8 warps per weight row. The warp count is chosen so that there are at least 2 blocks per SM. The second, called small-M, covers matrices with at most 256 weight rows and between 2 and 16 columns. It assigns one warp per row. The rest of that description is cut off in the feed, so the details of how it splits work along K are not available here.\n\nThe items do not give speedup numbers, list which models benefit, or say which GPUs were tested. Treat the expected gain as unknown until you measure it. This build is the next one after the b13723 to b13731 run covered in the first topic.",
+      "why_it_matters": "Most local inference is single-user decode: one token at a time, or a handful when you run speculative decoding or a few parallel requests. That is exactly the few-columns regime these kernels target. Kernels tuned for big batched matrix multiply often waste the GPU here, so better small-shape kernels can make a real difference.\n\nThe kernels apply to unquantized BF16, F16 and F32 weights, not to the common Q4 or IQ quants. So the most likely winners are full-precision models, and small layers inside otherwise quantized models that stay in higher precision. Examples include small projection matrices, routers in mixture-of-experts models, or tiny draft models used for speculative decoding. The notes do not confirm any of these. They are reasonable places to look.\n\nWhat to try: if you run BF16 or F16 models on an NVIDIA GPU, benchmark tokens per second at batch size 1 and at 2 to 16 parallel sequences, before and after b13732. If you use a small draft model, test speculative decoding throughput. On a large GPU with many SMs, the fix for too few blocks may help more than on a small card.\n\nIt is also a useful lesson in how GPU efficiency works. Memory bandwidth is only reached when enough bytes are in flight. Wider loads and more warps per row are the standard tools for that.",
+      "read_first": [
+        {
+          "title": "b13732: CUDA: add mul_mat kernels for skinny matrices at few columns (#36014)",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13732",
+          "source": "llama.cpp releases",
+          "why": "It is the only source and has a compact explanation of why the old kernel underused the GPU on skinny shapes."
+        }
+      ],
+      "open_question": "Which real model layers and GPUs land in the gemv16 and small-M paths often enough to show an end-to-end decode speedup, rather than a gain at the level of a single kernel?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 1,
+        "score": 2.9
+      }
+    },
+    {
+      "id": "rust-v0-181-0-alpha-30",
+      "title": "OpenAI Codex publishes another alpha build with no release notes",
+      "lanes": [
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 27, the OpenAI Codex repository on GitHub published a release tagged rust-v0.181.0-alpha.30. That is the whole story the feed provides. The item's summary reads only \"Release 0.181.0-alpha.30\" and gives no changelog, feature list, bug fixes or breaking changes.\n\nA few things can be read from the tag itself, without guessing at the contents. The rust prefix points to the Rust codebase of the Codex agent. The version number shows the project is preparing a 0.181.0 release. The alpha.30 suffix suggests this is at least the thirtieth pre-release build on the way to that version, which points to frequent builds. The items do not say whether 0.181.0 has a target date. They also do not say how this alpha differs from alpha.29 or from the current stable release.\n\nThere is only one source, it is the primary release page, and it is thin. Anything beyond the version string would be speculation, so this briefing does not describe new features. If you want to know what changed, the next step is to open the release page and the commit history between this tag and the previous one.\n\nThis topic links to the first one in a small way. One of the llama.cpp commits today, b13729, credits OpenAI Codex (GPT-6) as an assistant on a Vulkan kernel change. That shows Codex being used on real low-level code, though it says nothing about this specific build.",
+      "why_it_matters": "Coding agents like Codex are now part of many builders' daily loop, and their behavior can change between builds. Pre-release tags shipping this often mean the tool you ran on Monday may not act the same on Friday. That matters for anyone who relies on an agent for repeatable work.\n\nA few practical habits follow from this. First, pin the agent version you use for important work, the same way you would pin a library. Only move to an alpha when you have a reason, such as a fix you need. Second, keep a small set of repeatable agent tasks as an eval: a refactor, a test-writing task, a bug fix in a known repo. Run them when you upgrade and compare diffs, test pass rates and how much review each result needed. Third, read the commit range between tags, not just the release title. When the notes are empty, as here, the commits are the only record of what changed in tool use, sandboxing or approval behavior.\n\nFor teams, decide who is allowed to run alpha builds and where. A reasonable default is alphas on personal branches or sandboxes, and stable builds for anything touching shared repos or CI. That keeps the fast feedback without putting surprises into shared work.",
+      "read_first": [
+        {
+          "title": "rust-v0.181.0-alpha.30",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.30",
+          "source": "OpenAI Codex releases",
+          "why": "It is the only source, and the release page and linked commits are where any real changes in this build will be listed."
+        }
+      ],
+      "open_question": "When a coding agent ships pre-release builds this often with few notes, what lightweight eval should a team run before trusting a new version on shared code?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 1,
+        "score": 2.9
+      }
+    }
+  ]
+}

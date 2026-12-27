@@ -2,143 +2,6 @@
   "version": 1,
   "topics": [
     {
-      "id": "accelerating-generative-ai-delivery-with-reusable-assets",
-      "title": "AWS publishes 23 reusable open source generative AI building blocks",
-      "date": "2026-11-11",
-      "logged_at": "2026-11-12T04:55:40+00:00",
-      "terms": [
-        "assets",
-        "delivery",
-        "accelerating",
-        "reusable",
-        "generative",
-        "catalog",
-        "components",
-        "curated",
-        "document",
-        "doordash",
-        "innovation",
-        "lyft"
-      ],
-      "urls": [
-        "https://aws.amazon.com/blogs/machine-learning/accelerating-generative-ai-delivery-with-reusable-assets/"
-      ],
-      "sources": [
-        "AWS machine learning blog"
-      ],
-      "primary": true
-    },
-    {
-      "id": "ai-is-heading-for-a-massive-oversupply-top-hedge-fund",
-      "title": "A hedge fund manager argues AI is heading for oversupply",
-      "date": "2026-11-11",
-      "logged_at": "2026-11-12T04:55:40+00:00",
-      "terms": [
-        "david",
-        "heading",
-        "hedge",
-        "orr",
-        "oversupply",
-        "fund",
-        "manager",
-        "prediction",
-        "massive",
-        "militia",
-        "sits",
-        "wiethe"
-      ],
-      "urls": [
-        "https://www.youtube.com/watch?v=w7Lc5Iyg-To"
-      ],
-      "sources": [
-        "@Monetary-Matters"
-      ],
-      "primary": false
-    },
-    {
-      "id": "automating-aws-agent-registry-updates-with-push-based",
-      "title": "Keeping AWS Agent Registry in sync with MCP servers automatically",
-      "date": "2026-11-11",
-      "logged_at": "2026-11-12T04:55:40+00:00",
-      "terms": [
-        "architecture",
-        "registry",
-        "automating",
-        "push",
-        "based",
-        "aws",
-        "account",
-        "automatically",
-        "cloudtrail",
-        "detects",
-        "environments",
-        "event"
-      ],
-      "urls": [
-        "https://aws.amazon.com/blogs/machine-learning/automating-aws-agent-registry-updates-with-push-based-architecture/"
-      ],
-      "sources": [
-        "AWS machine learning blog"
-      ],
-      "primary": true
-    },
-    {
-      "id": "b12300-llama-remove-non-fused-gdn-and-ubatch-dependent",
-      "title": "llama.cpp makes fused gated delta net the only code path",
-      "date": "2026-11-11",
-      "logged_at": "2026-11-12T04:55:40+00:00",
-      "terms": [
-        "32078",
-        "b12300",
-        "dependent",
-        "fused",
-        "gdn",
-        "non",
-        "remove",
-        "ubatch",
-        "llama",
-        "nodes",
-        "graph",
-        "autoregressive"
-      ],
-      "urls": [
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12300"
-      ],
-      "sources": [
-        "llama.cpp releases"
-      ],
-      "primary": true
-    },
-    {
-      "id": "last-week-month-in-ai-347-nvidia-s-spy-anthropic-s-1-4t-ipo",
-      "title": "Anthropic starts its IPO roadshow as AI valuations reach trillions",
-      "date": "2026-11-11",
-      "logged_at": "2026-11-12T04:55:40+00:00",
-      "terms": [
-        "ipo",
-        "anthropic",
-        "nvidia",
-        "1.4t",
-        "347",
-        "roadshow",
-        "month",
-        "spy",
-        "wave",
-        "blue",
-        "1.25t",
-        "amd"
-      ],
-      "urls": [
-        "https://lastweekin.ai/p/last-week-month-in-ai-347-nvidias",
-        "https://simonwillison.net/2026/Nov/11/anthropic-ipo-roadshow/"
-      ],
-      "sources": [
-        "Last Week in AI (Substack)",
-        "Simon Willison"
-      ],
-      "primary": false
-    },
-    {
       "id": "botpsy-on-device-personal-assistant-with-a-sub-billion",
       "title": "BotPsy pitches an on-device assistant on a sub-billion model",
       "date": "2026-11-12",
@@ -6003,6 +5866,86 @@
       ],
       "sources": [
         "vLLM releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "b13732-cuda-add-mul-mat-kernels-for-skinny-matrices-at-few",
+      "title": "llama.cpp adds CUDA kernels for skinny matrices at small batches",
+      "date": "2026-12-27",
+      "logged_at": "2026-12-27T13:47:38+00:00",
+      "terms": [
+        "36014",
+        "add",
+        "b13732",
+        "columns",
+        "cuda",
+        "kernels",
+        "skinny",
+        "matrices",
+        "mul",
+        "mat",
+        "blocks",
+        "bytes"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13732"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "llama-cpp-releases-b13723",
+      "title": "llama.cpp ships a run of backend fixes across Vulkan, SYCL, CUDA",
+      "date": "2026-12-27",
+      "logged_at": "2026-12-27T13:47:38+00:00",
+      "terms": [
+        "llama.cpp",
+        "12.8",
+        "cuda12.8",
+        "libraries",
+        "sycl",
+        "decode",
+        "b13723",
+        "b13724",
+        "b13725",
+        "b13726",
+        "b13727",
+        "b13728"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13723",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13724",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13725",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13726",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13727",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13728",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13729",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13730",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13731"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "rust-v0-181-0-alpha-30",
+      "title": "OpenAI Codex publishes another alpha build with no release notes",
+      "date": "2026-12-27",
+      "logged_at": "2026-12-27T13:47:38+00:00",
+      "terms": [
+        "alpha.30",
+        "rust",
+        "v0.181.0"
+      ],
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.30"
+      ],
+      "sources": [
+        "OpenAI Codex releases"
       ],
       "primary": true
     }
