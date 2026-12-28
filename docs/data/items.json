@@ -1,6 +1,70 @@
 {
-  "generated_at": "2026-12-23T20:00:27+00:00",
+  "generated_at": "2026-12-28T13:46:09+00:00",
   "items": [
+    {
+      "id": "8dd21c32e2ed3af70e5ad6dbf91b78f4",
+      "title": "The New Age of AI Models We Can t Use",
+      "url": "https://www.youtube.com/watch?v=1UDYWmmcplE",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-28T13:13:25+00:00",
+      "first_seen": "2026-12-28T13:46:09+00:00",
+      "summary": "The best AI models are increasingly reaching only a select few, and OpenAI's new Voyager program is the latest sign of that shift. NLW breaks down GPT Ada, the debate over whether Voyager is early access or a new business model, and the growing calls for safety guardrails...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
+    {
+      "id": "89c46a0e57bdfacbdd8a267170459436",
+      "title": "Inside Loom’s AI playbook: Codex, Cursor, and tiny teams",
+      "url": "https://www.lennysnewsletter.com/p/inside-looms-ai-playbook-codex-cursor",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-28T13:02:52+00:00",
+      "first_seen": "2026-12-28T13:46:09+00:00",
+      "summary": "Watch now (27 mins) | 🎙️ Loom’s Zach Waugh and Rick Messer show how they rebuilt the Loom Mac app from scratch with AI in six weeks",
+      "read_minutes": 2,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "highlight"
+    },
+    {
+      "id": "34354948f6bf08a454ad11d9b0ab45c4",
+      "title": "AI Projects for Your Holiday Break",
+      "url": "https://www.youtube.com/watch?v=T7UQ6aPqtuU",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-28T00:08:05+00:00",
+      "first_seen": "2026-12-28T13:46:09+00:00",
+      "summary": "The holiday break is the perfect time to pick up a fun AI project, and the new AIDB Holiday Hack offers six of them. NLW and Nufar Gaspar break down projects including an AI life coach, a content passion project, a personal brain, a side project HQ, game building, and...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
+    {
+      "id": "fc1c487f1fc490626b1f0fcf6b07abc3",
+      "title": "7 Trades for 2027 Beyond the AI Boom | Léo-Pierre Trudel",
+      "url": "https://www.youtube.com/watch?v=IiUeL7bry88",
+      "source": "@Monetary-Matters",
+      "source_type": "youtube",
+      "published": "2026-12-27T21:44:06+00:00",
+      "first_seen": "2026-12-28T13:46:09+00:00",
+      "summary": "Monetary Matters listeners can get 30% discounted access to annual Aurelion Research subscription: https://read.aurelionresearch.com/monetary_matters This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya's LENS ETF, their full data and comparison...",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "f5f1240a71dd3a732fb4152b589b4ef5",
       "title": "The Fed Isn't Close to Done Hiking Rates (60+ Years of Evidence) | Aahan Menon",
@@ -140,6 +204,22 @@
       "duration_sec": null,
       "themes": [],
       "bucket": "highlight"
+    },
+    {
+      "id": "b9b9d760b25556a5843373ce143f63b7",
+      "title": "The Most Important AI Stories of 2026",
+      "url": "https://www.youtube.com/watch?v=zVrcMZuhml0",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-21T19:35:29+00:00",
+      "first_seen": "2026-12-28T13:46:09+00:00",
+      "summary": "2026 was a massive transitional year for AI, shaped by safety shocks, new public voices, and a growing tension between the labs and government. NLW counts down the most important AI stories of the year, from the Hugging Face breach at number one to the Anthropic IPO and the...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
     },
     {
       "id": "a9e071d90e5d1753560edc48b72d71c6",
@@ -502,20 +582,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "6448b63f52fba3482d302a3642e8780c",
-      "title": "Anthropic Just Solved All Math",
-      "url": "https://www.youtube.com/watch?v=aDG1bHODSIg",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-12-09T16:29:51+00:00",
-      "first_seen": "2026-12-09T20:00:17+00:00",
-      "summary": "An Anthropic mathematician claims to have solved a stack of the biggest open problems in number theory with help from Claude. NLW breaks down the claims from Levent Alpoge, the reactions from mathematicians, and the debate over labs holding exclusive models that let employees...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "deeper"
-    },
-    {
       "id": "f75ea7359ce136dcf006fc6492cf7f8a",
       "title": "How Metaview hit 90% AI adoption company-wide | Nick Mayhew",
       "url": "https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company",
@@ -532,22 +598,6 @@
       "bucket": "highlight"
     },
     {
-      "id": "d185759a1108d3464c9dbab935e0c46b",
-      "title": "New AI Cryptography Threat Incites an Old Cryptography Battle",
-      "url": "https://www.youtube.com/watch?v=awlQKLd4s80",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-12-08T15:00:33+00:00",
-      "first_seen": "2026-12-08T20:00:19+00:00",
-      "summary": "A new AI cryptography threat has revived the old fight over whether strong encryption belongs to governments or to everyone. NLW breaks down the joint OpenAI and Anthropic statement, the NSA push to slow cryptography research, and what the fallout means for open models and...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "6c24fbb88ed875f8cc759c9e877c4d47",
       "title": "The management training you never got",
       "url": "https://www.lennysnewsletter.com/p/the-management-training-you-never",
@@ -559,22 +609,6 @@
       "read_minutes": 15,
       "duration_sec": null,
       "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "db58073eff7f98e25554482dffc391b4",
-      "title": "15 Ideas for Doing More With AI Right Now",
-      "url": "https://www.youtube.com/watch?v=-BjpbKmqaNE",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-12-07T19:05:37+00:00",
-      "first_seen": "2026-12-07T20:00:23+00:00",
-      "summary": "Fifteen practical ideas for getting more out of AI right now, from retrying old use cases to treating yourself as a director and editor. NLW breaks down monothreads, context audits, personal agent tests, and the case for trying Gemini 4 Neon as a second opinion. Also covered...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
       "bucket": "deeper"
     },
     {
@@ -745,22 +779,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "e602586114807fd57846867efc420c39",
-      "title": "My AI video stack: 5 workflows with Gemini 4 Neon and Claude Opus 5.5",
-      "url": "https://www.lennysnewsletter.com/p/my-ai-video-stack-5-workflows-with",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-30T13:04:13+00:00",
-      "first_seen": "2026-11-30T13:46:05+00:00",
-      "summary": "Listen now | 🎙️ Turning recordings into shorts, changelogs into pop-punk product videos, and blog posts into animated podcasts with Claude, Gemini 4 Neon, Suno, and HyperFrames",
-      "read_minutes": 2,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "highlight"
-    },
-    {
       "id": "089e09b6273341b4ac1f6065d91f4833",
       "title": "Felix Zulauf: Before a Brutal Crash in Spring 2027, I Expect a Vicious Bounce In Stocks",
       "url": "https://www.youtube.com/watch?v=TpGpUOXvxkE",
@@ -862,20 +880,6 @@
       "published": "2026-11-19T15:05:33+00:00",
       "first_seen": "2026-11-19T20:00:30+00:00",
       "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Jack Farley is joined by legendary resource investor Rick Rule to break down the impending $250 billion...",
-      "read_minutes": 3,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "c10601476e432bea894e547f9a45f487",
-      "title": "The Anthropic IPO Will Trigger a Massive VC Liquidity Wave | David Shapiro",
-      "url": "https://www.youtube.com/watch?v=cqrWhiksSCI",
-      "source": "@Monetary-Matters",
-      "source_type": "youtube",
-      "published": "2026-11-17T13:00:05+00:00",
-      "first_seen": "2026-11-17T13:46:08+00:00",
-      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Jack Farley is joined by OpenVC's David Shapiro to discuss the massive liquidity event the Anthropic...",
       "read_minutes": 3,
       "duration_sec": null,
       "themes": [],

@@ -2,145 +2,6 @@
   "version": 1,
   "topics": [
     {
-      "id": "botpsy-on-device-personal-assistant-with-a-sub-billion",
-      "title": "BotPsy pitches an on-device assistant on a sub-billion model",
-      "date": "2026-11-12",
-      "logged_at": "2026-11-12T13:48:35+00:00",
-      "terms": [
-        "assistant",
-        "botpsy",
-        "device",
-        "sub",
-        "parameter",
-        "billion",
-        "language",
-        "personal",
-        "agentic"
-      ],
-      "urls": [
-        "https://huggingface.co/blog/qvac/botpsy"
-      ],
-      "sources": [
-        "Hugging Face blog"
-      ],
-      "primary": true
-    },
-    {
-      "id": "build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai",
-      "title": "AWS shows Java teams how to build agents with Spring AI",
-      "date": "2026-11-12",
-      "logged_at": "2026-11-12T13:48:35+00:00",
-      "terms": [
-        "spring",
-        "autonomous",
-        "bedrock",
-        "amazon",
-        "build",
-        "agents",
-        "calling",
-        "deploys",
-        "java",
-        "orchestration",
-        "resilience",
-        "conversation"
-      ],
-      "urls": [
-        "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
-      ],
-      "sources": [
-        "AWS machine learning blog"
-      ],
-      "primary": true
-    },
-    {
-      "id": "gold-prices-why-i-believe-they-re-going-much-higher",
-      "title": "A gold price forecast video, and how to weigh confident claims",
-      "date": "2026-11-12",
-      "logged_at": "2026-11-12T13:48:35+00:00",
-      "terms": [
-        "gold",
-        "believe",
-        "going",
-        "higher",
-        "much",
-        "prices",
-        "theyre"
-      ],
-      "urls": [
-        "https://www.youtube.com/watch?v=FNJbma4DcR4"
-      ],
-      "sources": [
-        "@clearvaluetax9382"
-      ],
-      "primary": false
-    },
-    {
-      "id": "openai-codex-releases-0-169-0-alpha-10",
-      "title": "Codex ships a flurry of releases and lands on Amazon Bedrock",
-      "date": "2026-11-12",
-      "logged_at": "2026-11-12T13:48:35+00:00",
-      "terms": [
-        "codex",
-        "openai",
-        "0.169.0",
-        "releases0.169.0",
-        "0.170.0",
-        "releases0.170.0",
-        "release0.169.0",
-        "0.167.0",
-        "0.167.2",
-        "alpha.1",
-        "alpha.10",
-        "alpha.11"
-      ],
-      "urls": [
-        "https://aws.amazon.com/blogs/machine-learning/openai-codex-on-amazon-bedrock/",
-        "https://github.com/openai/codex/releases/tag/rust-v0.167.0-alpha.4.3",
-        "https://github.com/openai/codex/releases/tag/rust-v0.167.2",
-        "https://github.com/openai/codex/releases/tag/rust-v0.169.0-alpha.10",
-        "https://github.com/openai/codex/releases/tag/rust-v0.169.0-alpha.11",
-        "https://github.com/openai/codex/releases/tag/rust-v0.169.0-alpha.11.1",
-        "https://github.com/openai/codex/releases/tag/rust-v0.170.0-alpha.1",
-        "https://github.com/openai/codex/releases/tag/rust-v0.170.0-alpha.2",
-        "https://latent.space/p/codex-work/"
-      ],
-      "sources": [
-        "AWS machine learning blog",
-        "Latent Space",
-        "OpenAI Codex releases"
-      ],
-      "primary": true
-    },
-    {
-      "id": "were-introducing-a-new-transparency-tool-for-invalid",
-      "title": "Google Ads adds an invalid traffic card, but control stays limited",
-      "date": "2026-11-12",
-      "logged_at": "2026-11-12T13:48:35+00:00",
-      "terms": [
-        "ads",
-        "google",
-        "brookeosmundson",
-        "channel",
-        "invalid",
-        "limits",
-        "pmax",
-        "priorities",
-        "split",
-        "traffic",
-        "transparency",
-        "wont"
-      ],
-      "urls": [
-        "https://blog.google/products/ads-commerce/invalid-traffic-overview-google-ads/",
-        "https://www.searchenginejournal.com/google-ads-gives-you-more-channel-control-but-not-as-much-as-you-think/596266/"
-      ],
-      "sources": [
-        "Google Ads and Commerce blog",
-        "Search Engine Journal"
-      ],
-      "primary": true
-    },
-    {
       "id": "agentssl-can-mle-agents-leverage-unlabeled-data",
       "title": "AgentSSL tests whether ML engineering agents can use unlabeled data",
       "date": "2026-11-13",
@@ -5946,6 +5807,110 @@
       ],
       "sources": [
         "OpenAI Codex releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "7-trades-for-2027-beyond-the-ai-boom-leo-pierre-trudel",
+      "title": "A markets podcast looks at trades for 2027 beyond AI",
+      "date": "2026-12-28",
+      "logged_at": "2026-12-28T13:48:08+00:00",
+      "terms": [
+        "beyond",
+        "leo",
+        "pierre",
+        "trudel",
+        "trades",
+        "boom",
+        "aurelion",
+        "subscription",
+        "annual",
+        "discounted",
+        "listeners",
+        "access"
+      ],
+      "urls": [
+        "https://www.youtube.com/watch?v=IiUeL7bry88"
+      ],
+      "sources": [
+        "@Monetary-Matters"
+      ],
+      "primary": false
+    },
+    {
+      "id": "b13754-cuda-refactor-mmvq-kernel-configuration-36068",
+      "title": "llama.cpp refactors its CUDA MMVQ kernel configuration",
+      "date": "2026-12-28",
+      "logged_at": "2026-12-28T13:48:08+00:00",
+      "terms": [
+        "36068",
+        "b13754",
+        "configuration",
+        "kernel",
+        "mmvq",
+        "refactor",
+        "cuda",
+        "antigravity"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13754"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "dedicated-cryptanalysis-safeguards-for-gemini",
+      "title": "Google DeepMind adds dedicated cryptanalysis safeguards to Gemini",
+      "date": "2026-12-28",
+      "logged_at": "2026-12-28T13:48:08+00:00",
+      "terms": [
+        "cryptanalysis",
+        "dedicated",
+        "safeguards",
+        "gemini"
+      ],
+      "urls": [
+        "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+      ],
+      "sources": [
+        "Google DeepMind blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "llama-cpp-releases-b13743",
+      "title": "llama.cpp fixes precision, chat templates and model loading bugs",
+      "date": "2026-12-28",
+      "logged_at": "2026-12-28T13:48:08+00:00",
+      "terms": [
+        "llama.cpp",
+        "24.04",
+        "26.04",
+        "cpu",
+        "s390x",
+        "ubuntu24.04",
+        "ubuntu26.04",
+        "zdnn",
+        "cuda",
+        "12.8",
+        "cuda12",
+        "cuda12.8"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13743",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13744",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13745",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13747",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13748",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13749",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13751",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13752",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13753"
+      ],
+      "sources": [
+        "llama.cpp releases"
       ],
       "primary": true
     }

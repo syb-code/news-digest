@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T13:46:48+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 5661,
+    "output_tokens": 5478,
+    "cost_usd": 0.132204
+  },
+  "email_summary": "Today: Google DeepMind posts about dedicated cryptanalysis safeguards for Gemini, a llama.cpp CUDA refactor of the MMVQ kernel configuration, and a batch of llama.cpp fixes covering precision, chat templates and model loading. The off-lane pick is a Monetary Matters episode on market trades for 2027 beyond the AI boom.",
+  "topics": [
+    {
+      "id": "dedicated-cryptanalysis-safeguards-for-gemini",
+      "title": "Google DeepMind adds dedicated cryptanalysis safeguards to Gemini",
+      "lanes": [
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 27, 2026, the Google DeepMind blog published a post titled \"Dedicated cryptanalysis safeguards for Gemini.\" It is a primary source, straight from the lab, and it is new since last week.\n\nThat is close to everything the feed gives us. The item came with an empty summary, so there is no detail here on what the safeguards are, which Gemini models or products they cover, when they take effect, or how they were tested. Any specifics beyond the headline would be guesses, and this briefing will not make them up.\n\nWhat the title does tell us is limited but still useful. The word \"dedicated\" suggests safeguards aimed at one domain, cryptanalysis, rather than a general safety layer. Cryptanalysis is the study of breaking or weakening cryptographic systems. It sits in dual-use territory: the same knowledge helps defenders audit their crypto and helps attackers find weaknesses. A post like this usually covers some mix of capability measurement, policy on what the model will and will not help with, and the technical controls behind that policy. Whether this post covers all three, or only some of them, cannot be confirmed from the feed.\n\nOnly one source covered the story. There is no independent reporting, no reaction from security researchers, and no linked system card in the items. The right move is to read the post itself before forming a view, and to treat secondhand summaries with caution until more coverage appears.",
+      "why_it_matters": "This sits in the Frontier models lane. Labs now publish capability-specific safeguards alongside or between model releases, and these posts often change real model behavior more than a benchmark table does. If you build anything security-adjacent on Gemini, such as code review agents, dependency audits, crypto library helpers or CTF-style tutoring, a dedicated safeguard could change what the model will answer.\n\nConcrete steps. First, read the post and note exactly which models and surfaces it names, since API, consumer app and enterprise products can differ. Second, if you have security-related prompts in production, keep a small regression set of them, including clearly legitimate requests like reviewing a TLS configuration or explaining why a padding scheme is weak. Run it now and again after any Gemini update, so you can see over-refusals or behavior shifts instead of hearing about them from users. Third, if you route across several model vendors, record which one handles which security tasks, because policies in this area are diverging between labs.\n\nThere is also a process lesson. Domain safeguards are a pattern you can copy in your own products. If your agent touches a risky capability, a named policy with its own evals is easier to reason about and audit than a single generic filter.",
+      "read_first": [
+        {
+          "title": "Dedicated cryptanalysis safeguards for Gemini",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "source": "Google DeepMind blog",
+          "why": "It is the only source and the feed gave no summary, so the post itself is the only way to learn what was actually announced."
+        }
+      ],
+      "open_question": "How will dedicated cryptanalysis safeguards tell legitimate defensive work apart from attacks, and will Google publish evals that let builders check the false refusal rate for security tasks?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 2,
+        "score": 3.3
+      }
+    },
+    {
+      "id": "b13754-cuda-refactor-mmvq-kernel-configuration-36068",
+      "title": "llama.cpp refactors its CUDA MMVQ kernel configuration",
+      "lanes": [
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "llama.cpp release b13754, tagged on December 28, 2026, contains one change: \"CUDA: refactor MMVQ kernel configuration,\" pull request #36068. The release note in the feed says only \"Assisted-by: Antigravity,\" meaning the contributor disclosed that an AI coding tool helped write the change. There is no description of what moved, no benchmark numbers and no list of affected GPUs in the item.\n\nSome background helps here. In llama.cpp's CUDA backend, MMVQ refers to the kernels that multiply quantized weight matrices by a vector. That is the hot path during token generation with batch size one, the typical local chat case, where each new token needs a pass over the weights. How these kernels are configured, for example thread block sizes, how many rows each block handles and how the choice varies by quantization type and GPU generation, has a direct effect on tokens per second.\n\nThe word \"refactor\" usually means restructuring code without meaning to change behavior. Often the goal is to make later tuning easier or to unify scattered per-architecture settings in one place. But the feed does not say whether this refactor is purely structural or also changes defaults, so it would be wrong to promise a speedup or to rule out a regression.\n\nThis is a single-source item from the project's own release feed, so it is authoritative about the fact of the change but thin on its effects. The pull request on GitHub is where the reasoning and any measurements would live.",
+      "why_it_matters": "This is squarely in the Local inference lane, with an Efficiencies angle. If you run quantized GGUF models on NVIDIA GPUs, MMVQ is likely the kernel doing most of the work while your model generates text. Changes here are where small speed differences, positive or negative, tend to show up.\n\nWhat to do. If you pin llama.cpp versions in production or in a local tool, do not upgrade blindly across a kernel refactor. Run llama-bench on your actual model and quantization, for example a Q4_K_M or Q8_0 file, on your own GPU, before and after b13754, and compare token generation speed, not just prompt processing. Keep the numbers in a simple file so you have a baseline for the next kernel change. If you see a regression, the PR number gives you a precise place to report it.\n\nThere is also a process signal worth noticing. Many recent llama.cpp commits carry Assisted-by tags naming AI tools. Open source projects that disclose AI help on performance-critical code are a useful model for your own team: disclosure plus benchmarks plus review is a reasonable bar for accepting AI-written changes in hot paths.",
+      "read_first": [
+        {
+          "title": "b13754: CUDA: refactor MMVQ kernel configuration (#36068)",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13754",
+          "source": "llama.cpp releases",
+          "why": "The release page links to PR #36068, where the motivation, the changed configuration and any benchmark results should be described."
+        }
+      ],
+      "open_question": "Is this refactor groundwork for per-GPU autotuning of quantized matrix-vector kernels, and if so, how much generation speed is still left on the table on consumer cards?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 1,
+        "score": 2.9
+      }
+    },
+    {
+      "id": "llama-cpp-releases-b13743",
+      "title": "llama.cpp fixes precision, chat templates and model loading bugs",
+      "lanes": [
+        "Local inference",
+        "Frontier models",
+        "Best practices"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 28, 2026, llama.cpp shipped a run of releases from b13743 to b13753. Each is a small, focused change. The topic is flagged as not new since last week, which fits the project's steady daily release rhythm.\n\nPrecision fixes stand out. b13743 adds BF16 support for the Inkling 2 SiTU and depth mix fusions on CUDA, plus BF16 activations for Inkling 2. b13752 forces the PLaMo 2 ssm_out weight, the Mamba output projection, to BF16 or F32 during conversion and stops llama-quantize from quantizing it. The reason is specific: the input to that projection grows past 1e10, which half precision cannot hold, so F16 or quantized weights produced NaN output.\n\nModel loading and conversion got fixes too. b13748 handles MiniMax-M3.1 GGUFs that contain indexer tensors in leading dense layers without indexer.types metadata, which previously caused a tensor count mismatch at load time. b13753 records the ReLU activation for DistilBERT classification checkpoints with a pre-classifier, so rank pooling uses the right function, while keeping a fallback for older GGUF files.\n\nThree releases touch the Jinja engine used for chat templates: b13747 parses float filter strings like jinja2, b13749 fixes capitalize and title across string parts, and b13751 supports dotted attribute paths in filters. Finally, b13745 restores the scheduler reservation after decoding image embeddings, so text prefill no longer keeps reallocating buffers after an image.\n\nMost of these commits disclose AI help, naming OpenAI Codex, Claude, Claude Opus 5.6 and Antigravity.",
+      "why_it_matters": "These touch the Local inference, Frontier models and Best practices lanes, and each one maps to a concrete check.\n\nPrecision is a quality issue, not just speed. The PLaMo 2 case shows that quantizing every tensor can silently produce NaN or garbage. If you quantize models yourself, re-convert affected models with current tools rather than reusing old GGUFs, and add a quick sanity eval, a few fixed prompts with expected outputs, after every conversion. NaN output is easy to catch. Subtle degradation needs a small eval set.\n\nChat templates decide whether tool calls and system prompts render correctly. Jinja quirks can break function calling for agents in ways that look like model stupidity. If you run agents on llama.cpp server, compare its rendered prompt against the reference Python jinja2 output for your model's template.\n\nIf you mix images and text, as in multimodal agents, b13745 may cut prefill overhead after image turns. Measure prompt processing time on multi-turn image conversations before and after.\n\nOn process, a major inference project now routinely accepts disclosed AI-assisted commits with narrow scopes and clear reasoning in the messages. That is a practical template for your own repos.",
+      "read_first": [
+        {
+          "title": "llama.cpp releases: b13752",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13752",
+          "source": "llama.cpp releases",
+          "why": "The PLaMo 2 fix is a clear, well explained example of why some tensors must stay in higher precision when you quantize."
+        },
+        {
+          "title": "llama.cpp releases: b13751",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13751",
+          "source": "llama.cpp releases",
+          "why": "It is one of three Jinja fixes in a day, a reminder that chat template rendering is an active source of subtle agent bugs."
+        },
+        {
+          "title": "llama.cpp releases: b13745",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13745",
+          "source": "llama.cpp releases",
+          "why": "If you run multimodal models locally, this scheduler fix may change your prefill performance after image inputs."
+        }
+      ],
+      "open_question": "Should GGUF conversion tools automatically detect tensors whose activations overflow half precision and keep them in BF16 or F32, instead of relying on per-model fixes found after users report NaN output?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": false,
+        "lane_hits": 12,
+        "score": 2.7
+      }
+    },
+    {
+      "id": "7-trades-for-2027-beyond-the-ai-boom-leo-pierre-trudel",
+      "title": "A markets podcast looks at trades for 2027 beyond AI",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "On December 27, 2026, the Monetary Matters YouTube channel published an episode titled \"7 Trades for 2027 Beyond the AI Boom,\" featuring Léo-Pierre Trudel. This is the off-lane pick for today, included to widen the view beyond the reader's usual topics.\n\nThe feed tells us very little about the content. The summary consists only of promotional text: a discounted subscription offer for Aurelion Research for Monetary Matters listeners, and a note that the episode is sponsored by Sarmaya Partners, mentioning their LENS ETF. There is no list of the seven trades, no description of the argument and no indication of which sectors or assets are discussed. It would be guessing to say what the trades are.\n\nThe title itself carries the main signal. It frames AI as a boom, and it is asking where investors might look beyond it heading into 2027. That framing suggests the guest sees AI as a crowded theme in markets and is looking for opportunities elsewhere, though whether he is skeptical of AI or simply diversifying cannot be determined from the feed.\n\nThis is one secondary source, a sponsored podcast, not a primary source or reporting. Read it as one investor's view, and note the commercial relationships disclosed in the description. Nothing here should be taken as financial advice.",
+      "why_it_matters": "This one has no lane, so the connection is indirect but real. People who build with AI spend most of their attention on models, tools and benchmarks. Markets, though, shape the conditions you build in: how much capital flows into compute, what GPU and API prices do, which startups get funded and which vendors survive.\n\nWhen financial commentators start asking what comes after the AI boom, it is worth listening for the reasoning, not the trades. Arguments about capital spending, power, interest rates or valuations translate directly into questions for builders. Will inference prices keep falling as fast if capital tightens? Which of your vendors depend on continued funding rounds? Would a cooler market make open weight models and local inference more important to your stack?\n\nA practical exercise: after listening, write down two or three assumptions your product makes about AI costs and vendor stability over the next year. For each, note what you would do if it turned out wrong, such as switching providers, moving a workload to a smaller local model or adding caching to cut API spend. That turns a markets podcast into a short risk review for your own work, which is useful whether or not the guest's trades pay off.",
+      "read_first": [
+        {
+          "title": "7 Trades for 2027 Beyond the AI Boom | Léo-Pierre Trudel",
+          "url": "https://www.youtube.com/watch?v=IiUeL7bry88",
+          "source": "@Monetary-Matters",
+          "why": "It is the only source, and the feed summary is just sponsor text, so the episode itself is needed to hear the actual argument."
+        }
+      ],
+      "open_question": "If investor enthusiasm for AI cools in 2027, does that slow the fall in inference costs that many builders now count on, or does competition keep prices dropping anyway?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}
