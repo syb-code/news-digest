@@ -1,6 +1,38 @@
 {
-  "generated_at": "2026-12-28T13:46:09+00:00",
+  "generated_at": "2026-12-28T20:00:18+00:00",
   "items": [
+    {
+      "id": "b9b9d760b25556a5843373ce143f63b7",
+      "title": "The Most Important AI Stories of 2026",
+      "url": "https://www.youtube.com/watch?v=zVrcMZuhml0",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-28T20:00:06+00:00",
+      "first_seen": "2026-12-28T13:46:09+00:00",
+      "summary": "2026 was a massive transitional year for AI, shaped by safety shocks, new public voices, and a growing tension between the labs and government. NLW counts down the most important AI stories of the year, from the Hugging Face breach at number one to the Anthropic IPO and the...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
+    {
+      "id": "8dd642e3e6082c96a1e3a1038233b7a3",
+      "title": "🎙️ How I AI: Inside Microsoft’s bet on AI coworkers + Loom’s AI playbook",
+      "url": "https://www.lennysnewsletter.com/p/how-i-ai-inside-microsofts-bet-on",
+      "source": "Lenny’s Newsletter (Substack)",
+      "source_type": "rss",
+      "published": "2026-12-28T16:01:03+00:00",
+      "first_seen": "2026-12-28T20:00:18+00:00",
+      "summary": "Your weekly listens from How I AI, part of the Lenny’s Podcast Network",
+      "read_minutes": 7,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "8dd21c32e2ed3af70e5ad6dbf91b78f4",
       "title": "The New Age of AI Models We Can t Use",
@@ -204,22 +236,6 @@
       "duration_sec": null,
       "themes": [],
       "bucket": "highlight"
-    },
-    {
-      "id": "b9b9d760b25556a5843373ce143f63b7",
-      "title": "The Most Important AI Stories of 2026",
-      "url": "https://www.youtube.com/watch?v=zVrcMZuhml0",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-12-21T19:35:29+00:00",
-      "first_seen": "2026-12-28T13:46:09+00:00",
-      "summary": "2026 was a massive transitional year for AI, shaped by safety shocks, new public voices, and a growing tension between the labs and government. NLW counts down the most important AI stories of the year, from the Hugging Face breach at number one to the Anthropic IPO and the...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
     },
     {
       "id": "a9e071d90e5d1753560edc48b72d71c6",
@@ -760,22 +776,6 @@
       "read_minutes": 7,
       "duration_sec": null,
       "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "596000edd871adcc78d3742d475ce240",
-      "title": "🎙️ How I AI: My late-2026 model bench + 5 AI video workflows I actually use",
-      "url": "https://www.lennysnewsletter.com/p/how-i-ai-my-late-2026-model-bench",
-      "source": "Lenny’s Newsletter (Substack)",
-      "source_type": "rss",
-      "published": "2026-11-30T16:02:00+00:00",
-      "first_seen": "2026-11-30T20:00:18+00:00",
-      "summary": "Your weekly listens from How I AI, part of the Lenny's Podcast Network",
-      "read_minutes": 7,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
       "bucket": "deeper"
     },
     {
