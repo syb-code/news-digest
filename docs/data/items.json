@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-28T20:00:18+00:00",
+  "generated_at": "2026-12-29T20:00:23+00:00",
   "items": [
+    {
+      "id": "4a316a4aab6e1e1c8ceef73a72bde2e2",
+      "title": "The AI Boom Will End in Tears (Just Not in 2027) | Luca Paolini | Pictet Asset Management",
+      "url": "https://www.youtube.com/watch?v=-rzuFjrO_EM",
+      "source": "@Monetary-Matters",
+      "source_type": "youtube",
+      "published": "2026-12-29T14:00:22+00:00",
+      "first_seen": "2026-12-29T20:00:23+00:00",
+      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Luca Paolini, Chief Strategist at Pictet Asset Management, joins Monetary Matters to discuss his 2027...",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "b9b9d760b25556a5843373ce143f63b7",
       "title": "The Most Important AI Stories of 2026",
@@ -867,20 +883,6 @@
       "first_seen": "2026-11-21T13:46:04+00:00",
       "summary": "Introducing GPT-6.2 Astra and Sol, External sandboxes for coding agents, a paper on Self-Improvement Memory Enables Continual Recursive Self-Improvement, and many more!",
       "read_minutes": 6,
-      "duration_sec": null,
-      "themes": [],
-      "bucket": "deeper"
-    },
-    {
-      "id": "7630e4dc10fdc41e0e69fe5233b814b6",
-      "title": "The $250 Billion Copper Crisis is Only Getting Worse | Rick Rule",
-      "url": "https://www.youtube.com/watch?v=Z-sZ4SRM6qA",
-      "source": "@Monetary-Matters",
-      "source_type": "youtube",
-      "published": "2026-11-19T15:05:33+00:00",
-      "first_seen": "2026-11-19T20:00:30+00:00",
-      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Jack Farley is joined by legendary resource investor Rick Rule to break down the impending $250 billion...",
-      "read_minutes": 3,
       "duration_sec": null,
       "themes": [],
       "bucket": "deeper"
