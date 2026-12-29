@@ -5,19 +5,19 @@
 // Worker that already serves the dashboard's summaries starts them instead,
 // through workflow_dispatch on .github/workflows/daily.yml:
 //   05:45 America/Los_Angeles  run "morning"  feeds, briefing, email, dashboard
-//   12:00 America/Los_Angeles  run "noon"     feeds and dashboard only
 //
 // Cloudflare cron triggers run in UTC, and Los Angeles is UTC-7 in summer and
-// UTC-8 in winter, so each local time gets one expression that fires at both
-// UTC hours. dispatchDigest then works out the local time of the firing and
-// starts a run only when it is exactly 05:45 or 12:00 there: one run per time,
-// every day, on both sides of a clock change.
+// UTC-8 in winter, so the cron expression fires at both UTC hours.
+// dispatchDigest then works out the local time of the firing and starts a run
+// only when it is exactly 05:45 there: one run a day, on both sides of a clock
+// change.
 //
 //   45 12,13 * * *   (12:45 UTC is 05:45 PDT, 13:45 UTC is 05:45 PST)
-//   0 19,20 * * *    (19:00 UTC is 12:00 PDT, 20:00 UTC is 12:00 PST)
 //
-// To change the times, change DIGEST_RUNS below and both cron expressions,
-// and the schedule note in config.yml.
+// To change the time, change DIGEST_RUNS below, the cron expression and the
+// schedule note in config.yml. To add a second run a day, add its time to
+// DIGEST_RUNS with the run "refresh" (feeds and dashboard only) and a cron
+// expression for it.
 //
 // Setup, once:
 //
@@ -37,7 +37,7 @@
 //      Or from a terminal: npx wrangler secret put GH_DISPATCH_TOKEN --name <worker>
 //
 //   3. Same Worker > Settings > Trigger Events > Add > Cron Triggers. Add the
-//      two expressions above, one at a time, exactly as written.
+//      expression above, exactly as written.
 //
 //   4. Edit code: paste this whole file right below the access guard
 //      (worker/auth-guard.js) at the top of your Worker, then change the last
@@ -50,7 +50,7 @@
 //
 //   5. Check it: in the GitHub repository, set the variable DIGEST_ENABLED to
 //      true (Settings > Secrets and variables > Actions > Variables). After the
-//      next 05:45 or 12:00, Workers > your Worker > Logs shows "News digest:
+//      next 05:45, Workers > your Worker > Logs shows "News digest:
 //      started the morning run", and the Actions tab shows the run. A firing
 //      at the other UTC hour logs "not a digest time": that is expected.
 //      Locally: npx wrangler dev --test-scheduled, then open
@@ -76,7 +76,7 @@
 // reachable from the web.
 
 const DIGEST_TIME_ZONE = "America/Los_Angeles";
-const DIGEST_RUNS = { "05:45": "morning", "12:00": "noon" }; // local time -> workflow input "run"
+const DIGEST_RUNS = { "05:45": "morning" }; // local time -> workflow input "run"
 const DIGEST_WORKFLOW = "daily.yml";
 const DIGEST_BRANCH = "main";
 const DIGEST_RETRY_MS = 10000; // wait this long before looking for the run, and before the one retry
@@ -136,7 +136,7 @@ async function digestDispatch(repo, run, env) {
 
 // Whether a run of this kind was created in the last DIGEST_RECENT_MS: true,
 // false, or null when the list of runs cannot be read. The workflow names its
-// runs "Daily digest (morning)" and "Daily digest (noon)".
+// runs "Daily digest (morning)" and "Daily digest (refresh)".
 async function digestRunExists(repo, run, env) {
   const url = `https://api.github.com/repos/${repo}/actions/workflows/${DIGEST_WORKFLOW}/runs`
     + `?event=workflow_dispatch&branch=${DIGEST_BRANCH}&per_page=20`;

@@ -9,7 +9,7 @@
              worker: every route and status of contract section 11, both
              keys, the size caps, the ticker check, the 30 ticker limit,
              remove forgets the state and the analysis, the refresh limit,
-             and the cron at 05:45 (both workflows) and 12:00 (daily only).
+             and the cron at 05:45 (both workflows) and at no other time.
              Also the races and limits of the security review: two refreshes
              together, a remove during a slow upload, metadata over 1024
              bytes, bodies that never end, the overrides of a removed ticker
@@ -798,7 +798,7 @@ class WorkerdTests(unittest.TestCase):
         for name in ("list", "ingest config"):
             self.assertEqual(self.status(name, "no kv"), (500, {"error": "STOCKS_KV is not bound on this worker"}))
 
-    def test_the_cron_starts_both_runs_at_545_and_only_the_digest_at_noon(self):
+    def test_the_cron_starts_both_runs_at_545_and_nothing_at_noon(self):
         def workflows(name, inst="full"):
             return [(c["url"].split("/workflows/")[1].split("/")[0], json.loads(c["body"])["inputs"])
                     for c in self.r(name, inst)["github"]]
@@ -806,7 +806,7 @@ class WorkerdTests(unittest.TestCase):
         both = [("daily.yml", {"run": "morning"}), ("stocks.yml", {"reason": "scheduled"})]
         self.assertEqual(workflows("cron 05:45 summer"), both)
         self.assertEqual(workflows("cron 05:45 winter"), both)
-        self.assertEqual(workflows("cron noon"), [("daily.yml", {"run": "noon"})])
+        self.assertEqual(workflows("cron noon"), [])
         self.assertEqual(workflows("cron off time"), [])
         for name in ("cron 05:45 summer", "cron 05:45 winter", "cron noon", "cron off time"):
             self.assertEqual(self.r(name)["outcome"], "ok", name)

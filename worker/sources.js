@@ -5,7 +5,7 @@
 // "handle": "name"}. This block checks the handle and starts the repository's
 // "X accounts" workflow (.github/workflows/sources.yml) through
 // workflow_dispatch. The workflow edits data/x_accounts.json, commits it and
-// starts a noon run, so the published dashboard shows the change a couple of
+// starts a refresh run, so the published dashboard shows the change a couple of
 // minutes later. The Worker never writes to the repository itself: its token
 // can start workflows and nothing else.
 //

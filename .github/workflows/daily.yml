@@ -1,12 +1,13 @@
 name: Daily digest
 run-name: Daily digest (${{ inputs.run }})
 
-# One workflow, two runs a day, both started by the Cloudflare Worker cron in
-# worker/scheduler.js through workflow_dispatch (GitHub's own cron runs hours
-# late for this repository):
+# One workflow, two kinds of run. The Cloudflare Worker cron in
+# worker/scheduler.js starts the morning run once a day through
+# workflow_dispatch (GitHub's own cron runs hours late for this repository):
 #   morning (5:45 AM America/Los_Angeles)  refresh the feeds, write the
 #           learning briefing, commit, deploy the dashboard, send the email.
-#   noon    (12:00 PM)                     refresh the feeds, commit, deploy.
+#   refresh (no set time)                  refresh the feeds, commit, deploy.
+#           Started by sources.yml after an edit of the X accounts, or by hand.
 #
 # Jobs, and why each one is separate:
 #   build   installs the hash-locked packages (requirements.lock) and fetches
@@ -42,8 +43,9 @@ run-name: Daily digest (${{ inputs.run }})
 # The morning email is meant to arrive by 6:00. The steps that can be slow each
 # have a time limit inside the step, and a fallback, so a slow day ends early
 # with less instead of late or not at all:
-#   feeds        3 minutes on the morning run (FEED_RUN_SECONDS; 6 at noon). A
-#                source not reached keeps its earlier items until noon.
+#   feeds        3 minutes on the morning run (FEED_RUN_SECONDS; 6 on a
+#                refresh). A source not reached keeps its earlier items until
+#                the next run.
 #   candidates   85 seconds, then once more from the feeds alone (--no-fetch).
 #   briefing     brief.py gives the model about 4 minutes and then writes
 #                the briefing from the headlines alone. If brief.py itself is
@@ -62,11 +64,11 @@ on:
   workflow_dispatch:
     inputs:
       run:
-        description: 'morning: feeds, briefing, email and dashboard. noon: feeds and dashboard.'
+        description: 'morning: feeds, briefing, email and dashboard. refresh: feeds and dashboard.'
         type: choice
         options:
           - morning
-          - noon
+          - refresh
         default: morning
         required: true
 
@@ -113,7 +115,8 @@ jobs:
           pip install --require-hashes -r requirements-build.lock
           pip install --require-hashes --no-build-isolation -r requirements.lock
       # The morning run has the email to send by 6:00, so it gives the feeds
-      # half the usual time; a source it does not reach is fetched at noon.
+      # half the usual time; a source it does not reach is fetched by the
+      # next run.
       - name: Fetch and build
         env:
           FEED_RUN_SECONDS: ${{ inputs.run == 'morning' && '180' || '' }}

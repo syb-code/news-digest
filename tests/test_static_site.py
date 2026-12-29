@@ -34,7 +34,7 @@ FONTS = os.path.join(DOCS, "assets", "learn", "fonts")
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; "
        "connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'")
-FOOTER = "Feeds refresh twice a day. The morning email and briefing follow."
+FOOTER = "Feeds refresh once a day. The morning email and briefing follow."
 # What a line of JavaScript can use to turn a string into markup or code.
 HTML_SINKS = re.compile(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function|"
                         r"\.style\b|setAttribute\(\s*['\"]style|cssText|srcdoc")

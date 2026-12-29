@@ -46,7 +46,7 @@ TICKERS_PRIVATE = "The ticker list is private: keep it in the Worker, not in con
 
 DEFAULTS = {
     "timezone": "America/Los_Angeles",
-    "schedule": {"morning": "05:45", "noon": "12:00"},
+    "schedule": {"morning": "05:45"},
     "feeds": {name: [] for name in FEED_LISTS},
     "themes": {},
     "learn": {
