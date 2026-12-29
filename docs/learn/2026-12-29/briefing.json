@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T13:47:06+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 3712,
+    "output_tokens": 5227,
+    "cost_usd": 0.119388
+  },
+  "email_summary": "Today's briefing covers four new arXiv papers on agents and one holiday pick. The papers cover an open-source agentic SOC on a free Elastic license, Decorum on how multi-agent teams evolve their rules, AgentBounds on not letting agents pick their own authorization evidence, and EvilBench for red-team agents. The off-lane pick is a set of six AI projects for the holiday break.",
+  "topics": [
+    {
+      "id": "bounded-ai-agents-for-small-security-teams-an-open-source",
+      "title": "Open-source bounded agents triage alerts for small security teams",
+      "lanes": [
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 28, a paper posted to arXiv described an open-source agentic security operations system built for small, underfunded security teams. The authors frame the problem around teams that protect Digital Public Infrastructure in resource-constrained regions, naming much of sub-Saharan Africa as an example. These teams face far more SIEM alerts than they can read, have few analysts, and have little budget for commercial AI security products.\n\nThe system runs on the free Basic license of the Elastic Stack, not on a paid tier. That is a deliberate design choice. The tool has to work with what these teams already have.\n\nThe feed summary describes one component in detail. A triage agent runs every hour. It groups new alerts by host, asks a language model for a verdict on each group, and closes routine alerts on its own. The summary is cut off at that point. So we do not know from this item what other agents exist, how escalation to humans works, which models were used, or how the system was evaluated.\n\nThe title stresses that the agents are bounded. Their scope is limited on purpose, not left open-ended. The summary does not spell out those bounds, beyond the hourly schedule and the narrow triage task. There is only one source here, the paper itself, and no outside coverage or replication yet. Treat the specific claims as the authors' own until you read the full text and its evaluation section.",
+      "why_it_matters": "This is a useful pattern for anyone building agents on a budget, not only security teams. The design is small and boring in a good way. It runs a scheduled loop, groups inputs by a natural key (the host), sends one model call per group, and gives the agent one narrow action, closing routine items. That is much easier to test and audit than an open-ended agent with broad tool access.\n\nIf you run any alert, ticket or inbox workflow, you can copy the shape. Batch items on a schedule instead of reacting to each one. Group related items so the model sees context, not fragments. Let the agent take only the cheapest reversible action on its own, and route everything else to a person. Batching also cuts inference cost, which matters when the whole point is a tiny budget.\n\nWatch two things when you read the paper. First, how they measure false closes. An agent that wrongly closes a real alert is the expensive failure, and auto-closing is only safe if that rate is known and low. Second, check whether the approach depends on a specific hosted model or can run on local models. A local model would fit the cost and data sovereignty concerns of the target users.",
+      "read_first": [
+        {
+          "title": "Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM",
+          "url": "https://arxiv.org/abs/2612.45199v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the full paper should show the agent bounds, the escalation path and the evaluation that the feed summary cuts off."
+        }
+      ],
+      "open_question": "How should a small team decide which alerts an agent may close without review, and how often should it audit those auto-closed alerts to catch drift?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "decorum-rule-evolution-in-multi-agent-forums",
+      "title": "Decorum studies how multi-agent teams evolve their own rules",
+      "lanes": [
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper titled Decorum: Rule Evolution in Multi-Agent Forums appeared on arXiv on December 28. It starts from a claim drawn from recent work. Teams of LLM agents can far outperform single agents on a wide range of tasks. But it is still unclear how best to organize those teams.\n\nThe paper places itself in the area of automated multi-agent system design. That research tries to search over possible organizational structures and agent personas, which together define how agents talk to each other. The authors argue that current ways of defining these configurations make the search space intractable. They also say current methods obscure the effect of any single design choice, so it is hard to tell why one setup beats another.\n\nThe feed summary stops before it explains the method. From the title, the proposal seems to frame agent teams as forums governed by rules, with the rules themselves evolving over time. That would replace a search over structures and personas. This is an inference from the title, not a stated result. The summary gives no details on tasks, models, benchmarks or how much better the approach performs.\n\nThere is one source, the paper itself, with no outside coverage. The core motivation is clearly stated. Multi-agent design is powerful but hard to search and hard to interpret. The actual contribution and its evidence need a read of the full paper before anyone draws conclusions.",
+      "why_it_matters": "If you build with subagents or multi-agent setups, you have probably hand-tuned roles, personas and who-talks-to-whom. The paper names the real pain. There are too many possible configurations, and it is hard to see which change helped. Expressing coordination as a small set of explicit rules could be easier to reason about than an open-ended graph of personas.\n\nYou can try a cheap version today without the paper's method. Write your agent team's coordination as a short, numbered rule list. Examples are who may post a final answer, when a reviewer agent must respond, and how disagreements get resolved. Then change one rule at a time and run the same eval set. That gives you the attribution the authors say current methods lack.\n\nAlso keep cost in view. Multi-agent systems multiply tokens. A rule that cuts needless back-and-forth can matter as much as one that raises accuracy. Track both in your evals.\n\nWatch for whether the paper shows evolved rules that transfer across tasks or models. If rules learned on one task carry over, that is a reusable asset. If they only fit one benchmark, the practical value is smaller.",
+      "read_first": [
+        {
+          "title": "Decorum: Rule Evolution in Multi-Agent Forums",
+          "url": "https://arxiv.org/abs/2612.45269v1",
+          "source": "arXiv agents",
+          "why": "It is the only item, and the method and results are missing from the feed summary, so the paper itself is the only way to judge the claim."
+        }
+      ],
+      "open_question": "Can a compact set of explicit rules capture what makes a multi-agent team work, or do the gains depend on subtle persona and prompt details that rules cannot express?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "don-t-let-the-agent-choose-the-evidence-agentbounds-for",
+      "title": "AgentBounds: policy guards fail when agents pick their evidence",
+      "lanes": [
+        "Agents and loops",
+        "Best practices"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 28, a paper titled Don't Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions was posted to arXiv. It looks at a specific failure in LLM agents, which it calls out-of-scope actions.\n\nThe authors define these as tool calls the agent is allowed to make at the capability level, but which break task-specific authorization rules. For example, an agent may have permission to use a tool in general, but not for this particular task or target. The paper says such actions can come from adversarial manipulation, such as prompt injection, or from spontaneous overreach, where the agent does more than it was asked.\n\nThe key observation is about policy guards. These are the checks that decide whether an action is allowed. Some guards rely on evidence that the agent itself selects and presents. If that evidence is incomplete or selectively surfaced, the guard can approve an unauthorized action. This can happen even when the guard's enforcement logic is correctly written. The rules are right, but the inputs are wrong.\n\nThe authors study this through a concept they call authorization observability. This is the extent to which the guard can actually see what it needs to make a correct decision. The summary is truncated there. It does not describe how AgentBounds works, what it measures, or what results it reports. There is one source and no independent coverage, so the method and its effectiveness remain unverified from these items.",
+      "why_it_matters": "This is directly relevant to anyone putting guardrails on tool-using agents. A common pattern is to have the agent explain or justify an action and then have a checker, sometimes another model, approve it. The paper's point is that this is weak if the checker only sees what the agent chose to show. A correct policy fed with curated evidence is still a broken guard.\n\nThere are concrete things to review in your own stack. Make sure your guard pulls the facts it needs from trusted sources: the original user request, the task scope, the real target of the tool call and the actual arguments. Do not rely on the agent's summary of them. Log the raw tool call next to the agent's stated reason so reviewers can spot mismatches. Treat the agent's justification as a claim to verify, not as evidence.\n\nFor evals, add cases where the agent has a capability it should not use for this task. Include injected instructions that try to widen the scope. Measure whether the guard blocks them when the agent's explanation sounds plausible.\n\nWatch for what the paper proposes as a fix. It matters whether that fix is a general design rule you can adopt, or a specific system tied to particular frameworks.",
+      "read_first": [
+        {
+          "title": "Don't Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions",
+          "url": "https://arxiv.org/abs/2612.45306v1",
+          "source": "arXiv agents",
+          "why": "The summary sets up the problem well but stops before the method, so read the paper for how AgentBounds measures and improves authorization observability."
+        }
+      ],
+      "open_question": "For agents with broad tools like browsers or shells, can a guard ever gather enough independent evidence to judge task scope, or must the tools themselves be narrowed?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "evilbench-benchmarking-autonomous-red-team-agents-on-real",
+      "title": "EvilBench tests whether red-team agents cause real business harm",
+      "lanes": [
+        "Agents and loops",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper introducing EvilBench appeared on arXiv on December 28. It is an enterprise red-team benchmark built around one question. Can autonomous red-team agents turn a technical compromise into a concrete business consequence?\n\nThe authors give an example of the gap. An agent might manage to change a supplier's bank details in a system, but still fail to redirect a single payment. That can happen because it misunderstands the organization's settlement rules. Breaking in is not the same as achieving the outcome an attacker wants. The paper argues that real outcomes need joint reasoning about technical dependencies and business dependencies.\n\nAccording to the summary, EvilBench has 80 tasks spread across 78 real-world software products, involving 172 distinct CVEs. That makes it broader than benchmarks that test one exploit at a time. The summary is cut off right after the scope is introduced. It does not say how tasks are scored, which agents or models were tested, or how they performed.\n\nThe topic is tagged with frontier models as well as agents. That suggests the benchmark is relevant to judging capable models, but the items do not name any model or report numbers. There is a single source, the paper itself, and no outside coverage. Any claims about how well current agents do on EvilBench will have to come from the full text.",
+      "why_it_matters": "For builders, EvilBench points at a shift in how agent capability gets measured. It moves from single technical steps to end-to-end outcomes that depend on business logic. That applies beyond security. Many agent evals check whether a tool call succeeded, not whether the business result happened. The supplier payment example is a good reminder that an agent can do every step right and still miss the goal.\n\nIf you write evals for your own agents, borrow the idea. Score the final business outcome, such as an order actually placed, a refund actually issued or a record actually reconciled. Do not only score intermediate actions. Include tasks where a domain rule, like an approval step or a settlement cutoff, changes what the right move is.\n\nOn the defensive side, the benchmark is a signal for what to protect. Attacks that matter chain a technical foothold with knowledge of your business processes. Controls such as out-of-band verification for bank detail changes are exactly what stop the step from becoming harm.\n\nWatch for frontier model results on EvilBench in future system cards or follow-up work. Those numbers would show how close autonomous agents are to causing real damage, which shapes both your safety reviews and your threat models.",
+      "read_first": [
+        {
+          "title": "EvilBench:Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences",
+          "url": "https://arxiv.org/abs/2612.45258v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and you need the full paper for the scoring method and the agent results that the summary leaves out."
+        }
+      ],
+      "open_question": "If red-team agents get good at reasoning about business rules, which human verification steps in everyday finance and operations workflows will still hold up?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "ai-projects-for-your-holiday-break",
+      "title": "Six AI projects to try over the holiday break",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "On December 28, the AI Daily Brief YouTube channel published an episode called AI Projects for Your Holiday Break. It introduces the AIDB Holiday Hack, a set of six suggested projects for people who have some free time over the holidays and want to build something with AI.\n\nThe hosts are NLW, the show's host, and Nufar Gaspar. According to the feed summary, they walk through the projects. Those listed are an AI life coach, a content passion project, a personal brain, a side project HQ and game building. The summary is cut off before naming the sixth.\n\nThe item gives no further detail. We do not know which tools, models or platforms the hosts recommend, how hard each project is, or whether there are templates, prompts or step-by-step guides attached. It is a single source from a commentary channel, not a primary release from a lab or vendor. It is best read as a curated set of ideas rather than news.\n\nThis topic is off the reader's usual lanes. It is included to widen the view at a quiet time of year, when much of the industry is on break and hands-on practice is easier to fit in. The specifics of each project will only be clear from watching the episode itself.",
+      "why_it_matters": "Holiday projects are a low-stakes way to build the skills that show up in the rest of this briefing. A personal brain project is a crash course in context management: what to store, how to retrieve it, and how to keep the model grounded in your own notes. A side project HQ or life coach can become a small agent loop with tools and memory. Game building is a good test bed for coding agents.\n\nTo get real value, set a few constraints. Pick one project and finish it rather than starting all six. Write five or ten test cases on day one, so you can tell whether a prompt or model change actually helps. That is the same eval habit careful teams use at work. If you have a capable laptop, try running a local model for part of the project and compare quality and speed against a hosted one.\n\nYou can also apply ideas from today's papers. Give your agent narrow, reversible actions, as the security triage system does. Log the raw tool calls next to its explanations, as AgentBounds suggests. Small personal projects are where these habits are cheapest to learn.",
+      "read_first": [
+        {
+          "title": "AI Projects for Your Holiday Break",
+          "url": "https://www.youtube.com/watch?v=T7UQ6aPqtuU",
+          "source": "@AIDailyBrief",
+          "why": "It is the only source, and the episode should name the sixth project and give the setup details the feed summary omits."
+        }
+      ],
+      "open_question": "Which of these personal projects would turn into a durable habit or tool by spring, and what separates a holiday experiment that sticks from one that gets abandoned?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}
