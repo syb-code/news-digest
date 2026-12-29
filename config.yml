@@ -9,14 +9,12 @@
 # The time zone for the schedule, the briefing date and the email.
 timezone: America/Los_Angeles
 
-# When the runs happen, in the time zone above. This is a note for you: the
-# Cloudflare Worker that starts the runs keeps its own copy of these times
+# When the daily run happens, in the time zone above. This is a note for you:
+# the Cloudflare Worker that starts the run keeps its own copy of this time
 # (worker/scheduler.js), so change both together.
 #   morning  refresh the feeds, write the learning briefing, send the email
-#   noon     refresh the feeds and update the dashboard only
 schedule:
   morning: "05:45"
-  noon: "12:00"
 
 # Sources for scripts/fetch_and_build.py. Every feed is fetched once per run;
 # a source that fails, or takes more than a minute, keeps its earlier items

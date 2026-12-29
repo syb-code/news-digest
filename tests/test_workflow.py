@@ -1,5 +1,5 @@
 """Offline checks of .github/workflows/daily.yml: triggers, gates, permissions,
-which jobs see which secrets, which jobs run on a morning or a noon run, and
+which jobs see which secrets, which jobs run on a morning or a refresh run, and
 the two shell steps that guard what is committed and published (run here with
 bash and jq against temporary folders). Also worker/scheduler.js: static
 checks, and its dispatch and retry behavior run in node with fetch mocked."""
@@ -110,7 +110,7 @@ class TriggerAndGateTests(unittest.TestCase):
         on = self.doc.get("on", self.doc.get(True))  # YAML 1.1 reads a bare on as true
         self.assertEqual(list(on), ["workflow_dispatch"])
         run = on["workflow_dispatch"]["inputs"]["run"]
-        self.assertEqual((run["type"], run["options"], run["default"]), ("choice", ["morning", "noon"], "morning"))
+        self.assertEqual((run["type"], run["options"], run["default"]), ("choice", ["morning", "refresh"], "morning"))
         for word in ("pull_request", "pull_request_target", "schedule:", "push:", "workflow_run"):
             self.assertNotIn(word, self.text)
         self.assertEqual(self.doc["run-name"], "Daily digest (${{ inputs.run }})")
@@ -121,13 +121,13 @@ class TriggerAndGateTests(unittest.TestCase):
             self.assertIn("vars.DIGEST_ENABLED == 'true'", job["if"], name)
         self.assertNotIn("github.repository ==", self.text)
         self.assertEqual(simulate(self.doc, enabled=""), {})
-        self.assertEqual(simulate(self.doc, enabled="false", run="noon"), {})
+        self.assertEqual(simulate(self.doc, enabled="false", run="refresh"), {})
 
     def test_morning_runs_every_job(self):
         self.assertEqual(simulate(self.doc), dict.fromkeys(JOBS, "success"))
 
-    def test_noon_skips_brief_render_and_email(self):
-        self.assertEqual(simulate(self.doc, run="noon"), {"build": "success", "commit": "success", "deploy": "success"})
+    def test_refresh_skips_brief_render_and_email(self):
+        self.assertEqual(simulate(self.doc, run="refresh"), {"build": "success", "commit": "success", "deploy": "success"})
         for name in MORNING_ONLY:
             self.assertIn("inputs.run == 'morning'", self.doc["jobs"][name]["if"], name)
         for name in ("build", "commit", "deploy"):
@@ -233,7 +233,7 @@ class SixOClockTests(unittest.TestCase):
 
     def test_other_branches_never_write_send_or_see_secrets(self):
         self.assertEqual(simulate(self.doc, ref="refs/heads/feature"), {"build": "success"})
-        self.assertEqual(simulate(self.doc, ref="refs/heads/feature", run="noon"), {"build": "success"})
+        self.assertEqual(simulate(self.doc, ref="refs/heads/feature", run="refresh"), {"build": "success"})
 
 
 class PermissionAndSecretTests(unittest.TestCase):
@@ -530,7 +530,7 @@ echo "{\\"first\\": \\"$first\\"}" > "$out"
         os.symlink("/etc/passwd", os.path.join(self.repo, "docs/data/twitter_posts.json"))
         self.assertEqual(self.stage(["docs/data/items.json"]), ["docs/data/items.json"])
 
-    def test_noon_copies_the_data_files(self):
+    def test_refresh_copies_the_data_files(self):
         res, listed = self.copy(self.artifacts(learn=False))
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
         self.assertEqual(listed, ["docs/data/items.json", "docs/data/twitter_posts.json", "data/youtube_channels.json"])
@@ -668,10 +668,10 @@ echo "{\\"first\\": \\"$first\\"}" > "$out"
         self.write(os.path.join(self.repo, "docs/data/items.json"), '{"items": [2]}')
         with open(listed, "w", encoding="utf-8") as f:
             f.write("docs/data/items.json\n")
-        res = self.bash(script, dict(env, RUN="noon"))
+        res = self.bash(script, dict(env, RUN="refresh"))
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
         self.assertEqual(git("log", "--format=%s", "-3", "main", cwd=origin).splitlines(),
-                         ["update items.json (noon run)", "meanwhile", "update items.json and the briefing (morning run)"])
+                         ["update items.json (refresh run)", "meanwhile", "update items.json and the briefing (morning run)"])
 
     # ------------------------------------------------ deploy: build the site
 
@@ -762,13 +762,13 @@ class SchedulerStaticTests(unittest.TestCase):
         self.assertNotRegex(self.text, r"(?m)^\s*export\b")
         self.assertIn("async function dispatchDigest(event, env, ctx)", self.text)
         self.assertIn("45 12,13 * * *", self.text)
-        self.assertIn("0 19,20 * * *", self.text)
+        self.assertNotIn("19,20", self.text)  # one run a day
         self.assertIn("export default { ...original, fetch: protect(", self.text)
         self.assertIn("scheduled: dispatchDigest }", self.text)
         self.assertIn('const DIGEST_WORKFLOW = "daily.yml";', self.text)
         self.assertIn('const DIGEST_BRANCH = "main";', self.text)
         self.assertIn("https://api.github.com/repos/${repo}/actions/workflows/${DIGEST_WORKFLOW}/dispatches", self.text)
-        self.assertIn('const DIGEST_RUNS = { "05:45": "morning", "12:00": "noon" };', self.text)
+        self.assertIn('const DIGEST_RUNS = { "05:45": "morning" };', self.text)
         for header in ("Authorization", "application/vnd.github+json", "X-GitHub-Api-Version", "2022-11-28",
                        "news-digest-scheduler"):
             self.assertIn(header, self.text)
@@ -847,7 +847,7 @@ class SchedulerBehaviorTests(unittest.TestCase):
         "accepted": {"posts": [204]},
         "refused": {"posts": [401]},
         "5xx, run exists": {"posts": [502], "lists": [[[20, MORNING_TITLE], [86400, MORNING_TITLE]]]},
-        "5xx, no run": {"posts": [503, 204], "lists": [[[86400, MORNING_TITLE], [30, "Daily digest (noon)"]]]},
+        "5xx, no run": {"posts": [503, 204], "lists": [[[86400, MORNING_TITLE], [30, "Daily digest (refresh)"]]]},
         "5xx, old run only": {"posts": [500, 204], "lists": [[[121, MORNING_TITLE]]]},
         "5xx, list unreadable": {"posts": [502], "lists": [500]},
         "5xx, list unreachable": {"posts": [502], "lists": ["network"]},
@@ -856,8 +856,7 @@ class SchedulerBehaviorTests(unittest.TestCase):
         "network, run exists": {"posts": ["network"], "lists": [[[5, MORNING_TITLE]]]},
         "network, list unreachable": {"posts": ["network", 204], "lists": ["network"]},
         "network twice": {"posts": ["network", "network"], "lists": [[]]},
-        "noon": {"posts": [502], "lists": [[[15, "Daily digest (noon)"], [22500, MORNING_TITLE]]],
-                 "when": "2026-07-15T19:00:00Z"},
+        "noon": {"posts": [], "when": "2026-07-15T19:00:00Z"},
         "other utc hour": {"posts": [], "when": "2026-07-15T13:45:00Z"},
         "not configured": {"posts": [], "env": {}},
     }
@@ -914,7 +913,7 @@ class SchedulerBehaviorTests(unittest.TestCase):
         self.assertIn("did start, so no second request was sent", seen["logs"][-1])
 
     def test_5xx_without_the_run_retries_once(self):
-        # Yesterday's run, a run older than 2 minutes and a noon run are not this firing's run.
+        # Yesterday's run, a run older than 2 minutes and a refresh run are not this firing's run.
         for name in ("5xx, no run", "5xx, old run only"):
             self.assertEqual(self.counts(name), (2, 1, "ok"), name)
             self.assertEqual([r["method"] for r in self.got[name]["requests"]], ["POST", "GET", "POST"], name)
@@ -935,9 +934,9 @@ class SchedulerBehaviorTests(unittest.TestCase):
         self.assertEqual(self.counts("network, list unreachable"), (2, 1, "ok"))
         self.assertEqual(self.counts("network, run exists"), (1, 1, "ok"))
 
-    def test_noon_looks_for_a_noon_run(self):
-        self.assertEqual(self.counts("noon"), (1, 1, "ok"))
-        self.assertEqual(json.loads(self.got["noon"]["requests"][0]["body"])["inputs"], {"run": "noon"})
+    def test_a_leftover_noon_cron_starts_nothing(self):
+        self.assertEqual(self.counts("noon"), (0, 0, "ok"))
+        self.assertIn("12:00 in America/Los_Angeles is not a digest time", self.got["noon"]["logs"][0])
 
     def test_nothing_is_sent_off_time_or_unconfigured(self):
         self.assertEqual(self.counts("other utc hour"), (0, 0, "ok"))

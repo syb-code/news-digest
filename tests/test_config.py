@@ -13,7 +13,7 @@ class CommittedConfigTests(unittest.TestCase):
     def test_the_repository_config_loads(self):
         cfg = config.load_config()
         self.assertEqual(cfg["timezone"], "America/Los_Angeles")
-        self.assertEqual(cfg["schedule"], {"morning": "05:45", "noon": "12:00"})
+        self.assertEqual(cfg["schedule"], {"morning": "05:45"})
         self.assertEqual(set(cfg["feeds"]) >= set(config.FEED_LISTS), True)
         self.assertEqual([y["handle"] for y in cfg["feeds"]["youtube"]],
                          ["AIDailyBrief", "Monetary-Matters"])
@@ -78,7 +78,7 @@ class LoadConfigTests(unittest.TestCase):
         self.assertEqual(cfg["learn"]["effort"], "high")
         self.assertEqual(cfg["learn"]["model"], "claude-opus-5-5")
         self.assertEqual(cfg["learn"]["price_per_mtok"], {"input": 2.0, "output": 20.0})
-        self.assertEqual(cfg["schedule"], {"morning": "05:45", "noon": "12:00"})
+        self.assertEqual(cfg["schedule"], {"morning": "05:45"})
 
     def test_null_lists_and_single_values(self):
         cfg = self.load("feeds:\n  youtube:\n  nitter_instances: https://n.example\nthemes:\n  A: one\n  B:\n")

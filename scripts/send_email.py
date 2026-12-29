@@ -78,7 +78,7 @@ EMAIL_JOB = "email"         # the job of daily.yml that runs this script
 # The email job only runs on main, so only runs on main have sent an email.
 WORKFLOW_BRANCH = "main"
 MORNING_MARK = "(morning)"  # run-name of daily.yml: "Daily digest (morning)"
-RUNS_PER_PAGE = 50          # two runs a day for 7 days, plus manual ones
+RUNS_PER_PAGE = 50          # a run a day for 7 days, plus refresh and manual ones
 JOBS_PER_PAGE = 100         # six jobs a run, times its attempts
 MAX_JOB_LOOKUPS = 10        # morning runs whose jobs are read: one a day for 7 days, plus manual ones
 GITHUB_TIMEOUT = 15
@@ -296,7 +296,7 @@ def previous_run_time(environ=None, end=None):
     morning run of daily.yml on main whose email job ended in success, from the
     GitHub REST API with the job's read-only token. None, with a printed note,
     when there is none or it cannot be read. The current run (GITHUB_RUN_ID),
-    noon runs, and with end the runs created at or after end or more than
+    refresh runs, and with end the runs created at or after end or more than
     MAX_CATCH_UP before it, are skipped. The token is never printed."""
     environ = os.environ if environ is None else environ
     gh = _github_env(environ)

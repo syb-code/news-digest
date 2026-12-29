@@ -27,12 +27,11 @@ This is a template repository. Click **Use this template** to get your own copy,
 | Time (America/Los_Angeles) | What happens |
 |---|---|
 | 5:45 AM | The morning run: refresh every feed, pick the topics, write the briefing with Claude, build the slides, publish the dashboard, send the email. |
-| 12:00 PM | The noon run: refresh the feeds and publish the dashboard, so the morning's articles are there by lunch. |
 | 5:45 AM, NYSE trading days | The stock run, if you set it up: read the market and your tickers, update what each ticker has learned, ask Claude for the assessments and save everything in the Worker. On weekends and NYSE holidays it stops at its first step. |
 
 A Cloudflare cron trigger starts the runs (`worker/scheduler.js`, and `worker/stocks.js` for the stock run). GitHub's own scheduler can start a job hours late, which a 6:00 AM email cannot afford.
 
-**Daylight saving.** Cloudflare cron runs in UTC, and Los Angeles is 7 hours behind UTC in summer and 8 in winter. So each local time has a cron expression that fires at both UTC hours, and the Worker starts a run only when the local clock reads exactly 5:45 or 12:00. That gives one run per time, every day, including the days the clocks change.
+**Daylight saving.** Cloudflare cron runs in UTC, and Los Angeles is 7 hours behind UTC in summer and 8 in winter. So the cron expression fires at both UTC hours, and the Worker starts a run only when the local clock reads exactly 5:45. That gives one run a day, every day, including the days the clocks change.
 
 ## How it is built
 
@@ -44,11 +43,11 @@ A Cloudflare cron trigger starts the runs (`worker/scheduler.js`, and `worker/st
 | `scripts/learn/` | `candidates.py` groups and ranks the day's stories. `brief.py` asks Claude to write the topics. `render.py` builds the PowerPoint file and the dated folder. |
 | `scripts/send_email.py` | The morning email, built with the Python standard library only. |
 | `docs/` | The dashboard and the slideshow viewer: plain HTML, CSS and JavaScript on GitHub Pages, with self-hosted fonts. |
-| `.github/workflows/daily.yml` | The morning and noon runs. |
+| `.github/workflows/daily.yml` | The morning run, and the refresh run that publishes an edit of the X accounts. |
 | `worker/` | Blocks to paste into your Cloudflare Worker: `auth-guard.js` (the lock), `scheduler.js` (the clock), `sources.js` (add and remove X accounts from the dashboard) and `stocks.js` (the private stock section). `worker.js` is all four in one file, for a Worker with no summaries code of its own. |
 | `scripts/stocks/` | The private stock run: data from public sources (`data/`), indicators and the per ticker learner (`analysis/`), Claude (`claude.py`) and the phases of the run (`run.py`). Standard library only, apart from the Anthropic SDK. |
 | `.github/workflows/stocks.yml` | The stock run. Started by the Worker at 5:45 AM and by "Run analysis now", stopped by "Stop the run". |
-| `.github/workflows/sources.yml` | Adds or removes one X account in `data/x_accounts.json`, then starts a noon run to publish it. Started by the Worker when the owner edits the list. |
+| `.github/workflows/sources.yml` | Adds or removes one X account in `data/x_accounts.json`, then starts a refresh run to publish it. Started by the Worker when the owner edits the list. |
 | `data/x_accounts.json` | The X accounts on the dashboard. Without it, `feeds.twitter_embeds` in `config.yml` is used. |
 | `tests/` | Offline tests: `python3 -m unittest discover -s tests`. |
 
@@ -128,7 +127,7 @@ About 30 minutes. You need a GitHub account, a Cloudflare account (free), a Clau
 5. **Set up the Worker.** In Cloudflare, create a Worker for summaries, or skip summaries and use the Worker only as the clock.
    - No summaries code of your own: paste `worker/worker.js` as the whole Worker. It is the lock, the clock and the X account editor in one file. With your own summaries code: paste `worker/auth-guard.js`, `worker/scheduler.js` and `worker/sources.js` at the top of it and follow the steps at the top of each file.
    - Add the Worker secrets `ACCESS_KEY` and `GH_DISPATCH_TOKEN`, and the variables `GH_REPO` (`your-name/your-repo`) and `ALLOWED_ORIGINS` (`https://your-name.github.io`).
-   - Add the two cron triggers listed in `scheduler.js`.
+   - Add the cron trigger listed in `scheduler.js`.
 6. **Set the variables.** Settings > Secrets and variables > Actions > Variables:
    - `WORKER_URL`: your Worker's address, such as `https://name.your-subdomain.workers.dev`. Leave it out to turn summaries off.
    - `DIGEST_ENABLED`: `true`. This is the on switch, so set it last.

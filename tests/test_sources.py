@@ -108,7 +108,7 @@ class WorkflowStaticTests(unittest.TestCase):
     def test_no_secret_and_the_token_reaches_one_step(self):
         self.assertNotIn("secrets.", self.text)
         with_token = [s for s in self.job["steps"] if "github.token" in json.dumps(s)]
-        self.assertEqual([s["name"] for s in with_token], ["Publish the change with a noon run"])
+        self.assertEqual([s["name"] for s in with_token], ["Publish the change with a refresh run"])
         self.assertEqual(with_token[0]["env"], {"GH_TOKEN": "${{ github.token }}", "GH_REPO": "${{ github.repository }}"})
         self.assertEqual(with_token[0]["if"], "steps.edit.outputs.changed == 'true'")
 
@@ -153,13 +153,13 @@ class WorkflowStaticTests(unittest.TestCase):
         self.assertNotIn("--force", script)
         self.assertIn('git config user.name "github-actions[bot]"', script)
 
-    def test_the_noon_run_publishes_the_change(self):
-        script = step(self.job, "Publish the change with a noon run")["run"]
-        self.assertIn("gh workflow run daily.yml --ref main -f run=noon", script)
+    def test_the_refresh_run_publishes_the_change(self):
+        script = step(self.job, "Publish the change with a refresh run")["run"]
+        self.assertIn("gh workflow run daily.yml --ref main -f run=refresh", script)
         with open(os.path.join(os.path.dirname(WORKFLOW), "daily.yml"), encoding="utf-8") as f:
             daily = yaml.safe_load(f)
         on = daily.get("on", daily.get(True))
-        self.assertIn("noon", on["workflow_dispatch"]["inputs"]["run"]["options"])
+        self.assertIn("refresh", on["workflow_dispatch"]["inputs"]["run"]["options"])
 
     def test_plain_punctuation_and_sentence_case(self):
         self.assertNotIn(chr(0x2014), self.text)
@@ -444,7 +444,7 @@ class WorkflowShellTests(unittest.TestCase):
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
         self.assertEqual(self.accounts(), ["zerohedge", "NASA"])
 
-    # ------------------------------------------------ the noon run
+    # ------------------------------------------------ the refresh run
 
     def publish(self, runs, run="ok"):
         folder = os.path.join(self.tmp, "gh-bin")
@@ -455,22 +455,22 @@ class WorkflowShellTests(unittest.TestCase):
         calls = os.path.join(self.tmp, "gh-calls.txt")
         if os.path.exists(calls):
             os.remove(calls)
-        res = self.bash(step(self.job, "Publish the change with a noon run")["run"], {
+        res = self.bash(step(self.job, "Publish the change with a refresh run")["run"], {
             "PATH": folder + os.pathsep + os.environ.get("PATH", "/usr/bin:/bin"), "GH_CALLS": calls,
             "GH_LIST": runs if isinstance(runs, str) else json.dumps([{"status": s} for s in runs]),
             "GH_RUN": run, "GH_TOKEN": "t", "GH_REPO": "owner/news-digest"})
         return res, read(calls).splitlines() if os.path.exists(calls) else []
 
-    START_NOON = "workflow run daily.yml --ref main -f run=noon"
+    START_REFRESH = "workflow run daily.yml --ref main -f run=refresh"
 
-    def test_a_noon_run_is_started(self):
+    def test_a_refresh_run_is_started(self):
         for runs in ([], ["completed", "completed"], ["in_progress", "completed"]):
             res, calls = self.publish(runs)
             self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
             self.assertEqual(len(calls), 2, calls)
             self.assertTrue(calls[0].startswith("run list --workflow daily.yml "), calls[0])
-            self.assertEqual(calls[1], self.START_NOON)
-            self.assertIn("Started a noon run of the daily digest to publish the change.", res.stdout)
+            self.assertEqual(calls[1], self.START_REFRESH)
+            self.assertIn("Started a refresh run of the daily digest to publish the change.", res.stdout)
 
     def test_a_daily_run_that_has_not_started_publishes_the_change(self):
         # A second request would take the waiting run's place in the queue,
@@ -481,15 +481,15 @@ class WorkflowShellTests(unittest.TestCase):
             self.assertEqual(len(calls), 1, calls)
             self.assertIn("A daily run is already waiting to start. It publishes this change.", res.stdout)
 
-    def test_an_unreadable_list_of_runs_still_starts_the_noon_run(self):
+    def test_an_unreadable_list_of_runs_still_starts_the_refresh_run(self):
         res, calls = self.publish("fail")
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
-        self.assertEqual(calls[-1], self.START_NOON)
+        self.assertEqual(calls[-1], self.START_REFRESH)
 
-    def test_a_noon_run_that_cannot_start_is_a_warning(self):
+    def test_a_refresh_run_that_cannot_start_is_a_warning(self):
         res, calls = self.publish([], run="fail")
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)  # the list is saved all the same
-        self.assertIn("::warning::The list is saved, but the noon run could not be started.", res.stdout)
+        self.assertIn("::warning::The list is saved, but the refresh run could not be started.", res.stdout)
 
 
 # ---------------------------------------------------------------- the Worker blocks, as text
@@ -561,13 +561,14 @@ class WorkerTextTests(unittest.TestCase):
         self.assertGreaterEqual(len(lines), 10)
         self.assertEqual(lines[-1], "")
         self.assertTrue(all(line == "" or line.startswith("//") for line in lines), "the header is comments only")
-        for needed in ("ACCESS_KEY", "ALLOWED_ORIGINS", "GH_DISPATCH_TOKEN", "GH_REPO", "45 12,13 * * *", "0 19,20 * * *",
+        for needed in ("ACCESS_KEY", "ALLOWED_ORIGINS", "GH_DISPATCH_TOKEN", "GH_REPO", "45 12,13 * * *",
                        "worker/auth-guard.js", "worker/scheduler.js", "worker/sources.js", "worker/stocks.js",
                        "STOCKS_KV", "STOCKS_INGEST_KEY"):
             self.assertIn(needed, header)
         scheduler = block("scheduler.js")
-        for cron in ("45 12,13 * * *", "0 19,20 * * *"):
-            self.assertIn(cron, scheduler)
+        self.assertIn("45 12,13 * * *", scheduler)
+        for text in (header, scheduler):
+            self.assertNotIn("19,20", text)  # one run a day
 
 
 # ---------------------------------------------------------------- the Worker, run in node
@@ -684,13 +685,13 @@ class WorkerBehaviorTests(unittest.TestCase):
         "network then takes it": {"body": ADD, "answers": ["network", 204]},
         "network twice": {"body": ADD, "answers": ["network", "network"]},
         "morning cron": {"scheduled": "2026-07-15T12:45:00Z", "answers": [204]},
-        "noon cron": {"scheduled": "2026-01-15T20:00:00Z", "answers": [204]},
+        "noon cron": {"scheduled": "2026-01-15T20:00:00Z"},
         "off-time cron": {"scheduled": "2026-07-15T13:45:00Z"},
         "own code, add": {"worker": "own", "body": ADD, "answers": [204]},
         "own code, no key": {"worker": "own", "body": ADD, "key": None},
         "own code, analyze": {"worker": "own", "path": "/analyze", "body": {"url": "https://example.com/a"}},
         "own code, analyze, no key": {"worker": "own", "path": "/analyze", "body": {}, "key": None},
-        "own code, cron": {"worker": "own", "scheduled": "2026-07-15T19:00:00Z", "answers": [204]},
+        "own code, cron": {"worker": "own", "scheduled": "2026-07-15T12:45:00Z", "answers": [204]},
         "worker.js, add": {"worker": "file", "body": ADD, "answers": [204]},
         "worker.js, no key": {"worker": "file", "body": ADD, "key": None},
         "worker.js, wrong origin": {"worker": "file", "body": ADD, "origin": "https://evil.example"},
@@ -805,7 +806,7 @@ class WorkerBehaviorTests(unittest.TestCase):
         self.assertIn("GitHub could not be reached", body["error"])
 
     def test_the_clock_still_starts_the_daily_runs(self):
-        for name, run in (("morning cron", "morning"), ("noon cron", "noon"), ("own code, cron", "noon"),
+        for name, run in (("morning cron", "morning"), ("own code, cron", "morning"),
                           ("worker.js, cron", "morning")):
             seen = self.got[name]
             self.assertEqual(seen["outcome"], "ok", name)
@@ -813,7 +814,8 @@ class WorkerBehaviorTests(unittest.TestCase):
             self.assertEqual(seen["requests"][0]["url"],
                              "https://api.github.com/repos/owner/news-digest/actions/workflows/daily.yml/dispatches")
             self.assertEqual(json.loads(seen["requests"][0]["body"]), {"ref": "main", "inputs": {"run": run}})
-        self.assertEqual(self.got["off-time cron"]["requests"], [])
+        for name in ("noon cron", "off-time cron"):  # one run a day
+            self.assertEqual(self.got[name]["requests"], [], name)
 
     def test_a_worker_with_its_own_code_keeps_it_for_every_other_path(self):
         self.assertEqual(self.answer("own code, add"), (202, {"ok": True, "action": "add", "handle": "NASA"}, 1))

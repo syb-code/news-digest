@@ -284,7 +284,7 @@ class PreviousRunTests(GithubApiCase):
     def test_takes_the_latest_morning_run_other_than_this_one(self):
         runs = [
             morning(300, "2026-11-11T13:45:12Z"),
-            {"id": 299, "display_title": "Daily digest (noon)", "created_at": "2026-11-10T20:00:05Z"},
+            {"id": 299, "display_title": "Daily digest (refresh)", "created_at": "2026-11-10T20:00:05Z"},
             morning(298, "2026-11-10T13:45:40Z"),
             morning(297, "2026-11-09T13:45:00Z"),
             {"id": 296, "display_title": "Something else", "created_at": "2026-11-11T01:00:00Z"},
@@ -352,10 +352,10 @@ class PreviousRunTests(GithubApiCase):
         self.assertEqual(self.job_lookups(), list(range(119, 109, -1)))
         self.assertIn("No previous morning run that sent its email was found", out)
 
-    def test_only_the_current_run_or_noon_runs(self):
+    def test_only_the_current_run_or_refresh_runs(self):
         got, out = self.lookup({"workflow_runs": [
             morning(300, "2026-11-11T13:45:12Z"),
-            {"id": 299, "display_title": "Daily digest (noon)", "created_at": "2026-11-10T20:00:00Z"},
+            {"id": 299, "display_title": "Daily digest (refresh)", "created_at": "2026-11-10T20:00:00Z"},
             {"id": 298, "created_at": "2026-11-10T13:45:00Z"},
         ]})
         self.assertIsNone(got)
@@ -806,7 +806,7 @@ class EnvAndHttpTests(TempDirCase):
                  item("after the build", published="2026-11-11T13:47:00+00:00"),
                  item("late", published="2026-11-10T13:20:00+00:00", first_seen="2026-11-10T20:00:00+00:00")]
         runs = {"workflow_runs": [
-            {"id": 299, "display_title": "Daily digest (noon)", "created_at": "2026-11-10T20:00:00Z"},
+            {"id": 299, "display_title": "Daily digest (refresh)", "created_at": "2026-11-10T20:00:00Z"},
             {"id": 298, "display_title": "Daily digest (morning)", "created_at": PREV_START.isoformat()},
         ]}
         now = datetime(2026, 11, 11, 13, 55, tzinfo=UTC)

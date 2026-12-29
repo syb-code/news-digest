@@ -21,7 +21,7 @@ run-name: X accounts (${{ inputs.action }} @${{ inputs.handle }})
 #   2. commits as github-actions[bot] and pushes. When main moved meanwhile
 #      (the daily run, or another edit), it starts again from the new main, so
 #      two edits never overwrite each other and no edit is lost;
-#   3. starts a noon run of daily.yml, which rebuilds the data and publishes
+#   3. starts a refresh run of daily.yml, which rebuilds the data and publishes
 #      the site. When a daily run is already waiting to start, that run
 #      publishes the change and no second one is started.
 #
@@ -156,7 +156,7 @@ jobs:
       # that has not started yet checks out main when it does, so it already
       # carries the change, and starting another would only take its place in
       # the queue (which could push out a waiting morning run and its email).
-      - name: Publish the change with a noon run
+      - name: Publish the change with a refresh run
         if: steps.edit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -169,8 +169,8 @@ jobs:
             echo "A daily run is already waiting to start. It publishes this change."
             exit 0
           fi
-          if gh workflow run daily.yml --ref main -f run=noon; then
-            echo "Started a noon run of the daily digest to publish the change."
+          if gh workflow run daily.yml --ref main -f run=refresh; then
+            echo "Started a refresh run of the daily digest to publish the change."
           else
-            echo "::warning::The list is saved, but the noon run could not be started. The change is published by the next daily run."
+            echo "::warning::The list is saved, but the refresh run could not be started. The change is published by the next daily run."
           fi
