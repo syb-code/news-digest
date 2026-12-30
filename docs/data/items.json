@@ -1,6 +1,22 @@
 {
-  "generated_at": "2026-12-29T20:00:23+00:00",
+  "generated_at": "2026-12-30T13:46:07+00:00",
   "items": [
+    {
+      "id": "612d9ae854867bad01866321427b61aa",
+      "title": "How What Using AI Means Changed This Year",
+      "url": "https://www.youtube.com/watch?v=qP3nuKW7Hwo",
+      "source": "@AIDailyBrief",
+      "source_type": "youtube",
+      "published": "2026-12-30T02:18:14+00:00",
+      "first_seen": "2026-12-30T13:46:07+00:00",
+      "summary": "The way people use AI at the end of 2026 looks very different from the start of the year, and those shifts point to how to work with AI in 2027. NLW breaks down the biggest changes in usage, from typing to voice, assistants to agents, and the terminal to the cloud. Topics...",
+      "read_minutes": 1,
+      "duration_sec": null,
+      "themes": [
+        "AI/ML"
+      ],
+      "bucket": "deeper"
+    },
     {
       "id": "4a316a4aab6e1e1c8ceef73a72bde2e2",
       "title": "The AI Boom Will End in Tears (Just Not in 2027) | Luca Paolini | Pictet Asset Management",
@@ -582,22 +598,6 @@
       "bucket": "deeper"
     },
     {
-      "id": "f0deea7ac54f5de5f6e351d4ced6e9c0",
-      "title": "The Nationalization of AI",
-      "url": "https://www.youtube.com/watch?v=-Tc0BbYePl8",
-      "source": "@AIDailyBrief",
-      "source_type": "youtube",
-      "published": "2026-12-10T19:07:47+00:00",
-      "first_seen": "2026-12-10T20:00:31+00:00",
-      "summary": "The relationship between AI labs and the US government keeps tightening, and a quasi-nationalized AI industry looks far more plausible than it did in February. NLW breaks down the NSA role in cryptography research, Anthropic's new safeguards, and the CIA sharing intelligence...",
-      "read_minutes": 1,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
       "id": "77d4567ffc174ee354421af61f202932",
       "title": "AI Is Triggering a Massive Cybersecurity Spending Boom | Deiya & Dean Pernas",
       "url": "https://www.youtube.com/watch?v=oSO6iIqlyss",
@@ -772,13 +772,13 @@
       "published": "2026-12-01T09:59:52+00:00",
       "first_seen": "2026-12-01T13:46:11+00:00",
       "summary": "Nvidia reinstates Jensen Huang as CEO after Trump intervenes in ouster, Claude-assisted Riemann hypothesis proof sparks verification scramble and crypto fears, Anthropic’s record IPO swings as Nvidia",
-      "read_minutes": 10,
+      "read_minutes": 1,
       "duration_sec": null,
       "themes": [
         "AI/ML",
         "Crypto"
       ],
-      "bucket": "deeper"
+      "bucket": "highlight"
     },
     {
       "id": "47e8d006f979e31256a861c488c779ac",

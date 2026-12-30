@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T13:46:42+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 3798,
+    "output_tokens": 5479,
+    "cost_usd": 0.124772
+  },
+  "email_summary": "Today's briefing covers four new arXiv papers on agents: privileged critics for agentic RL, agents that discover mechanics formulations, the DrugArc benchmark for drug development agents, and EchoCUA, which speeds up computer-use agents. To widen the view, we close with a Pictet strategist's take on how the AI investment boom might end.",
+  "topics": [
+    {
+      "id": "a-deep-dive-into-privileged-critics-for-agentic-rl",
+      "title": "Giving RL critics access to grading criteria for long agent tasks",
+      "lanes": [
+        "Agents and loops",
+        "Best practices"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper posted to arXiv on December 29, 2026, titled \"A Deep Dive into Privileged Critics for Agentic RL\", looks at how reinforcement learning value estimates work for large language model agents on long-horizon tasks.\n\nThe starting point is Proximal Policy Optimization (PPO), a common RL method. PPO uses a critic, a model that estimates the expected return from a given state. The policy uses those estimates to decide how to update. The authors note a specific difficulty. When an agent only gets a reward at the very end of a task, the critic has to judge progress across many decisions that depend on each other. The interaction history the agent sees may not show how the task will actually be graded.\n\nThe abstract then points out that many training environments already encode their evaluation criteria in grading logic, such as checkers or rubrics. The title and framing suggest the paper studies \"privileged\" critics. These critics get access to information the policy does not see, such as those grading criteria, so they can produce better value estimates during training. That is a known idea in RL, often called asymmetric actor-critic, applied here to LLM agents.\n\nThe feed summary is cut off before any results, so we do not know which environments were tested, how much privileged information helped, or what tradeoffs the authors found. This is a single primary source with no outside coverage yet. Treat the description above as the setup of the study, not its conclusions.",
+      "why_it_matters": "If you train or fine-tune agents with RL, the critic is often the weak link. Sparse, end-of-task rewards make it hard to tell which of fifty tool calls actually mattered. This paper points at a cheap lever many teams already have: the grader itself. If your environment checks results with unit tests, a rubric, or a reference answer, that information could help the critic during training even if the agent never sees it at inference time.\n\nFor teams that do not run RL, there is still a lesson for evals and guardrails. The way a task is graded often contains information the agent does not have. If your agent scores poorly, ask whether it could even infer the success criteria from its context. Sometimes the fix is just putting the evaluation criteria into the prompt or the task spec.\n\nThings to watch when the full paper is readable: whether privileged critics cause the policy to rely on signals it will not have at deployment, how results change with task length, and whether gains hold for open models you might train yourself. Also check whether the method needs changes to your training stack or only to what the critic receives as input. If it is the latter, it is a small experiment worth running on any existing PPO setup.",
+      "read_first": [
+        {
+          "title": "A Deep Dive into Privileged Critics for Agentic RL",
+          "url": "https://arxiv.org/abs/2612.46772v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the full paper has the environments, results and caveats that the truncated summary leaves out."
+        }
+      ],
+      "open_question": "If a critic learns from grading logic the agent never sees, does the trained agent generalize to tasks with different or hidden graders, or does it overfit to the shape of the training rubrics?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "discovering-explicit-mechanics-formulations-with-agentic-ai",
+      "title": "AI agents run numerical experiments to find mechanics equations",
+      "lanes": [
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper posted to arXiv on December 29, 2026, \"Discovering explicit mechanics formulations with agentic AI\", asks whether AI agents can do a hard part of scientific work in mechanics: working out which physical mechanisms govern a response and how to write their interactions down as explicit mathematical formulas.\n\nAccording to the abstract, the authors test agents across eight diverse mechanics problems. Rather than building a custom pipeline for each, the agents follow a common process of inquiry. They draw on established domain knowledge and on high-fidelity numerical evidence, meaning detailed simulation results. The agents then autonomously design and run controlled numerical experiments. The summary is cut off at that point, so the rest of the loop, such as how hypotheses are proposed, checked and refined, is not described in the feed.\n\nWhat stands out is the framing. This is not a model fitting a black-box surrogate. The goal is an explicit formulation, something a human engineer can read, check and reuse. The agent acts like a researcher: forming ideas, testing them against simulations, and deciding what to try next.\n\nThe items are thin. There is one source, the paper itself, with no outside coverage. We do not know which models powered the agents, how success was measured, how often the agents found correct or useful formulas, or how much human guidance was involved. Those details matter a lot for judging the claim, and they are not in the summary we have.",
+      "why_it_matters": "For builders, this is a useful template for agent loops in any domain with a reliable checker. The pattern is: give the agent domain knowledge, give it a tool that produces trustworthy evidence (here a numerical simulator), and let it propose and test hypotheses in a loop. The same shape works for performance tuning, data pipeline debugging, or pricing experiments, anywhere you can run a cheap, faithful experiment.\n\nThe insistence on explicit output is a best practice worth borrowing. An agent that returns a readable formula, rule or config is far easier to review than one that returns an opaque answer. If you are building agents that make decisions, consider requiring them to state the rule they found and the experiments that support it. That gives reviewers something concrete to check.\n\nAlso note the role of the experiment tool. The agent's quality is bounded by the quality of the simulator. In your own systems, invest in the tools agents call, especially test harnesses and sandboxes, before tuning prompts. A good loop with a weak checker will produce confident nonsense.\n\nWhen reading the paper, look for how the agents handled dead ends, how many experiments they ran per problem, and where they failed. Failure cases tell you more about agent loop design than the successes.",
+      "read_first": [
+        {
+          "title": "Discovering explicit mechanics formulations with agentic AI",
+          "url": "https://arxiv.org/abs/2612.46805v1",
+          "source": "arXiv agents",
+          "why": "The full paper should describe the agent loop, the eight problems and the success rate, none of which are in the truncated summary."
+        }
+      ],
+      "open_question": "How do you verify that an agent-discovered formula captures the real mechanism rather than one that just happens to fit the simulations it chose to run?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "drugarc-evaluating-ai-agents-from-scientific-investigation",
+      "title": "DrugArc benchmarks AI agents on oncology drug development decisions",
+      "lanes": [
+        "Agents and loops",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper posted to arXiv on December 29, 2026, introduces DrugArc, a benchmark for evaluating AI agents on drug development work. It is oncology-led and contains 191 research tasks spanning seven areas of therapeutic discovery and development.\n\nThe framing starts from how real drug programs operate. Development objectives decide which scientific questions must be answered and what evidence can justify the next research step. DrugArc tries to capture that. Tasks require several kinds of work: acquiring evidence, doing quantitative analysis, interpreting biological or clinical findings, and, where it fits, proposing a justified next research action. So the benchmark asks agents not only to find facts but to make a decision and defend it.\n\nScoring uses task-specific rubrics. The abstract says these rubrics distinguish graded scientific performance, and the summary cuts off right after that, so we do not know the full scoring scheme, for example whether there are separate scores for correctness, reasoning or safety.\n\nWhat is not in the items: which agents or frontier models were tested, how they scored, how the 191 tasks break down across the seven areas, and whether the benchmark is publicly released. There is only one source, the paper itself, and no independent coverage. The topic is tagged for frontier models, but the summary does not name any model results, so any claims about which model leads would be guesses.",
+      "why_it_matters": "DrugArc is an example of a trend worth tracking: benchmarks that test agents on decisions inside a real workflow, not on isolated questions. For anyone building agents for professional work, that is the kind of eval that predicts usefulness. A model that answers biology trivia well may still fail at choosing the next experiment with the right evidence.\n\nThe design is worth copying for your own evals, whatever your domain. Break tasks into stages like gathering evidence, analyzing, interpreting and recommending an action. Write task-specific rubrics instead of one generic score. Require the agent to justify its recommendation. This makes failures diagnosable: you can see whether the agent found the wrong data, misread it, or drew a bad conclusion from good analysis.\n\nIf you work near life sciences, watch for the released task set and leaderboard results. They will show how close current agents are to being research assistants in drug programs, and where humans must stay in the loop. If you work elsewhere, use it as a prompt to ask whether your internal evals measure decisions or only answers.\n\nOne practical step: pick five real decisions your team made recently, write rubrics for them, and run your agent through them. It is a small version of what DrugArc does at scale.",
+      "read_first": [
+        {
+          "title": "DrugArc: Evaluating AI Agents from Scientific Investigation to Drug Development Decisions",
+          "url": "https://arxiv.org/abs/2612.46573v1",
+          "source": "arXiv agents",
+          "why": "It is the primary source and should contain the rubric design, task breakdown and model results missing from the summary."
+        }
+      ],
+      "open_question": "Can rubric-based grading of a justified next research action reliably separate good scientific judgment from fluent but shallow reasoning, especially when experts themselves might disagree?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "echocua-accelerating-computer-use-agents-with-lossless",
+      "title": "EchoCUA speeds up computer-use agents without changing their outputs",
+      "lanes": [
+        "Agents and loops",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper posted to arXiv on December 29, 2026, introduces EchoCUA, a system for making computer-use agents (CUAs) faster without changing their results.\n\nThe authors describe how CUAs work today. They alternate between calls to a multimodal LLM, which looks at the screen and decides what to do, and waits after each action while the graphical interface updates. They identify two sources of waste. First, during decoding, agents generate repetitive outputs, producing similar text from step to step. Second, they rely on fixed delays after actions, waiting a set amount of time for the screen to settle. Both leave the GPU underused.\n\nEchoCUA attacks both. It reuses earlier responses to speed up decoding, which sounds like a form of speculative decoding where past outputs serve as draft tokens that the model checks. It also repurposes the post-action wait for speculative early inference, starting work on the next step before the fixed delay ends, presumably using screenshots taken early. The title says the speculation covers both tokens and screenshots, and the system is described as lossless, meaning outputs should match those of the unaccelerated agent.\n\nThe summary cuts off before any numbers. We do not know the measured speedups, which models or benchmarks were used, or how the system handles cases where an early screenshot turns out to be wrong. There is one source, the paper, and no independent coverage yet.",
+      "why_it_matters": "Computer-use agents are slow, and much of that slowness is not model thinking. It is waiting and regenerating near-identical text. If you build or run CUAs, EchoCUA points at two places to look in your own traces.\n\nFirst, measure how much of each step is fixed sleep after an action. Many agent frameworks use a hardcoded delay. Replacing it with a check for screen stability, or starting inference on an early screenshot and discarding the result if the screen changes, can cut latency without any model change.\n\nSecond, look at output repetition. Agents often emit the same reasoning scaffolding and action format every step. If you serve your own models, for example with vLLM, prompt-lookup or n-gram speculative decoding can exploit that repetition. Prompt caching on the stable parts of the context helps on hosted APIs too.\n\nThe lossless claim matters for reliability. Speedups that change agent behavior force you to rerun your evals. A method that keeps outputs identical can be added without that cost, assuming the claim holds.\n\nWatch for the reported speedups and whether code is released. If the gains are large, expect agent frameworks to adopt similar tricks, and expect CUA latency to drop noticeably over the next year, which changes which tasks are worth automating.",
+      "read_first": [
+        {
+          "title": "EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots",
+          "url": "https://arxiv.org/abs/2612.47105v1",
+          "source": "arXiv agents",
+          "why": "The full paper has the speedup numbers, the benchmarks and the details of how early screenshots are validated."
+        }
+      ],
+      "open_question": "How does speculative early inference behave on slow or animated interfaces where the screen keeps changing, and does lossless still hold when the environment itself is unpredictable?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "the-ai-boom-will-end-in-tears-just-not-in-2027-luca-paolini",
+      "title": "A Pictet strategist says the AI boom ends badly, later",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "On December 29, 2026, the Monetary Matters YouTube channel posted an interview with Luca Paolini, Chief Strategist at Pictet Asset Management. The episode is titled \"The AI Boom Will End in Tears (Just Not in 2027)\".\n\nThe feed summary is very thin. Most of it is a sponsor message for an ETF, which we are skipping. The only substantive line says Paolini joins the show to discuss his 2027 outlook, and the summary cuts off there. So the main thing we know about his view comes from the title: he appears to expect the AI investment boom to end painfully at some point, but not during 2027. That suggests he sees the boom continuing through next year before a later reckoning.\n\nWe do not know from the items what reasons he gives, whether he talks about valuations, capital spending on data centers, energy, interest rates, or adoption by businesses. We also do not know which companies or sectors he discusses, or what signs he thinks would mark the turn. This is a single, secondary source, a podcast interview with a sponsor, not research or a primary report.\n\nThis topic is off the reader's usual lanes. It is included to widen the view on the economic backdrop that shapes AI tools, pricing and vendor stability.",
+      "why_it_matters": "Builders rarely think about capital markets, but the money behind AI shapes your daily work. Cheap and improving frontier models, generous free tiers and fast release cycles all depend on heavy investment continuing. A strategist at a major asset manager saying the boom lasts through 2027 but ends badly later is a useful prompt for planning.\n\nIn practical terms, it argues for resilience. If funding tightens, prices for API access could rise, smaller vendors could disappear, and some tools could be shut down or acquired. Teams that wrote their agents against a single provider, with no fallback, would feel that first.\n\nA few concrete habits help regardless of whether Paolini is right. Keep a thin abstraction over model providers so you can switch. Track your cost per task, not just per token, so you know your exposure to price changes. Test at least one open-weight model that you could run locally or on rented GPUs as a fallback. Prefer tools that let you export your data and prompts.\n\nIt is also a reminder to measure real value. If your AI workflows save measurable time or money, they will survive a downturn. Projects justified mainly by excitement are the ones that get cut.",
+      "read_first": [
+        {
+          "title": "The AI Boom Will End in Tears (Just Not in 2027) | Luca Paolini | Pictet Asset Management",
+          "url": "https://www.youtube.com/watch?v=-rzuFjrO_EM",
+          "source": "@Monetary-Matters",
+          "why": "It is the only source, and the interview itself is the only way to learn the reasoning behind the headline."
+        }
+      ],
+      "open_question": "If the AI boom does end in a sharp correction after 2027, would cheaper compute and abandoned infrastructure actually make AI tools more affordable for builders, or would fewer vendors mean higher prices?",
+      "reading_minutes": 2,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}

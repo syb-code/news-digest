@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-29",
+  "latest": "2026-12-30",
   "days": [
+    {
+      "date": "2026-12-30",
+      "topics": [
+        "Giving RL critics access to grading criteria for long agent tasks",
+        "AI agents run numerical experiments to find mechanics equations",
+        "DrugArc benchmarks AI agents on oncology drug development decisions",
+        "EchoCUA speeds up computer-use agents without changing their outputs",
+        "A Pictet strategist says the AI boom ends badly, later"
+      ]
+    },
     {
       "date": "2026-12-29",
       "topics": [
