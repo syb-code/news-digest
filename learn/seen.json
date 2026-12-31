@@ -2,122 +2,6 @@
   "version": 1,
   "topics": [
     {
-      "id": "b12414-cuda-hip-refactor-the-use-of-sync-warp-primitives",
-      "title": "llama.cpp raises ROCm requirement to 6.3 in warp primitive refactor",
-      "date": "2026-11-15",
-      "logged_at": "2026-11-15T13:48:21+00:00",
-      "terms": [
-        "31617",
-        "b12414",
-        "hip",
-        "primitives",
-        "warp",
-        "refactor",
-        "sync",
-        "cuda",
-        "6.3",
-        "increases",
-        "requirement",
-        "rocm"
-      ],
-      "urls": [
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12414"
-      ],
-      "sources": [
-        "llama.cpp releases"
-      ],
-      "primary": true
-    },
-    {
-      "id": "llama-cpp-releases-b12405",
-      "title": "llama.cpp pushes eight builds with server, grammar and test fixes",
-      "date": "2026-11-15",
-      "logged_at": "2026-11-15T13:48:21+00:00",
-      "terms": [
-        "llama.cpp",
-        "add",
-        "tests",
-        "12.8",
-        "cuda12",
-        "cuda12.8",
-        "vulkan",
-        "cuda",
-        "test",
-        "b12405",
-        "b12406",
-        "b12407"
-      ],
-      "urls": [
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12405",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12406",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12407",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12408",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12409",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12410",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12411",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12412",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12413"
-      ],
-      "sources": [
-        "llama.cpp releases"
-      ],
-      "primary": true
-    },
-    {
-      "id": "metas-muse-how-we-launched-the-most-successful-consumer",
-      "title": "Meta's Muse lead on going from weekend prototype to launch",
-      "date": "2026-11-15",
-      "logged_at": "2026-11-15T13:48:21+00:00",
-      "terms": [
-        "consumer",
-        "launched",
-        "mona",
-        "sarantakos",
-        "successful",
-        "meta",
-        "muse",
-        "product",
-        "fastest",
-        "growing",
-        "openclaw",
-        "weekend"
-      ],
-      "urls": [
-        "https://www.lennysnewsletter.com/p/metas-muse-how-we-launched-the-most"
-      ],
-      "sources": [
-        "Lenny’s Newsletter (Substack)"
-      ],
-      "primary": false
-    },
-    {
-      "id": "vllm-releases-v0-34-0rc4",
-      "title": "vLLM cuts a fourth release candidate for v0.34.0",
-      "date": "2026-11-15",
-      "logged_at": "2026-11-15T13:48:21+00:00",
-      "terms": [
-        "v0.34.0rc4",
-        "vllm",
-        "67296",
-        "gate",
-        "give",
-        "num",
-        "runner",
-        "speculat",
-        "warmup",
-        "test",
-        "tests",
-        "release"
-      ],
-      "urls": [
-        "https://github.com/vllm-project/vllm/releases/tag/v0.34.0rc4"
-      ],
-      "sources": [
-        "vLLM releases"
-      ],
-      "primary": true
-    },
-    {
       "id": "a-step-toward-defining-the-standard-model-on-a-lattice",
       "title": "OpenAI says GPT-6 Astra helped prove a lattice Standard Model idea",
       "date": "2026-11-16",
@@ -5913,6 +5797,141 @@
         "@Monetary-Matters"
       ],
       "primary": false
+    },
+    {
+      "id": "a-2027-ai-plan-for-your-company",
+      "title": "Ten questions for planning company AI in 2027",
+      "date": "2026-12-31",
+      "logged_at": "2026-12-31T13:48:13+00:00",
+      "terms": [
+        "plan",
+        "company",
+        "covering",
+        "goals",
+        "planning",
+        "prove",
+        "redesigned",
+        "roles",
+        "updated",
+        "versus",
+        "walk",
+        "buy"
+      ],
+      "urls": [
+        "https://www.youtube.com/watch?v=V0F-nY5TC-8"
+      ],
+      "sources": [
+        "@AIDailyBrief"
+      ],
+      "primary": false
+    },
+    {
+      "id": "aveg-agentic-generation-of-verifiable-and-task-aware",
+      "title": "AVeG uses agents to build simulation environments you can verify",
+      "date": "2026-12-31",
+      "logged_at": "2026-12-31T13:48:13+00:00",
+      "terms": [
+        "aveg",
+        "embodied",
+        "environments",
+        "simulation",
+        "aware",
+        "generation",
+        "verifiable",
+        "agentic",
+        "task",
+        "coverage",
+        "criteria",
+        "demands"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.48312v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "can-llm-agents-collaborate-rationally-under-a-budget",
+      "title": "Study tests how two LLM agents share a limited budget",
+      "date": "2026-12-31",
+      "logged_at": "2026-12-31T13:48:13+00:00",
+      "terms": [
+        "collaborate",
+        "rationally",
+        "budget",
+        "llm",
+        "bayesian",
+        "budgets",
+        "collaborating",
+        "communicated",
+        "costs",
+        "distinguish",
+        "effects",
+        "imperfect"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.48433v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "coding-agents-automation-and-git-under-the-hood-top-blog",
+      "title": "GitHub rounds up its most-read posts of 2026",
+      "date": "2026-12-31",
+      "logged_at": "2026-12-31T13:48:13+00:00",
+      "terms": [
+        "blog",
+        "git",
+        "hood",
+        "posts",
+        "automation",
+        "coding",
+        "appeared",
+        "automating",
+        "busywork",
+        "github",
+        "revisit",
+        "post"
+      ],
+      "urls": [
+        "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/"
+      ],
+      "sources": [
+        "GitHub blog"
+      ],
+      "primary": true
+    },
+    {
+      "id": "evimap-measured-evidence-as-memory-for-self-improving-llm",
+      "title": "EviMap finds many agent harness fixes were luck",
+      "date": "2026-12-31",
+      "logged_at": "2026-12-31T13:48:13+00:00",
+      "terms": [
+        "evimap",
+        "measured",
+        "improving",
+        "harnesses",
+        "memory",
+        "evidence",
+        "llm",
+        "self",
+        "31.9",
+        "achieve",
+        "anyway",
+        "apparent"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.48915v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
     }
   ]
 }

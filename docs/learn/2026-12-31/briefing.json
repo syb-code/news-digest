@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T13:46:54+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 3707,
+    "output_tokens": 5785,
+    "cost_usd": 0.130528
+  },
+  "email_summary": "Today's briefing covers AVeG, an agentic generator of checkable 3D simulation environments, and a study of two LLM agents sharing a budget for moves and messages. It also covers GitHub's most-read 2026 posts on coding agents and Git, and EviMap, which shows many apparent harness fixes were luck. Last, a widening look at a ten-question 2027 AI plan for companies.",
+  "topics": [
+    {
+      "id": "aveg-agentic-generation-of-verifiable-and-task-aware",
+      "title": "AVeG uses agents to build simulation environments you can verify",
+      "lanes": [
+        "Agents and loops",
+        "Best practices"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 30, 2026, a paper titled AVeG: Agentic Generation of Verifiable and Task-Aware Simulation Environments for Embodied AI appeared on arXiv. It is the only source for this topic, and what we have is the abstract, cut off partway through. So the details below are limited to what that abstract says.\n\nThe authors start from a practical problem. Embodied AI, meaning robots and agents that act in physical or simulated spaces, depends on 3D simulation environments. Teams want to generate these environments at scale so they can iterate quickly. The abstract says that when you push generation to cover more varied inputs, multi-room layouts and long-tail domains, things tend to break in three ways. The result may not match the prompt (prompt fidelity). The layout may not make functional sense (functional organization). Or the task the environment was built for may not actually be doable inside it (task feasibility).\n\nAVeG is presented as an agentic framework for environment generation that is both verifiable and task-aware. The key claim in the visible text is about how quality and feasibility are judged. Those judgments, the authors write, rest on explicit criteria, recorded check results, and something traceable. The summary ends there, so we do not know what exactly is traced, which models are used, how the checks are run, or what benchmarks and results the paper reports.\n\nWhat is new, based on the abstract alone, is the emphasis on making the generator's judgments auditable rather than relying on a model's unstated opinion that an environment looks fine. Anyone who needs numbers or comparisons with prior generators should read the full paper. The feed summary does not include them.",
+      "why_it_matters": "Even if you never build a robot, the pattern here applies to most agent work. Many teams let a model generate something, then ask another model whether it is good, and accept a yes or no. AVeG's framing points to a sturdier approach. Write the criteria down, record each check result, and keep a trace so a person can see why an output passed.\n\nThis fits the Best practices lane directly. If you run an agent that writes code, configs, documents or test data, try turning your implicit quality bar into a short checklist of explicit criteria. Have the agent or a separate checker record pass or fail per criterion, with evidence, and store that record next to the output. When something goes wrong later, you can see which check was missing or too weak.\n\nFor the Agents and loops lane, the feasibility idea is worth copying. A generated artifact can look right and still be useless for the task it was made for. A practical step is to add a check that actually tries the task, such as running the generated test or executing the workflow, instead of only inspecting the artifact.\n\nWatch whether the full paper shows that recorded checks catch failures that model judges miss, and at what cost in time and tokens. That trade-off decides whether this pattern is worth adopting in a production loop.",
+      "read_first": [
+        {
+          "title": "AVeG: Agentic Generation of Verifiable and Task-Aware Simulation Environments for Embodied AI",
+          "url": "https://arxiv.org/abs/2612.48312v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the full paper should hold the actual criteria, check design and results that the truncated abstract leaves out."
+        }
+      ],
+      "open_question": "How much of an environment's quality can really be captured in explicit, recorded checks, and what kinds of failure slip past any criteria list you can write in advance?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "can-llm-agents-collaborate-rationally-under-a-budget",
+      "title": "Study tests how two LLM agents share a limited budget",
+      "lanes": [
+        "Agents and loops",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper titled Can LLM agents collaborate rationally under a budget? was posted to arXiv on December 30, 2026. It is the single source here, and we only have a truncated abstract, so the specific models, numbers and full findings are not available in the feed.\n\nThe question is a practical one. When collaborating agents have limited resources, they must decide what to share with each other and how to use what they learn. Communication has a cost, and that cost has to be balanced against getting the task done.\n\nTo study this, the authors set up self-play mazes. Two LLM agents work together and share one budget that covers both moves and messages. So every message sent uses up resources that could have gone to moving through the maze.\n\nA notable part of the design is the use of exact Bayesian benchmarks. These give a mathematically ideal reference for how a rational agent would behave. According to the abstract, this lets the researchers separate two different sources of failure. One is unshared evidence, where an agent lacks information because its partner never sent it. The other is imperfect evidence integration, where the information was available but the agent did not use it well.\n\nTwo findings are visible before the summary cuts off. Tighter budgets improved the agents' initial plans but not their execution. And the abstract begins a sentence about how the agents communicated, but it is truncated, so we do not know what that result is. The feed does not say which frontier models were tested, which is why the Frontier models lane fit is uncertain from this data.",
+      "why_it_matters": "Multi-agent setups are now common: an orchestrator with subagents, a planner and an executor, or several coding agents splitting a task. Each handoff costs tokens and latency, and it is easy to assume that more messages mean better coordination. This paper offers a cleaner way to ask whether that is true.\n\nThe split between unshared evidence and poor integration is the most useful idea for builders. When a multi-agent run fails, ask which one happened. Did the subagent never pass the key fact up, or did the orchestrator receive it and ignore it? Logging every message and checking whether failures trace back to missing information or to misused information will point to very different fixes. The first calls for better handoff formats. The second calls for better prompting or a stronger model at the receiving end.\n\nThe finding that tight budgets helped planning but not execution is also worth testing in your own loops. A constraint can make an agent think harder up front, yet that care may not carry through the steps that follow. If you cap tokens or tool calls, compare plan quality and final success separately rather than looking only at the end result.\n\nWatch for the full results on communication behavior and which models were tested, since that will show whether newer models integrate shared evidence any better.",
+      "read_first": [
+        {
+          "title": "Can LLM agents collaborate rationally under a budget?",
+          "url": "https://arxiv.org/abs/2612.48433v1",
+          "source": "arXiv agents",
+          "why": "It is the only source, and the full text should explain the cut-off finding about how the agents communicated and name the models tested."
+        }
+      ],
+      "open_question": "If agents plan better under tight budgets but do not execute better, is the gap in how they track shared state over time, and could a structured shared memory close it?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "coding-agents-automation-and-git-under-the-hood-top-blog",
+      "title": "GitHub rounds up its most-read posts of 2026",
+      "lanes": [
+        "Best processes",
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "On December 30, 2026, the GitHub Blog published a year-end roundup titled Coding agents, automation, and Git under the hood: Top blog posts of 2026. It is the only item for this topic and it comes from GitHub itself.\n\nThe feed summary is very thin. It says the post revisits the stories GitHub Blog readers turned to for building with agents and automating the busywork. Beyond that, it repeats the standard line that the post first appeared on The GitHub Blog. We are not told which posts made the list, how they were ranked, or what each covered.\n\nThe title does give three themes. The first is coding agents, which points to agent-driven development inside GitHub's tools. The second is automation, which the summary ties to removing busywork. The third is Git under the hood, which suggests posts explaining how Git itself works internally.\n\nWhat we can reasonably say is that GitHub chose to frame its 2026 year around these three themes, and that readers' attention, as GitHub measured it, went to agents and automation. That is a signal about what developers were looking for this year, though it is a soft one: it reflects one company's blog traffic, not a broad survey.\n\nWhat we cannot say from the data is anything specific about products, features, numbers or recommendations in the listed posts. Any of that would be a guess. If you want those details, the post itself is the place to go. Expect it to work as an index of links rather than as new analysis.",
+      "why_it_matters": "A year-end list is not news in itself, but it is a cheap way to catch up. If you build with coding agents, this post is likely a curated reading list of what GitHub thought was worth explaining this year, compiled by the team that ships many of the tools you may use.\n\nFor the Best processes lane, the pairing of agents and automation is the useful part. Teams that got value from coding agents in 2026 often did so by changing workflow, not only by adding a tool. Examples are deciding which tasks agents take, how their pull requests are reviewed, and which repetitive chores get automated. Use the roundup to look for posts on review practice and workflow design, and compare them with how your own team handles agent output today.\n\nFor the Agents and loops lane, the Git under the hood theme matters more than it seems. Coding agents work through Git: branches, commits, diffs and merges. Knowing how Git actually stores and moves changes helps you design safer agent workflows. That might mean isolating agent work on branches, keeping commits small for easier review, or recovering cleanly when an agent makes a mess.\n\nA concrete step: pick one post on agents and one on Git internals from the list, read both, and write down one change to your agent workflow that follows from them.",
+      "read_first": [
+        {
+          "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+          "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+          "source": "GitHub blog",
+          "why": "It is the only source and works as an index to GitHub's most-read 2026 posts on agents, automation and Git."
+        }
+      ],
+      "open_question": "As coding agents generate more commits and pull requests, will Git workflows built for human pace need new conventions for review and history, or will existing practice stretch to fit?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "evimap-measured-evidence-as-memory-for-self-improving-llm",
+      "title": "EviMap finds many agent harness fixes were luck",
+      "lanes": [
+        "Agents and loops",
+        "Best practices"
+      ],
+      "off_lane": false,
+      "what_happened": "A paper titled EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses was posted to arXiv on December 30, 2026. It is the only source, and the abstract in the feed is truncated, but it includes concrete numbers.\n\nThe paper asks a sharp question. When an agent solves a task after someone edits its harness, meaning its prompts, tools or control logic, would it have succeeded anyway? Agents are not deterministic, so a single success after a change can be a coincidence.\n\nTo test this, the authors independently retested 63 apparent fixes on OfficeQA, a benchmark. They looked closely at 23 of those cases where every prior attempt had failed before the edit. These look like the strongest evidence that an edit worked. Yet when the authors ran the original, unedited harnesses six more times per case, those originals passed 31.9 percent of the time on average. In other words, even tasks that seemed to fail every time before the fix were often solvable without it.\n\nIn response, the authors introduce EviMap, a shared memory for optimizing the prompts, tools and control logic of language agents. According to the abstract, EviMap uses task histories to guide edits. It also assesses overall gains separately from something else, but the summary is cut off at that point, so we do not know what the second measure is. The feed also does not give EviMap's own results, which models were used, or how much it improves on simpler approaches.\n\nThe core new finding is the retest result. The method's effectiveness has to be checked in the full paper.",
+      "why_it_matters": "This is one of the most directly useful results of the day for anyone tuning agents. The common loop goes like this: the agent fails, you tweak the prompt or add a tool, it passes, and you keep the change. This paper shows that loop is easily fooled. A pass after an edit can simply be variance, even when the task failed every time before.\n\nFor the Best practices lane, the fix is to treat harness changes like experiments. Before claiming an edit worked, rerun the failing task several times on both the old and new harness and compare pass rates, not single outcomes. Six trials per case, the number used in the retest, is a reasonable starting point for small evals. Record the counts so you can see whether a change actually moved the rate.\n\nFor the Agents and loops lane, EviMap's idea of keeping task histories as shared memory is worth borrowing even without the paper's code. Keep a log of every harness edit, the tasks it targeted, and the measured before and after rates. Over time this stops you from stacking up changes that did nothing and that make prompts longer and costlier.\n\nThis also affects self-improving agents that edit their own harness. Without repeated measurement, they will learn from noise. Watch for EviMap's full results to see how much measured evidence improves automated optimization.",
+      "read_first": [
+        {
+          "title": "EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses",
+          "url": "https://arxiv.org/abs/2612.48915v1",
+          "source": "arXiv agents",
+          "why": "It is the only source and the full paper should give EviMap's own results and the second measure the abstract cuts off."
+        }
+      ],
+      "open_question": "How many repeated trials are enough to trust a harness change in everyday work, given the cost of reruns, and can a memory of past results reduce that number?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 3,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "a-2027-ai-plan-for-your-company",
+      "title": "Ten questions for planning company AI in 2027",
+      "lanes": [],
+      "off_lane": true,
+      "what_happened": "On December 31, 2026, the AI Daily Brief channel published a video titled A 2027 AI Plan for Your Company. It is the only source for this topic, it is not a primary source, and all we have is a short description from the feed.\n\nAccording to that description, the hosts NLW and Nufar Gaspar argue that 2027 is shaping up as the year AI has to prove real business value. Their view is that every company needs an updated plan to get there.\n\nThe video is structured around ten questions for planning AI in 2027. The summary names four areas these questions cover. The first is goals, meaning what the company actually wants AI to achieve. The second is budget. The third is build versus buy, the choice between developing AI capabilities in house and purchasing them from vendors. The fourth is how work and roles get redesigned around AI. The summary is cut off, so we do not know the full list of ten questions or what answers or recommendations the hosts give.\n\nThere are no data, case studies or survey results in the description, so the claim that 2027 is the year of proving value should be read as the hosts' framing rather than an established finding. This topic sits outside the reader's lanes and was included to widen the view. It is a planning and strategy discussion aimed at company leaders, not a technical release or research result. Anyone wanting the specific questions will need to watch the video itself.",
+      "why_it_matters": "This one is off your usual lanes, but it shapes the conditions you build in. If leaders spend 2027 asking for proof of business value, the projects that survive will be the ones that can show measured results, not demos.\n\nThat connects to the rest of today's briefing. EviMap showed that apparent improvements to agents are often noise. The budget collaboration paper showed that constraints change agent behavior in uneven ways. Both point to the same habit: measure carefully before claiming gains. If you can show repeated, honest measurements of time saved or quality improved, you are well placed for the value conversation the hosts expect.\n\nThe build versus buy question is also one builders influence directly. You often know best whether a vendor tool covers the real need or whether a custom agent is worth the upkeep. Writing a short, plain comparison with costs, risks and maintenance load can shape your company's decision.\n\nThe redesign of work and roles matters too. Agents change who reviews what and who owns which tasks. Builders who help write those new workflows, rather than only shipping tools, tend to have more say in how AI is used.\n\nA concrete step: take the four named areas, goals, budget, build versus buy and roles, and write one sentence on each for your own team's 2027 AI work.",
+      "read_first": [
+        {
+          "title": "A 2027 AI Plan for Your Company",
+          "url": "https://www.youtube.com/watch?v=V0F-nY5TC-8",
+          "source": "@AIDailyBrief",
+          "why": "It is the only source and contains the full list of ten planning questions that the feed summary cuts off."
+        }
+      ],
+      "open_question": "What evidence of business value will companies actually accept in 2027, and will it reward careful measurement or simply the most visible projects?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 0,
+        "score": 1.0
+      }
+    }
+  ]
+}

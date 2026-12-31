@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-30",
+  "latest": "2026-12-31",
   "days": [
+    {
+      "date": "2026-12-31",
+      "topics": [
+        "AVeG uses agents to build simulation environments you can verify",
+        "Study tests how two LLM agents share a limited budget",
+        "GitHub rounds up its most-read posts of 2026",
+        "EviMap finds many agent harness fixes were luck",
+        "Ten questions for planning company AI in 2027"
+      ]
+    },
     {
       "date": "2026-12-30",
       "topics": [
