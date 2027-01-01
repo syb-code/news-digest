@@ -2,145 +2,6 @@
   "version": 1,
   "topics": [
     {
-      "id": "a-step-toward-defining-the-standard-model-on-a-lattice",
-      "title": "OpenAI says GPT-6 Astra helped prove a lattice Standard Model idea",
-      "date": "2026-11-16",
-      "logged_at": "2026-11-16T13:48:16+00:00",
-      "terms": [
-        "defining",
-        "lattice",
-        "standard",
-        "step",
-        "toward",
-        "definition",
-        "detailed",
-        "explore",
-        "nonperturbative",
-        "candidate",
-        "helped",
-        "proof"
-      ],
-      "urls": [
-        "https://openai.com/index/step-toward-defining-the-standard-model"
-      ],
-      "sources": [
-        "OpenAI news"
-      ],
-      "primary": true
-    },
-    {
-      "id": "how-i-fight-token-fraud-as-a-solo-founder",
-      "title": "A solo founder on six token fraud attacks and killing trials",
-      "date": "2026-11-16",
-      "logged_at": "2026-11-16T13:48:16+00:00",
-      "terms": [
-        "fraud",
-        "solo",
-        "token",
-        "fight",
-        "founder",
-        "attack",
-        "defenses",
-        "dollars",
-        "losing",
-        "patterns",
-        "tens",
-        "thousands"
-      ],
-      "urls": [
-        "https://www.lennysnewsletter.com/p/how-i-fight-token-fraud-as-a-solo"
-      ],
-      "sources": [
-        "Lenny’s Newsletter (Substack)"
-      ],
-      "primary": false
-    },
-    {
-      "id": "llama-cpp-releases-b12428",
-      "title": "llama.cpp ships a day of template, server and GPU fixes",
-      "date": "2026-11-16",
-      "logged_at": "2026-11-16T13:48:16+00:00",
-      "terms": [
-        "llama.cpp",
-        "12.8",
-        "26.04",
-        "cuda12",
-        "cuda12.8",
-        "ubuntu26.04",
-        "zdnn",
-        "libraries",
-        "b12428",
-        "b12430",
-        "b12431",
-        "b12432"
-      ],
-      "urls": [
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12428",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12430",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12431",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12432",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12433",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12435",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12436",
-        "https://github.com/ggml-org/llama.cpp/releases/tag/b12438"
-      ],
-      "sources": [
-        "llama.cpp releases"
-      ],
-      "primary": true
-    },
-    {
-      "id": "lvmhs-media-division-announces-strategic-partnership-with",
-      "title": "LVMH's media division partners with OpenAI on journalism and ChatGPT",
-      "date": "2026-11-16",
-      "logged_at": "2026-11-16T13:48:16+00:00",
-      "terms": [
-        "division",
-        "lvmh",
-        "media",
-        "announces",
-        "partnership",
-        "strategic",
-        "openai",
-        "accessible",
-        "announce",
-        "journalism",
-        "publications",
-        "support"
-      ],
-      "urls": [
-        "https://openai.com/index/lvmh-media-division-partnership"
-      ],
-      "sources": [
-        "OpenAI news"
-      ],
-      "primary": true
-    },
-    {
-      "id": "openai-codex-releases-0-171-0-alpha-6",
-      "title": "Codex 0.171.0 alphas land with no release notes",
-      "date": "2026-11-16",
-      "logged_at": "2026-11-16T13:48:16+00:00",
-      "terms": [
-        "0.171.0",
-        "releases0.171.0",
-        "codex",
-        "openai",
-        "alpha.6",
-        "alpha.7",
-        "release0.171.0",
-        "release"
-      ],
-      "urls": [
-        "https://github.com/openai/codex/releases/tag/rust-v0.171.0-alpha.6",
-        "https://github.com/openai/codex/releases/tag/rust-v0.171.0-alpha.7"
-      ],
-      "sources": [
-        "OpenAI Codex releases"
-      ],
-      "primary": true
-    },
-    {
       "id": "7-things-ai-native-companies-do-differently",
       "title": "A video on what AI-native companies do differently",
       "date": "2026-11-17",
@@ -5932,6 +5793,143 @@
         "arXiv agents"
       ],
       "primary": true
+    },
+    {
+      "id": "arena-om-agent-harness-for-ontology-matching-evaluation",
+      "title": "Arena-OM uses an LLM agent to run fair ontology matching evaluations",
+      "date": "2027-01-01",
+      "logged_at": "2027-01-01T13:48:16+00:00",
+      "terms": [
+        "arena",
+        "matching",
+        "ontology",
+        "harness",
+        "evaluation",
+        "achieving",
+        "adopts",
+        "become",
+        "builds",
+        "customised",
+        "developed",
+        "fair"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.50420v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "b13882-cuda-multiply-the-q8-1-tile-scales-in-fp32-without",
+      "title": "llama.cpp fixes lost precision in CUDA K-quant kernels without MMA",
+      "date": "2027-01-01",
+      "logged_at": "2027-01-01T13:48:16+00:00",
+      "terms": [
+        "36369",
+        "b13882",
+        "cuda",
+        "fp32",
+        "mma",
+        "multiply",
+        "q8",
+        "q81",
+        "scales",
+        "tile",
+        "without",
+        "35431"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13882"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "back-from-the-future-simulation-grounded-foresight-for",
+      "title": "Showing simulated consequences before humans approve agent actions",
+      "date": "2027-01-01",
+      "logged_at": "2027-01-01T13:48:16+00:00",
+      "terms": [
+        "consequential",
+        "foresight",
+        "grounded",
+        "decisions",
+        "simulation",
+        "future",
+        "back",
+        "llm",
+        "acting",
+        "advising",
+        "alone",
+        "alternatives"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2612.50913v1"
+      ],
+      "sources": [
+        "arXiv agents"
+      ],
+      "primary": true
+    },
+    {
+      "id": "grok-5-and-river-1-base",
+      "title": "Grok 5 arrives near the frontier on the last day of 2026",
+      "date": "2027-01-01",
+      "logged_at": "2027-01-01T13:48:16+00:00",
+      "terms": [
+        "grok5",
+        "grok",
+        "spacexsi",
+        "neon",
+        "base",
+        "frontier3",
+        "overall",
+        "overall1",
+        "puts",
+        "river",
+        "river1",
+        "ainews"
+      ],
+      "urls": [
+        "https://latent.space/p/ainews-grok-5/",
+        "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+      ],
+      "sources": [
+        "Latent Space",
+        "Simon Willison"
+      ],
+      "primary": false
+    },
+    {
+      "id": "how-redemptions-hollow-out-a-private-credit-fund-laks",
+      "title": "Off lane: how redemptions can hollow out a private credit fund",
+      "date": "2027-01-01",
+      "logged_at": "2027-01-01T13:48:16+00:00",
+      "terms": [
+        "ganipathi",
+        "hollow",
+        "laks",
+        "private",
+        "redemptions",
+        "fund",
+        "credit",
+        "unicus",
+        "investor",
+        "subscription",
+        "substack",
+        "annual"
+      ],
+      "urls": [
+        "https://www.youtube.com/watch?v=_ixhgW6rHiA"
+      ],
+      "sources": [
+        "@Monetary-Matters"
+      ],
+      "primary": false
     }
   ]
 }

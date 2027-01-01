@@ -1,6 +1,20 @@
 {
-  "generated_at": "2026-12-31T13:46:24+00:00",
+  "generated_at": "2027-01-01T13:46:18+00:00",
   "items": [
+    {
+      "id": "1744d09f4ee0441f7396ace10a9b67e3",
+      "title": "How Redemptions Hollow Out a Private Credit Fund | Laks Ganipathi",
+      "url": "https://www.youtube.com/watch?v=_ixhgW6rHiA",
+      "source": "@Monetary-Matters",
+      "source_type": "youtube",
+      "published": "2026-12-31T20:07:57+00:00",
+      "first_seen": "2027-01-01T13:46:18+00:00",
+      "summary": "Monetary Matters listeners can get 20% off an annual subscription to The Unicus Investor, Laks's Substack, here: https://contrarianunicus.substack.com/e994ebed This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya's LENS ETF, their full data and...",
+      "read_minutes": 3,
+      "duration_sec": null,
+      "themes": [],
+      "bucket": "deeper"
+    },
     {
       "id": "5b8ac10333ae3536e5ddea962f0ecf69",
       "title": "A 2027 AI Plan for Your Company",
@@ -835,23 +849,6 @@
       "duration_sec": null,
       "themes": [
         "AI/ML"
-      ],
-      "bucket": "deeper"
-    },
-    {
-      "id": "9f3581da8606ef2b87034591ab28d294",
-      "title": "Gavin Baker: The Market's AI ROI Math Is Missing Something BIG (Here’s Why)",
-      "url": "https://www.youtube.com/watch?v=2XhpxKX3d0M",
-      "source": "@Monetary-Matters",
-      "source_type": "youtube",
-      "published": "2026-11-23T18:29:16+00:00",
-      "first_seen": "2026-11-23T20:00:26+00:00",
-      "summary": "This episode is brought to you by Sarmaya Partners. Learn more about Sarmaya’s LENS ETF, their full data and comparison, including performance here: https://sarmayaetf.com/ Recorded on November 18 at the TomorrowX Summit, after Nvidia's earnings but before Nvidia's board...",
-      "read_minutes": 3,
-      "duration_sec": null,
-      "themes": [
-        "AI/ML",
-        "Tech/Earnings"
       ],
       "bucket": "deeper"
     },

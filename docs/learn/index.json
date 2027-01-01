@@ -1,6 +1,16 @@
 {
-  "latest": "2026-12-31",
+  "latest": "2027-01-01",
   "days": [
+    {
+      "date": "2027-01-01",
+      "topics": [
+        "Grok 5 arrives near the frontier on the last day of 2026",
+        "Arena-OM uses an LLM agent to run fair ontology matching evaluations",
+        "llama.cpp fixes lost precision in CUDA K-quant kernels without MMA",
+        "Showing simulated consequences before humans approve agent actions",
+        "Off lane: how redemptions can hollow out a private credit fund"
+      ]
+    },
     {
       "date": "2026-12-31",
       "topics": [
