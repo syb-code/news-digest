@@ -1,6 +1,14 @@
 {
-  "latest": "2027-01-01",
+  "latest": "2027-01-02",
   "days": [
+    {
+      "date": "2027-01-02",
+      "topics": [
+        "llama.cpp ships GPU speedups, a memory fix and Gemma 4 support",
+        "Ollama 0.41 release candidate fixes stuck upgrades on macOS",
+        "Simon Willison calls 2026 the year of tools in a loop"
+      ]
+    },
     {
       "date": "2027-01-01",
       "topics": [

@@ -1,0 +1,111 @@
+{
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T13:46:55+00:00",
+  "model": "claude-opus-5-5",
+  "llm": true,
+  "usage": {
+    "input_tokens": 5276,
+    "output_tokens": 4732,
+    "cost_usd": 0.115744
+  },
+  "email_summary": "Today: a busy stretch of llama.cpp builds with CUDA, Vulkan and memory fixes plus new Hadamard support for Gemma 4, an Ollama 0.41 release candidate that fixes stuck upgrades on macOS, and Simon Willison's annual review calling 2026 the year of tools in a loop.",
+  "topics": [
+    {
+      "id": "llama-cpp-releases-b13887",
+      "title": "llama.cpp ships GPU speedups, a memory fix and Gemma 4 support",
+      "lanes": [
+        "Frontier models",
+        "Local inference",
+        "Agents and loops"
+      ],
+      "off_lane": false,
+      "what_happened": "Between January 1 and January 2, 2027, the ggml-org team published a run of llama.cpp builds, from b13887 to b13914. Each release note names one merged change and then lists the prebuilt binaries, which cover macOS on Apple Silicon (including a KleidiAI build), several Linux targets with CPU, Vulkan and CUDA 12, and even s390x mainframes with zDNN.\n\nThe GPU work is the largest share. b13887 changes get_rows on HIP and CUDA to use one thread per value for rows of up to 32 values. b13894 switches CUDA to aligned 32-bit loads for MXFP4 weights in the MMVQ and MMQ kernels, while, after review, keeping the older settings on AMD and HIP. b13898 adds non-contiguous 64-bit integer copies on CUDA and new 64-bit copy shaders on Vulkan. b13908 rewrites the Vulkan graph optimizer: it first groups nodes that can be fused, using one table of fusion patterns, then schedules those groups in waves drawn from the next 16 unscheduled nodes, so independent dispatches run without a barrier between them.\n\nTwo changes are about correctness. b13909 fixes a subtle allocator bug where an in-place ADD, SUB, MUL or DIV could overwrite its second input while still reading it, if a later graph broadcast that input. Now only the first input is reused. b13895 makes the chat code pass add_generation_prompt to Jinja templates when it is false, not only when true. b13897 tightens a tensor shape check in the gguf-py PTQ1_0 round trip tool.\n\nOn the model side, b13914 enables prism.hadamard for gemma4 and inkling2_loop architectures and adds them to the converter's Hadamard list. The notes give no benchmark numbers, so the size of the speedups is not stated. Several commits are labeled as assisted by Gemini 4 Neon, OpenAI Codex or Antigravity.",
+      "why_it_matters": "If you run models locally, these builds touch the parts you feel most: GPU kernel speed, memory safety and chat template behavior.\n\nThe MXFP4 change matters because MXFP4 is a common low-bit weight format, and faster loads in the matrix kernels can improve token throughput on NVIDIA cards. The Vulkan rewrite is worth testing if you use AMD, Intel or mixed hardware, since fewer barriers can mean less idle GPU time. Because no numbers are published, measure it yourself: run llama-bench on your usual model before and after updating, and keep the older build handy in case of regressions.\n\nThe allocator fix is a reminder that wrong outputs can come from the runtime, not the model. If you saw odd or unstable results on some graphs, retest on b13909 or later. The add_generation_prompt fix matters for anyone building agent loops or eval harnesses on llama-server, where the exact prompt rendering decides whether the model starts an answer or continues a turn. If your evals compare local and hosted outputs, re-run a few after updating.\n\nGemma 4 users should watch b13914: Hadamard support usually relates to how weights are rotated for quantization, so reconverting GGUFs may be needed to benefit. Check the converter output before assuming older files pick it up.\n\nFinally, the AI assistance labels show a large open source project openly tracking which changes coding agents helped write, a process other teams could copy.",
+      "read_first": [
+        {
+          "title": "llama.cpp releases: b13908",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13908",
+          "source": "llama.cpp releases",
+          "why": "The Vulkan graph optimizer rewrite is the biggest structural change and explains the fusion and wave scheduling approach clearly."
+        },
+        {
+          "title": "llama.cpp releases: b13909",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13909",
+          "source": "llama.cpp releases",
+          "why": "It describes a real correctness bug in tensor reuse that could have silently corrupted results."
+        },
+        {
+          "title": "llama.cpp releases: b13914",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13914",
+          "source": "llama.cpp releases",
+          "why": "It adds Hadamard support for Gemma 4, which affects how you convert and quantize that model."
+        }
+      ],
+      "open_question": "How much real throughput do the MXFP4 and Vulkan changes deliver on common consumer GPUs, and will existing GGUF files need reconversion to get the Gemma 4 benefit?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 10,
+        "score": 3.7
+      }
+    },
+    {
+      "id": "v0-41-0-rc3-app-fix-upgrades-with-move-to-applications-on",
+      "title": "Ollama 0.41 release candidate fixes stuck upgrades on macOS",
+      "lanes": [
+        "Local inference"
+      ],
+      "off_lane": false,
+      "what_happened": "On January 1, 2027, Ollama published v0.41.0-rc3, a release candidate for its next version. The only change described in the feed item is a fix to the macOS desktop app, tracked as pull request 21183.\n\nThe problem it fixes was specific. When users downloaded the app through a browser and then moved it to the Applications folder, the app kept the macOS quarantine flag that browsers attach to downloaded files. Because of that flag, macOS ran the app from a temporary mount rather than from its real location. During an upgrade, the temporary mount belonging to the old version could outlive the old app itself, and that leftover mount could stop the new version from launching.\n\nThe fix is to clear the quarantine flag before installing. The release note says this is what the old Electron app already did, which suggests the current desktop app no longer uses Electron and had lost this step along the way. The item does not confirm that directly.\n\nThe source is thin. It is a single release note with a short summary, and it does not list the other changes in the 0.41 line, any new model support, performance work or API changes. It is also a release candidate, the third one, so the final 0.41.0 release may include more fixes. Anyone wanting the full picture of what 0.41 brings will need to read the complete release notes or earlier candidates, which are not in today's data.",
+      "why_it_matters": "This is a small fix, but it touches a part of local inference that people rarely think about until it breaks: keeping the runtime installed and updated.\n\nIf you or your team use Ollama on Macs, a failed upgrade looks like Ollama simply not starting. That breaks anything built on top of it, such as local coding assistants, agent tools that call the local API, or scripts that expect a server on the usual port. A problem like this can waste an afternoon because the cause, a leftover system mount, is invisible in the app.\n\nWhat to do: if you have had Ollama fail to launch after an update on macOS, this release candidate is the likely fix. If you manage several Macs, consider testing rc3 on one machine before the final release lands. For shared setups, it is also worth installing in a way that avoids the browser quarantine issue, for example with a package manager, and writing down your upgrade steps.\n\nThe broader lesson for anyone shipping AI tools to desktops is that packaging and operating system quirks are part of reliability. A local model stack is only useful if it starts every time. When a project rewrites its app shell, behaviors that the old shell handled quietly, like clearing quarantine flags, can get lost. Keep upgrade and first launch tests in your own checklist.",
+      "read_first": [
+        {
+          "title": "v0.41.0-rc3: app: fix upgrades with Move to Applications on macOS (#21183)",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc3",
+          "source": "Ollama releases",
+          "why": "It is the only source and explains exactly why upgrades failed and what the fix does."
+        }
+      ],
+      "open_question": "What else is in the 0.41 release line beyond this macOS fix, and does the move away from the Electron app bring other behavior changes that users should test before upgrading?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": true,
+        "new_since_last_week": true,
+        "lane_hits": 1,
+        "score": 2.9
+      }
+    },
+    {
+      "id": "2026-in-llms-the-year-of-tools-in-a-loop",
+      "title": "Simon Willison calls 2026 the year of tools in a loop",
+      "lanes": [
+        "Best practices",
+        "Best skills",
+        "Frontier models"
+      ],
+      "off_lane": false,
+      "what_happened": "On January 1, 2027, Simon Willison published his annual review of the year in large language models, titled 2026 in LLMs: The year of tools in a loop. The title points to agents, which he has often described as models that call tools in a loop until a task is done.\n\nThe feed only includes the opening of the post, so the details and evidence behind each claim are not available here. From that opening, his main points are these. He calls 2026 an extraordinary year. He says the AI labs found a business model, one that scored Anthropic a trillion dollar IPO. He says agents are now a useful category of software. He describes software development as transformed almost beyond recognition, to the point where saying 95 percent of your code was written by AI is no longer surprising.\n\nHe also writes that Deep Blue came for mathematics, cryptography and game development, a reference to the chess computer that beat a world champion, used here to suggest AI reached or passed expert level in those fields. The excerpt does not say which systems or results he means. Finally, he says we are seeing the first glimpses of recursive self-improvement, meaning AI systems helping to improve AI systems.\n\nThis is a secondary source. It is one experienced commentator's view, not a lab announcement, and the strongest claims, such as the IPO valuation and the reach into mathematics, should be checked against the primary sources he links in the full post. His summary of the year is simply: it's a lot.",
+      "why_it_matters": "Annual reviews like this are useful for a builder because they compress a noisy year into a few patterns you can check against your own work.\n\nThe central claim, tools in a loop, maps directly to best practices and skills. If agents are now a normal category of software, the skills that pay off are the ones that make loops reliable: writing clear tool descriptions, giving agents good context, setting limits on what they can do, and building evals that test whole tasks rather than single answers. If you have not yet written an eval for an agent workflow you depend on, this is a good prompt to start.\n\nThe claim that 95 percent of code written by AI is now unremarkable raises a process question. When most code comes from agents, review becomes the bottleneck. Teams should look at how they review agent output, what tests gate merges, and who owns the result. The llama.cpp commits in today's briefing, labeled with which AI tool assisted, are one concrete practice worth copying.\n\nFor frontier models, the mentions of mathematics, cryptography and early self-improvement are signals to watch, not facts to act on yet. Read the full post, follow its links, and decide which claims change your roadmap.\n\nA practical step: read the post with your own 2026 in mind and write down three things that changed in how you work. Compare them with his list.",
+      "read_first": [
+        {
+          "title": "2026 in LLMs: The year of tools in a loop",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "source": "Simon Willison",
+          "why": "It is the full annual review, and the linked sources inside it are needed to judge the bigger claims in the excerpt."
+        }
+      ],
+      "open_question": "If most code is now written by agents, what does good human review look like in 2027, and how do teams keep it from becoming a rubber stamp?",
+      "reading_minutes": 3,
+      "signals": {
+        "sources": 1,
+        "primary": false,
+        "new_since_last_week": true,
+        "lane_hits": 4,
+        "score": 2.2
+      }
+    }
+  ]
+}

@@ -2,133 +2,6 @@
   "version": 1,
   "topics": [
     {
-      "id": "7-things-ai-native-companies-do-differently",
-      "title": "A video on what AI-native companies do differently",
-      "date": "2026-11-17",
-      "logged_at": "2026-11-17T13:48:12+00:00",
-      "terms": [
-        "companies",
-        "differently",
-        "native",
-        "important",
-        "subscribe",
-        "wherever",
-        "brief",
-        "discussions",
-        "helps",
-        "show",
-        "understand",
-        "learn"
-      ],
-      "urls": [
-        "https://www.youtube.com/watch?v=zXrty-ZAIUo"
-      ],
-      "sources": [
-        "@AIDailyBrief"
-      ],
-      "primary": false
-    },
-    {
-      "id": "advancing-computer-use-agents-for-healthcare-teams",
-      "title": "OpenAI points computer-use agents at healthcare team workflows",
-      "date": "2026-11-17",
-      "logged_at": "2026-11-17T13:48:12+00:00",
-      "terms": [
-        "advancing",
-        "healthcare",
-        "computer",
-        "teams"
-      ],
-      "urls": [
-        "https://openai.com/index/advancing-computer-use-for-healthcare-teams"
-      ],
-      "sources": [
-        "OpenAI news"
-      ],
-      "primary": true
-    },
-    {
-      "id": "agent-native-by-design-a-programming-language-for-agentic",
-      "title": "Researchers propose a programming language built for agentic applications",
-      "date": "2026-11-17",
-      "logged_at": "2026-11-17T13:48:12+00:00",
-      "terms": [
-        "programming",
-        "applications",
-        "native",
-        "design",
-        "language",
-        "agentic",
-        "application",
-        "components",
-        "connect",
-        "coordinated",
-        "developers",
-        "dispatches"
-      ],
-      "urls": [
-        "https://arxiv.org/abs/2611.21298v1"
-      ],
-      "sources": [
-        "arXiv agents"
-      ],
-      "primary": true
-    },
-    {
-      "id": "best-practices-for-writing-denied-topics-in-amazon-bedrock",
-      "title": "AWS shares eight rules for precise Bedrock Guardrails denied topics",
-      "date": "2026-11-17",
-      "logged_at": "2026-11-17T13:48:12+00:00",
-      "terms": [
-        "denied",
-        "practices",
-        "topics",
-        "writing",
-        "guardrails",
-        "amazon",
-        "bedrock",
-        "block",
-        "blocks",
-        "category",
-        "describing",
-        "enough"
-      ],
-      "urls": [
-        "https://aws.amazon.com/blogs/machine-learning/best-practices-for-writing-denied-topics-in-amazon-bedrock-guardrails/"
-      ],
-      "sources": [
-        "AWS machine learning blog"
-      ],
-      "primary": true
-    },
-    {
-      "id": "broadening-access-to-ai-for-scientists",
-      "title": "OpenAI expands free frontier model access to 200,000 researchers",
-      "date": "2026-11-17",
-      "logged_at": "2026-11-17T13:48:12+00:00",
-      "terms": [
-        "broadening",
-        "scientists",
-        "access",
-        "200",
-        "academic",
-        "expanding",
-        "program",
-        "worldwide",
-        "000",
-        "researchers",
-        "offer",
-        "free"
-      ],
-      "urls": [
-        "https://openai.com/index/expanding-chatgpt-for-academic-researchers"
-      ],
-      "sources": [
-        "OpenAI news"
-      ],
-      "primary": true
-    },
-    {
       "id": "35-premium-tools-free-for-a-year-now-with-openrouter",
       "title": "Lenny's bundle adds OpenRouter, LangChain and Sentry to free tools",
       "date": "2026-11-18",
@@ -5930,6 +5803,96 @@
         "@Monetary-Matters"
       ],
       "primary": false
+    },
+    {
+      "id": "2026-in-llms-the-year-of-tools-in-a-loop",
+      "title": "Simon Willison calls 2026 the year of tools in a loop",
+      "date": "2027-01-02",
+      "logged_at": "2027-01-02T13:48:01+00:00",
+      "terms": [
+        "loop",
+        "llms",
+        "tools",
+        "came",
+        "category",
+        "cryptography",
+        "dollar",
+        "extraordinary",
+        "found",
+        "glimpses",
+        "longer",
+        "mathematics"
+      ],
+      "urls": [
+        "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+      ],
+      "sources": [
+        "Simon Willison"
+      ],
+      "primary": false
+    },
+    {
+      "id": "llama-cpp-releases-b13887",
+      "title": "llama.cpp ships GPU speedups, a memory fix and Gemma 4 support",
+      "date": "2027-01-02",
+      "logged_at": "2027-01-02T13:48:01+00:00",
+      "terms": [
+        "llama.cpp",
+        "24.04",
+        "s390x",
+        "ubuntu24.04",
+        "cuda",
+        "ggml",
+        "jinja",
+        "vulkan",
+        "b13887",
+        "b13888",
+        "b13893",
+        "b13894"
+      ],
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13887",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13888",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13893",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13894",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13895",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13897",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13898",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13908",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13909",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13914"
+      ],
+      "sources": [
+        "llama.cpp releases"
+      ],
+      "primary": true
+    },
+    {
+      "id": "v0-41-0-rc3-app-fix-upgrades-with-move-to-applications-on",
+      "title": "Ollama 0.41 release candidate fixes stuck upgrades on macOS",
+      "date": "2027-01-02",
+      "logged_at": "2027-01-02T13:48:01+00:00",
+      "terms": [
+        "21183",
+        "applications",
+        "macos",
+        "rc3",
+        "upgrades",
+        "v0.41.0",
+        "fix",
+        "move",
+        "app",
+        "browser",
+        "clear",
+        "download"
+      ],
+      "urls": [
+        "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc3"
+      ],
+      "sources": [
+        "Ollama releases"
+      ],
+      "primary": true
     }
   ]
 }
